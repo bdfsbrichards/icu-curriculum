@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICU Bedside Practice</title>
+<style>
+:root{
+  color-scheme: light;
+  --ground:#E8EEEC; --surface:#F7FAF9; --surface-2:#EDF2F1;
+  --ink:#14252A; --ink-soft:#4C5F65; --rule:#C6D2D0;
+  --accent:#24577A; --accent-ink:#FFFFFF; --accent-soft:#DCE8F1;
+  --good:#24704A; --good-bg:#E1F0E7;
+  --warn:#8C5A00; --warn-bg:#F6EBD3;
+  --bad:#A8372B; --bad-bg:#F5E0DC;
+  --mon-bg:#061012; --mon-edge:#1C3136;
+  --mon-hr:#3EE07F; --mon-bp:#FF6166; --mon-spo2:#4CCBF6; --mon-rr:#FFD54A; --mon-temp:#DCE5E7; --mon-dim:#8399A0;
+  --ui:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+  --read:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --num:"DIN Alternate","Bahnschrift","DIN 2014","Roboto Condensed","Arial Narrow",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --ground:#0E181B; --surface:#152227; --surface-2:#1B2B31;
+    --ink:#E2EBEA; --ink-soft:#9CB0B3; --rule:#2A3C41;
+    --accent:#86BCE3; --accent-ink:#0B1C26; --accent-soft:#1D3546;
+    --good:#72D29C; --good-bg:#163327;
+    --warn:#E9BA61; --warn-bg:#382B12;
+    --bad:#F2917F; --bad-bg:#3B1E1A;
+    --mon-bg:#040A0C; --mon-edge:#22393F;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+
+/* Header */
+.top{background:var(--surface);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;padding-top:26px}
+.brand{display:flex;gap:14px;align-items:flex-start;padding-bottom:18px;max-width:600px}
+.brand svg{flex:none;margin-top:5px}
+.brand h1{margin:0;font-size:28px;line-height:1.15;font-weight:650;letter-spacing:-0.01em}
+.brand p{margin:6px 0 0;color:var(--ink-soft);font-size:15px}
+.nav{display:flex;gap:2px;overflow-x:auto}
+.nav button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px 13px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+.nav button:hover{color:var(--ink)}
+.nav button[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+main{padding:32px 0 56px}
+
+/* Buttons */
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:10px 18px;font-weight:650;font-size:15px}
+.btn:hover{filter:brightness(1.08)}
+.btn-quiet{background:transparent;color:var(--accent);border:1px solid var(--rule);border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px}
+.btn-quiet:hover{border-color:var(--accent)}
+.link-btn{background:none;border:0;color:var(--accent);padding:4px 0;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+
+/* Unit board */
+.board-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-bottom:6px}
+.board-head h2{margin:0;font-size:22px;font-weight:650}
+.board-count{font-size:14px;color:var(--ink-soft)}
+.board-intro{margin:0 0 20px;color:var(--ink-soft);max-width:68ch}
+.board{background:var(--surface);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.bed{display:grid;grid-template-columns:60px minmax(0,1fr) auto 190px;gap:10px 24px;align-items:center;padding:20px 24px}
+.bed + .bed{border-top:1px solid var(--rule)}
+.bed-num{font-family:var(--num);font-size:46px;line-height:1;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.bed h3{margin:0 0 4px;font-size:18px;font-weight:650;line-height:1.3}
+.bed-line{margin:0;color:var(--ink-soft);font-size:15px;max-width:62ch}
+.bed-focus{margin:6px 0 0;font-size:14px;color:var(--accent);font-weight:600}
+.mini-mon{background:var(--mon-bg);border:1px solid var(--mon-edge);border-radius:8px;padding:7px 12px 8px;display:grid;grid-template-columns:repeat(3,auto);gap:0 16px}
+.mini-mon span{display:flex;flex-direction:column;font-family:var(--num);font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.mini-mon small{font-family:var(--ui);font-size:11px;opacity:.8}
+.bed-act{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
+.bed-status{font-size:13px;color:var(--ink-soft)}
+.c-hr{color:var(--mon-hr)} .c-bp{color:var(--mon-bp)} .c-spo2{color:var(--mon-spo2)} .c-rr{color:var(--mon-rr)} .c-temp{color:var(--mon-temp)}
+@media (max-width:860px){
+  .bed{grid-template-columns:44px minmax(0,1fr);padding:18px}
+  .bed-num{font-size:34px}
+  .mini-mon{grid-column:2;justify-self:start}
+  .bed-act{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;text-align:left}
+}
+
+/* Case header */
+.case-head{margin-bottom:16px}
+.case-head h2{margin:6px 0 4px;font-size:25px;font-weight:650;line-height:1.2;letter-spacing:-0.005em}
+.case-head p{margin:0;color:var(--ink-soft);max-width:72ch}
+
+/* Monitor: the one loud element */
+.monitor{background:var(--mon-bg);border:1px solid var(--mon-edge);border-radius:14px;padding:12px 18px 16px;color:var(--mon-temp);margin-bottom:28px}
+.waves{display:grid;gap:0;margin-bottom:10px}
+.wave{position:relative;height:46px;overflow:hidden}
+.wave .w-label{position:absolute;left:0;top:2px;z-index:1;font-size:11px;background:var(--mon-bg);padding:0 8px 2px 0}
+.wave svg{display:block;animation:sweep var(--beat,1s) linear infinite}
+@keyframes sweep{to{transform:translateX(-100px)}}
+.vitals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 18px;border-top:1px solid var(--mon-edge);padding-top:12px}
+.vital .v-label{display:block;font-size:12px;opacity:.9}
+.vital .v-num{display:block;font-family:var(--num);font-size:44px;line-height:1;margin:3px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vital .v-num small{font-size:20px;margin-left:2px}
+.vital .v-sub,.vital .was{display:block;font-size:12px;color:var(--mon-dim)}
+.settings{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;border-top:1px solid var(--mon-edge);margin-top:12px;padding-top:10px;font-size:13.5px;color:var(--mon-dim)}
+.settings .set-title{color:var(--mon-temp);font-weight:600}
+.settings b{font-family:var(--num);font-weight:500;color:var(--mon-temp);font-size:17px;margin-left:5px}
+@media (max-width:720px){
+  .vitals{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vital .v-num{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){.wave svg{animation:none}}
+
+/* Case layout */
+.case-grid{display:grid;grid-template-columns:180px minmax(0,1fr);gap:36px;align-items:start}
+.timeline ol{list-style:none;margin:0;padding:0;position:relative}
+.timeline ol::before{content:"";position:absolute;left:7px;top:14px;bottom:14px;width:2px;background:var(--rule)}
+.timeline button{display:grid;grid-template-columns:16px 1fr;gap:0 12px;width:100%;background:none;border:0;padding:8px 0;text-align:left;position:relative}
+.timeline .dot{grid-row:span 2;width:16px;height:16px;margin-top:3px;border-radius:50%;border:2px solid var(--rule);background:var(--ground)}
+.timeline .tl-time{font-weight:650;font-size:15px}
+.timeline .tl-sub{grid-column:2;font-size:12.5px;color:var(--ink-soft)}
+.timeline .is-solved .dot{background:var(--good);border-color:var(--good)}
+.timeline .is-current .dot{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 4px var(--accent-soft)}
+.timeline .is-locked button{opacity:.55}
+@media (max-width:860px){
+  .case-grid{grid-template-columns:1fr;gap:18px}
+  .timeline ol{display:flex;gap:20px;overflow-x:auto;padding-bottom:4px}
+  .timeline ol::before{display:none}
+  .timeline button{white-space:nowrap}
+}
+
+.step{max-width:720px}
+.step-time{margin:0 0 6px;font-weight:650;color:var(--accent);font-size:14px}
+.scene{font-family:var(--read);font-size:18px;line-height:1.65;margin:0 0 18px;max-width:66ch}
+.labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));column-gap:24px;margin:0 0 22px}
+.labs div{padding:8px 0;border-top:1px solid var(--rule)}
+.labs dt{font-size:13px;color:var(--ink-soft)}
+.labs dd{margin:2px 0 0;font-family:var(--num);font-size:19px;font-variant-numeric:tabular-nums}
+.flag{font-family:var(--ui);font-size:12px;font-weight:700;margin-left:8px;white-space:nowrap}
+.flag.high{color:var(--bad)} .flag.low{color:var(--accent)}
+.question{font-size:21px;line-height:1.3;font-weight:650;margin:8px 0 14px;max-width:60ch}
+.options{display:grid;gap:10px}
+.opt{border:1px solid var(--rule);border-radius:12px;background:var(--surface);overflow:hidden}
+.opt-btn{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:14px 16px;font-size:16px;line-height:1.45}
+.opt-btn:disabled{color:var(--ink)}
+.opt-btn:not(:disabled):hover{background:var(--surface-2)}
+.opt-letter{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--rule);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--ink-soft);margin-top:-2px}
+.opt.v-best{border-color:var(--good);background:var(--good-bg)}
+.opt.v-best .opt-letter{background:var(--good);border-color:var(--good);color:var(--surface)}
+.opt.v-partial{border-color:var(--warn);background:var(--warn-bg)}
+.opt.v-partial .opt-letter{border-color:var(--warn);color:var(--warn)}
+.opt.v-wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.v-wrong .opt-letter{border-color:var(--bad);color:var(--bad)}
+.opt-fb{padding:0 18px 16px 58px;font-family:var(--read);font-size:16px;line-height:1.6}
+.opt-fb p{margin:0}
+.opt-fb .verdict{font-family:var(--ui);font-weight:700;font-size:14px;margin-bottom:4px}
+.v-best .verdict{color:var(--good)} .v-partial .verdict{color:var(--warn)} .v-wrong .verdict{color:var(--bad)}
+.step-aux{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:14px}
+.answer-tip{font-size:13px;color:var(--ink-soft)}
+.hint{margin:14px 0 0;padding:12px 16px;border-radius:10px;background:var(--surface-2);font-family:var(--read);font-size:16px;line-height:1.6;max-width:66ch}
+.keypoint{margin:24px 0 0;padding:16px 20px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0}
+.keypoint h4{margin:0 0 6px;font-size:15px}
+.keypoint p{margin:0;font-family:var(--read);font-size:17px;line-height:1.6}
+.next-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+
+/* Voices, findings, consequences, sources */
+.findings{margin:0 0 22px}
+.findings div{padding:8px 0;border-top:1px solid var(--rule)}
+.findings dt{font-size:13px;color:var(--ink-soft)}
+.findings dd{margin:2px 0 0;font-family:var(--read);font-size:16.5px;line-height:1.55;max-width:66ch}
+.voice{margin:0 0 22px;padding:14px 18px;background:var(--surface);border:1px solid var(--rule);border-radius:14px 14px 14px 4px;max-width:66ch}
+.voice figcaption{font-size:13px;font-weight:700;color:var(--ink-soft);margin-bottom:4px}
+.voice blockquote{margin:0;font-family:var(--read);font-size:17px;line-height:1.6}
+.conseq{margin-top:10px !important;padding-top:10px;border-top:1px dashed var(--rule);font-family:var(--ui);font-size:14.5px;line-height:1.5}
+.refs{margin-top:10px !important;font-family:var(--ui) !important;font-size:13px !important;line-height:1.5 !important;color:var(--ink-soft)}
+
+/* Summary */
+.summary{max-width:760px}
+.summary h3{font-size:26px;margin:0 0 6px}
+.score{font-size:18px;margin:0 0 6px}
+.score b{font-family:var(--num);font-size:34px;font-weight:500;margin-right:6px}
+.sum-msg{margin:0 0 22px;color:var(--ink-soft);max-width:64ch}
+.summary h4{margin:0;font-size:16px}
+.summary > h4:first-of-type{margin-top:0}
+.takeaways{list-style:none;padding:0;margin:10px 0 0}
+.takeaways li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--rule)}
+.tk-time{font-weight:650;color:var(--accent);font-size:14px}
+.tk-time .miss{display:block;font-size:12.5px;color:var(--warn);font-weight:600;margin-top:2px}
+.tk-text{font-family:var(--read);font-size:16.5px;line-height:1.6}
+.summary h4{margin-top:26px}
+.domains{list-style:none;margin:10px 0 0;padding:0}
+.domains li{display:grid;grid-template-columns:minmax(0,220px) 1fr 64px;gap:14px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);font-size:14.5px}
+.dom-bar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.dom-bar span{display:block;height:100%;background:var(--good)}
+.dom-num{text-align:right;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.discuss{margin:10px 0 0;padding-left:20px;max-width:68ch}
+.discuss li{padding:4px 0;font-family:var(--read);font-size:16px;line-height:1.55}
+@media (max-width:560px){.takeaways li{grid-template-columns:1fr;gap:4px}}
+
+/* Calculators */
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.tool{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:22px 24px 24px}
+.tool.wide{grid-column:1/-1}
+.tool h2{margin:0 0 4px;font-size:20px;font-weight:650}
+.tool-intro{margin:0 0 16px;color:var(--ink-soft);font-size:15px;max-width:72ch}
+.examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;font-size:14px;color:var(--ink-soft)}
+.chip{border:1px solid var(--rule);background:var(--ground);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600}
+.chip:hover{border-color:var(--accent)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px 14px;margin-bottom:18px}
+.field label{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:4px;font-weight:600}
+.field input,.field select{width:100%;height:42px;font-family:var(--num);font-size:19px;padding:6px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--ground);color:var(--ink)}
+.field select{font-family:var(--ui);font-size:15px}
+.field .inline{display:flex;gap:6px}
+.field .inline input{flex:1;min-width:0}
+.field .inline select{width:auto;flex:none}
+.wide .fields{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.empty{margin:0;color:var(--ink-soft);font-size:15px}
+.note{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:var(--warn-bg);font-size:15px}
+.abg-summary{margin:0 0 12px;font-size:18px;font-weight:650;max-width:70ch}
+.reason{margin:0;padding-left:24px}
+.reason li{padding:10px 0 10px 6px;border-top:1px solid var(--rule)}
+.reason li::marker{font-weight:700;color:var(--accent)}
+.reason strong{display:block;font-size:15px}
+.reason p{margin:2px 0 0;font-family:var(--read);font-size:16px;line-height:1.6;max-width:70ch}
+.results{margin:0}
+.results div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
+.results dt{font-size:14px;color:var(--ink-soft);font-weight:600;padding-top:3px}
+.results dd{margin:0}
+.results .big{font-family:var(--num);font-size:24px;font-variant-numeric:tabular-nums}
+.results .sub{display:block;font-size:14px;color:var(--ink-soft);margin-top:2px}
+.tone-good{color:var(--good)} .tone-bad{color:var(--bad)} .tone-warn{color:var(--warn)}
+.vt-row{display:flex;gap:6px;flex-wrap:wrap}
+.vt{border:1px solid var(--rule);border-radius:8px;padding:3px 10px 5px;font-family:var(--num);font-size:17px}
+.vt.on{border-color:var(--accent);background:var(--accent-soft)}
+.vt small{display:block;font-family:var(--ui);font-size:11.5px;color:var(--ink-soft)}
+@media (max-width:860px){.tools{grid-template-columns:1fr}}
+@media (max-width:480px){.results div{grid-template-columns:1fr;gap:2px}}
+
+/* Rounds */
+.rounds{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:start}
+.check-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
+.count{font-size:14px;color:var(--ink-soft)}
+.check-list{list-style:none;margin:8px 0 16px;padding:0}
+.check-list li + li{border-top:1px solid var(--rule)}
+.check{display:grid;grid-template-columns:22px 30px 1fr;gap:12px;align-items:start;padding:11px 0;cursor:pointer}
+.check input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--good)}
+.check .ltr{font-family:var(--num);font-size:24px;line-height:1;color:var(--accent);text-align:center}
+.check b{display:block;font-size:15.5px}
+.check .p{display:block;font-size:14.5px;color:var(--ink-soft);font-family:var(--read);line-height:1.5}
+.systems{margin:8px 0 0}
+.systems div{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--rule)}
+.systems dt{font-weight:650;font-size:15px}
+.systems dd{margin:0;font-size:15px}
+.systems dd i{display:block;margin-top:3px;font-family:var(--read);color:var(--ink-soft)}
+@media (max-width:900px){.rounds{grid-template-columns:1fr}.systems div{grid-template-columns:1fr;gap:2px}}
+
+footer{border-top:1px solid var(--rule);padding:20px 0 32px;color:var(--ink-soft);font-size:13.5px}
+footer p{margin:0 0 6px;max-width:84ch}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="40" height="26" viewBox="0 0 40 26" aria-hidden="true"><path d="M1 15 H11 L14 18 L18 3 L22 23 L25 15 H39" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <div>
+        <h1>ICU Bedside Practice</h1>
+        <p>ICU cases written for a PGY-3 running the unit. Every option explains itself, right or wrong, and shows what happens at the bedside.</p>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <button data-view="board" aria-current="page">Patients</button>
+      <button data-view="tools">Calculators</button>
+      <button data-view="rounds">Rounds checklist</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-board">
+    <div class="board-head">
+      <h2>Unit board</h2>
+      <span class="board-count" id="board-count"></span>
+    </div>
+    <p class="board-intro">Each bed is one patient followed from arrival through the decisions that decide the case: consultant pushback, order-set traps, and the moments when the monitor looks fine and the patient doesn't. Only first tries count toward the score.</p>
+    <div class="board" id="board" role="list"></div>
+  </section>
+
+  <section id="view-case" hidden></section>
+
+  <section id="view-tools" hidden>
+    <div class="tools">
+      <section class="tool wide" id="tool-abg" aria-labelledby="abg-h">
+        <h2 id="abg-h">Blood gas, step by step</h2>
+        <p class="tool-intro">Enter a gas to see the reasoning in the order you'd work through it at the bedside. Add sodium and chloride for the anion gap, and albumin to correct it.</p>
+        <div class="examples"><span>Load an example:</span>
+          <button class="chip" data-ex="dka">DKA</button>
+          <button class="chip" data-ex="diarrhea">Diarrhea</button>
+          <button class="chip" data-ex="vomit">Vomiting</button>
+          <button class="chip" data-ex="copd">COPD flare</button>
+          <button class="chip" data-ex="asa">Aspirin overdose</button>
+        </div>
+        <div class="fields">
+          <div class="field"><label for="abg-ph">pH</label><input id="abg-ph" type="number" step="0.01" inputmode="decimal" placeholder="7.40"></div>
+          <div class="field"><label for="abg-pco2">PaCO₂ (mmHg)</label><input id="abg-pco2" type="number" step="1" inputmode="decimal" placeholder="40"></div>
+          <div class="field"><label for="abg-hco3">HCO₃⁻ (mmol/L)</label><input id="abg-hco3" type="number" step="1" inputmode="decimal" placeholder="24"></div>
+          <div class="field"><label for="abg-na">Sodium (mmol/L)</label><input id="abg-na" type="number" step="1" inputmode="decimal" placeholder="140"></div>
+          <div class="field"><label for="abg-cl">Chloride (mmol/L)</label><input id="abg-cl" type="number" step="1" inputmode="decimal" placeholder="104"></div>
+          <div class="field"><label for="abg-alb">Albumin (g/dL or g/L)</label><input id="abg-alb" type="number" step="0.1" inputmode="decimal" placeholder="4.0"></div>
+        </div>
+        <div id="abg-out" aria-live="polite"></div>
+      </section>
+
+      <section class="tool" id="tool-vent" aria-labelledby="vent-h">
+        <h2 id="vent-h">Ventilator and ARDS</h2>
+        <p class="tool-intro">Tidal volume from predicted body weight, driving pressure, and the P/F ratio.</p>
+        <div class="examples"><button class="chip" data-fill="vent">Use Bed 2's numbers</button></div>
+        <div class="fields">
+          <div class="field"><label for="v-sex">Sex</label><select id="v-sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+          <div class="field"><label for="v-height">Height</label><div class="inline"><input id="v-height" type="number" inputmode="decimal" placeholder="175"><select id="v-hunit" aria-label="Height unit"><option value="cm">cm</option><option value="in">in</option></select></div></div>
+          <div class="field"><label for="v-pplat">Plateau (cmH₂O)</label><input id="v-pplat" type="number" inputmode="decimal" placeholder="28"></div>
+          <div class="field"><label for="v-peep">PEEP (cmH₂O)</label><input id="v-peep" type="number" inputmode="decimal" placeholder="10"></div>
+          <div class="field"><label for="v-pao2">PaO₂ (mmHg)</label><input id="v-pao2" type="number" inputmode="decimal" placeholder="80"></div>
+          <div class="field"><label for="v-fio2">FiO₂ (% or 0–1)</label><input id="v-fio2" type="number" step="0.05" inputmode="decimal" placeholder="0.6"></div>
+        </div>
+        <div id="vent-out" aria-live="polite"></div>
+      </section>
+
+      <section class="tool" id="tool-hemo" aria-labelledby="hemo-h">
+        <h2 id="hemo-h">Shock and fluids</h2>
+        <p class="tool-intro">MAP, shock index, the 30 mL/kg fluid volume, and norepinephrine dose conversion.</p>
+        <div class="examples"><button class="chip" data-fill="hemo">Use Bed 1's numbers</button></div>
+        <div class="fields">
+          <div class="field"><label for="h-sbp">Systolic (mmHg)</label><input id="h-sbp" type="number" inputmode="decimal" placeholder="120"></div>
+          <div class="field"><label for="h-dbp">Diastolic (mmHg)</label><input id="h-dbp" type="number" inputmode="decimal" placeholder="70"></div>
+          <div class="field"><label for="h-hr">Heart rate</label><input id="h-hr" type="number" inputmode="decimal" placeholder="80"></div>
+          <div class="field"><label for="h-wt">Weight</label><div class="inline"><input id="h-wt" type="number" inputmode="decimal" placeholder="70"><select id="h-wunit" aria-label="Weight unit"><option value="kg">kg</option><option value="lb">lb</option></select></div></div>
+          <div class="field" style="grid-column:span 2"><label for="h-ne">Norepinephrine</label><div class="inline"><input id="h-ne" type="number" step="0.01" inputmode="decimal" placeholder="0.1"><select id="h-neunit" aria-label="Norepinephrine unit"><option value="kgmin">mcg/kg/min</option><option value="min">mcg/min</option></select></div></div>
+        </div>
+        <div id="hemo-out" aria-live="polite"></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="view-rounds" hidden>
+    <div class="rounds">
+      <section class="tool" aria-labelledby="chk-h">
+        <div class="check-head"><h2 id="chk-h">Daily checklist</h2><span class="count" id="check-count"></span></div>
+        <p class="tool-intro">FAST HUGS BID: run through it for every patient, every day. Each item is quick to check and easy to forget.</p>
+        <ul class="check-list" id="checks"></ul>
+        <button class="btn-quiet" id="check-clear">Clear for the next patient</button>
+      </section>
+      <section class="tool" aria-labelledby="sys-h">
+        <h2 id="sys-h">Presenting on rounds</h2>
+        <p class="tool-intro">Go system by system, in the same order every time, so nothing gets skipped and the team knows where you are. Each line shows the kind of sentence to aim for.</p>
+        <dl class="systems">
+          <div><dt>One-liner</dt><dd>Age, key history, why they're in the ICU, and which ICU day.<i>“68-year-old woman with diabetes, ICU day 2 for septic shock from right lower lobe pneumonia.”</i></dd></div>
+          <div><dt>Overnight</dt><dd>New events, procedures, escalations.<i>“Norepinephrine weaned overnight, no new events.”</i></dd></div>
+          <div><dt>Neuro</dt><dd>Mental status, sedation and pain scores, delirium screen.<i>“Awake and following commands, RASS 0, CAM-ICU negative.”</i></dd></div>
+          <div><dt>Cardiovascular</dt><dd>Rhythm, MAP, vasopressor doses and their trend, volume status.<i>“Sinus in the 90s, MAP 68–75 on norepinephrine 0.05, down from 0.15.”</i></dd></div>
+          <div><dt>Respiratory</dt><dd>Oxygen or ventilator settings, latest gas, weaning plan.<i>“2 L nasal cannula, SpO₂ 95%, no gas today.”</i></dd></div>
+          <div><dt>Renal and fluids</dt><dd>Urine output, net balance, creatinine, electrolytes.<i>“Urine output 1.1 L, net positive 3.2 L since admission, creatinine down from 1.9 to 1.4.”</i></dd></div>
+          <div><dt>GI and nutrition</dt><dd>Diet or tube feeds, bowels, liver tests.<i>“Tolerating a regular diet, last bowel movement yesterday.”</i></dd></div>
+          <div><dt>Infection</dt><dd>Maximum temperature, white count, cultures, antibiotics with day number.<i>“Tmax 37.9, blood cultures no growth at 48 hours, ceftriaxone and azithromycin day 3.”</i></dd></div>
+          <div><dt>Heme</dt><dd>Hemoglobin, platelets, transfusions, clot prevention.<i>“Hemoglobin stable at 9.8, on subcutaneous heparin.”</i></dd></div>
+          <div><dt>Endocrine</dt><dd>Glucose range, insulin, steroids.<i>“Glucose 140–190 on basal-bolus insulin, hydrocortisone stopped yesterday.”</i></dd></div>
+          <div><dt>Lines and tubes</dt><dd>Every line, drain, and catheter, and whether each can come out.<i>“Right IJ central line day 2. Off pressors, so it can come out today.”</i></dd></div>
+          <div><dt>Goals and plan</dt><dd>Code status, family updates, readiness to transfer.<i>“Full code, daughter updated yesterday, likely ready for the ward tomorrow.”</i></dd></div>
+        </dl>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>For education and practice only, using fictional patients; not for decisions about real patients. Thresholds and doses follow guidance current to December 2026, including the Surviving Sepsis Campaign 2026, the IDSA 2025 complicated UTI guideline, the ATS 2024 ARDS update, the 2024 hyperglycemic crises consensus, and Baveno VII and VIII. Local protocols take priority.</p>
+    <p>Progress is kept only while this page is open.</p>
+  </div>
+</footer>
+<script>
+const DOMAINS = {
+  resus: 'Initial resuscitation',
+  pressors: 'Hemodynamics and vasopressors',
+  abx: 'Antimicrobials',
+  source: 'Source control',
+  vent: 'Ventilator management',
+  metabolic: 'Metabolic management',
+  airway: 'Airway and hemorrhage',
+  hepatology: 'Portal hypertension',
+  transitions: 'Transitions of care'
+};
+
+const CASES = [
+{
+  id: 'sepsis', bed: 1,
+  title: `Flank pain, fever, and a penicillin allergy on the banner`,
+  oneLiner: `68-year-old woman, 72 kg, with type 2 diabetes (on metformin and empagliflozin), CKD 3a (baseline creatinine 1.2), and recurrent UTIs. Two days of fever, left flank pain, and vomiting; confused since this morning.`,
+  focus: `Septic shock from an obstructed, infected kidney`,
+  discussion: [
+    `The pharmacist offered three antibiotics. What made all three wrong, and how quickly did you find it?`,
+    `The urologist said she was too unstable. How would you frame the counterargument, and what would you do if IR were unavailable?`,
+    `At 14 hours the MAP was at goal. Which findings told you the problem was flow rather than pressure, and why that inotrope?`,
+    `The guideline doesn't give a norepinephrine dose at which to add vasopressin. What's your own trigger, and why?`,
+    `When, if ever, would piperacillin-tazobactam be acceptable for an ESBL producer?`,
+    `Which decisions in this case rest on strong evidence, and which on convention or expert opinion?`
+  ],
+  uncertain: [
+    `Exact timing of vasopressin and hydrocortisone`,
+    `Which vasopressor to wean first`,
+    `Cardioversion first versus amiodarone first for unstable AF in sepsis`,
+    `Choice of inotrope in septic cardiomyopathy`,
+    `Short-course antibiotics in patients with shock, obstruction, and CKD`,
+    `Antibiotic maintenance dosing during evolving AKI`
+  ],
+  steps: [
+    {
+      time: `ED arrival`, domain: 'resus',
+      vitals: {hr:124, sbp:82, dbp:44, spo2:94, o2:`Room air`, rr:26, temp:39.4},
+      scene: `She's rigoring and oriented to person only. Her knees are mottled, capillary refill is 5 seconds, and her hands are cool. There's marked left costovertebral angle tenderness. One 18-gauge IV is in her left upper forearm.`,
+      labs: [[`Lactate`,`5.4 mmol/L`,'high'],[`Creatinine`,`2.1 mg/dL (baseline 1.2)`,'high'],[`Bicarbonate`,`15 mmol/L`,'low'],[`Anion gap`,`20`,'high'],[`Albumin`,`2.4 g/dL`,'low'],[`Glucose`,`268 mg/dL`,'high'],[`β-hydroxybutyrate`,`0.8 mmol/L`,'high'],[`Platelets`,`118 ×10⁹/L`,'low']],
+      findings: [[`Urinalysis`,`Nitrite positive, more than 100 WBC/hpf, many bacteria.`],[`Bedside ultrasound`,`Hyperdynamic LV, small collapsing IVC, A-lines in both lungs, moderate left hydronephrosis.`]],
+      question: `What are your first resuscitation orders?`,
+      hint: `Think about fluid volume and type, when to start a vasopressor, and a MAP target that fits her age.`,
+      options: [
+        {t:`30 mL/kg of lactated Ringer's (about 2.2 L) as boluses with reassessment, norepinephrine through the forearm IV if MAP stays low during fluids, and a MAP target of 60–65.`, v:'best', f:`30 mL/kg × 72 kg ≈ 2,160 mL. Balanced crystalloid is suggested over saline, and starting norepinephrine peripherally is suggested rather than waiting for central access, through a good proximal IV with frequent site checks. For patients 65 or older, the 2026 guideline suggests an initial MAP of 60–65 over higher targets.`},
+        {t:`2 L of 0.9% saline, and hold any vasopressor until a central line is in.`, v:'wrong', f:`Balanced crystalloids are suggested over saline, and waiting for a central line prolongs hypotension. Peripheral norepinephrine is the suggested bridge.`, c:`Her MAP falls to 52 and lactate rises to 6.3 by the 1-hour mark, and she's harder to rouse.`},
+        {t:`30 mL/kg of lactated Ringer's, with a MAP target of 80–85 because of her chronic hypertension.`, v:'wrong', f:`In older patients, higher targets haven't helped and may harm. OPTPRESS (age 65 or older) was stopped early: 90-day mortality was 39.3% when targeting 80–85 versus 28.6% when targeting 65–70, with no benefit even in patients with chronic hypertension. Higher targets also cause more atrial fibrillation.`, c:`Chasing 80–85 adds about 12 mcg/min of norepinephrine with no change in lactate or urine output.`},
+        {t:`30 mL/kg of lactated Ringer's, starting norepinephrine only once the full volume is in, whatever the MAP.`, v:'partial', f:`The fluid plan is right. But with a MAP of 57 and mottling, there's no reason to wait for the last bag. Starting norepinephrine during fluid resuscitation shortens the time she spends hypotensive.`}
+      ],
+      key: `<b>30 mL/kg balanced crystalloid</b> with reassessment, <b>early peripheral norepinephrine</b>, and an initial <b>MAP of 60–65 for patients 65 or older</b> (65 for younger adults). The bedside ultrasound has already shown you the likely source.`,
+      refs: [`Surviving Sepsis Campaign 2026 (Prescott et al., Crit Care Med)`, `OPTPRESS (Endo et al., Intensive Care Med 2025)`, `65 trial (Lamontagne et al., JAMA 2020)`]
+    },
+    {
+      time: `15 minutes`, domain: 'abx',
+      vitals: {hr:122, sbp:84, dbp:46, spo2:94, o2:`Room air`, rr:26, temp:39.4},
+      scene: `Fluids are running and two sets of blood cultures and a urine culture have been sent. The pharmacist catches you at the workstation.`,
+      voice: {who:`ED pharmacist`, line:`The sepsis order set defaults to ceftriaxone for a urinary source. Her banner says penicillin allergy, though. Do you want me to swap to aztreonam, or just go with pip-tazo? I can have any of them up in ten minutes.`},
+      question: `How do you answer the pharmacist?`,
+      hint: `For a complicated UTI, the most useful information for choosing an empiric drug is often already in the chart.`,
+      options: [
+        {t:`"Give me two minutes. I'm checking her recent cultures and asking her daughter about the allergy before I choose."`, v:'best', f:`Urine cultures from the past 3–6 months are the most useful single input for empiric therapy in complicated UTI, and an allergy label is only as good as its history. A two-minute check doesn't threaten the 1-hour target, and here it changes the answer.`},
+        {t:`Ceftriaxone 2 g IV, per the order set.`, v:'wrong', f:`The order set doesn't know her history. Six weeks ago she grew ESBL-producing E. coli resistant to ceftriaxone. In septic shock, the empiric regimen has to cover the organisms she's likely to have.`, c:`On an inactive drug, her vasopressor requirement keeps climbing until the lab calls at 11 hours: gram-negative rods in both blood culture sets, CTX-M detected.`},
+        {t:`Aztreonam 2 g IV, to avoid any beta-lactam cross-reactivity.`, v:'wrong', f:`ESBLs hydrolyze aztreonam, so it's unreliable against her likely organism. And as you'll see, the allergy history is low risk.`},
+        {t:`Piperacillin-tazobactam 4.5 g IV, since it's the broadest of the three.`, v:'wrong', f:`Broad isn't the same as active. Piperacillin-tazobactam isn't suggested for invasive ESBL infection; in the MERINO trial it had higher mortality than meropenem for ceftriaxone-resistant E. coli and Klebsiella bacteremia.`}
+      ],
+      key: `<b>Check prior cultures from the past 3–6 months and clarify the allergy before accepting an order-set default.</b> None of the three drugs offered is reliable for this patient.`,
+      refs: [`IDSA 2025 complicated UTI guideline (Trautner et al.)`, `Surviving Sepsis Campaign 2026: empiric coverage for patients at high risk of a specific resistant pathogen`]
+    },
+    {
+      time: `20 minutes`, domain: 'abx',
+      vitals: {hr:122, sbp:84, dbp:46, spo2:94, o2:`Room air`, rr:26, temp:39.4},
+      scene: `She was admitted 6 weeks ago with pyelonephritis. Her urine grew ESBL-producing E. coli, resistant to ceftriaxone and ciprofloxacin and susceptible to ertapenem, meropenem, and TMP-SMX. She was treated with IV ertapenem for 7 days. Her daughter says the "penicillin allergy" was an itchy rash a few days into amoxicillin at age 7: no hives, swelling, breathing trouble, blistering, or hospital stay. She had ertapenem last month without a reaction.`,
+      question: `What do you give, and at what dose?`,
+      hint: `Which carbapenem suits a patient in shock with an albumin of 2.4? And should her creatinine change the first dose?`,
+      options: [
+        {t:`Meropenem 1 g IV now as a full first dose, then prolonged infusions dosed with pharmacy as her kidney function changes.`, v:'best', f:`A carbapenem is the reliable choice for prior ESBL E. coli in septic shock. The allergy history is low risk: penicillin–carbapenem cross-reactivity is under 1%, and she has already tolerated ertapenem. Never reduce the first dose for kidney function. After the load, prolonged beta-lactam infusions are associated with lower mortality in sepsis.`},
+        {t:`Ertapenem 1 g IV, since she tolerated it and the isolate was susceptible.`, v:'partial', f:`It's active, and your allergy reasoning is right. But ertapenem is highly protein-bound, and with an albumin of 2.4 and shock, free-drug levels are unpredictable. Meropenem or imipenem is preferred in critically ill or hypoalbuminemic patients. Ertapenem becomes reasonable once she's out of shock.`},
+        {t:`Meropenem 500 mg IV, reduced for an estimated creatinine clearance of 29 mL/min.`, v:'wrong', f:`Right drug, wrong dose. Her creatinine isn't at steady state, so the clearance estimate is unreliable, and sepsis expands the volume of distribution. Underdosing early is the bigger risk. Give a full 1 g load and adjust maintenance doses with pharmacy.`},
+        {t:`Aztreonam plus vancomycin, avoiding all beta-lactams because of the allergy label.`, v:'wrong', f:`Aztreonam is unreliable against ESBL producers, and vancomycin doesn't cover gram-negative organisms. A remote, mild childhood rash is a low-risk history, and a carbapenem can be given without testing.`}
+      ],
+      key: `<b>Meropenem (or imipenem), full 1 g first dose, within the hour.</b> A remote mild rash is a low-risk penicillin history; penicillin–carbapenem cross-reactivity is under 1%. Use prolonged infusions after the load.`,
+      refs: [`MERINO (Harris et al., JAMA 2018)`, `Drug Allergy Practice Parameter (Khan et al., JACI 2022)`, `Prolonged vs intermittent beta-lactam infusion (Abdul-Aziz et al., JAMA 2024)`]
+    },
+    {
+      time: `2.5 hours`, domain: 'pressors',
+      vitals: {hr:118, sbp:92, dbp:52, spo2:95, o2:`2 L nasal cannula`, rr:24, temp:39.1},
+      drips: [[`Norepinephrine`,`22 mcg/min (0.31 mcg/kg/min), rising`]],
+      scene: `She has had 2,160 mL of lactated Ringer's and got meropenem at 40 minutes. Norepinephrine has climbed steadily to hold her MAP at 65. Capillary refill is 4 seconds, her knees are still mottled, and urine output is 15 mL/h.`,
+      labs: [[`Lactate`,`4.8 mmol/L`,'high']],
+      findings: [[`Passive leg raise`,`LVOT VTI rises 6% (fluid responsiveness usually needs about 10–15%).`],[`Bedside echo`,`Hyperdynamic LV, IVC 1.9 cm with less than 50% collapse, no B-lines.`]],
+      question: `Norepinephrine is at 0.31 mcg/kg/min and still rising. What's your hemodynamic plan?`,
+      hint: `The leg raise has already answered the fluid question. Think about a second, non-adrenergic agent and a hormone.`,
+      options: [
+        {t:`No more fluid for now. Add vasopressin at a fixed 0.03 units/min, start hydrocortisone 50 mg IV every 6 hours, and place an arterial line and central access.`, v:'best', f:`She isn't fluid-responsive (VTI up only 6%), so more fluid adds risk without benefit. The 2026 guideline suggests adding vasopressin as norepinephrine escalates (moderate certainty); it spares catecholamine and is associated with less atrial fibrillation. The guideline sets no numeric threshold, and VASSPR (2026) found no mortality difference between starting at 0.1 and at 0.4 mcg/kg/min. Hydrocortisone speeds shock reversal, with a small and uncertain effect on mortality.`},
+        {t:`Another 1 L bolus of lactated Ringer's, then reassess.`, v:'wrong', f:`The passive leg raise was negative, so she's unlikely to raise her cardiac output with more volume. Unguided boluses at this stage mostly add lung water.`, c:`After two more liters: SpO₂ 88% on 2 L, bilateral B-lines, and she needs high-flow oxygen. MAP is unchanged.`},
+        {t:`Keep titrating norepinephrine alone, and add vasopressin if it reaches 0.5 mcg/kg/min.`, v:'partial', f:`Defensible on mortality grounds (VASSPR found no difference between earlier and later starts), but 0.5 is beyond the range trials tested. Vasopressin's catecholamine-sparing effect and lower AF risk are the reasons to add it as doses climb. Hydrocortisone is also due.`},
+        {t:`Add epinephrine as the second vasopressor.`, v:'wrong', f:`The guideline order is norepinephrine, then vasopressin, then epinephrine. Epinephrine raises lactate, which you're using to track her, and causes more tachyarrhythmia. Her heart is currently hyperdynamic.`, c:`Heart rate climbs to 140 and lactate rises to 6.1, making the trend uninterpretable.`}
+      ],
+      key: `After the initial 30 mL/kg, <b>let a dynamic test decide on more fluid</b>. As norepinephrine escalates, <b>add fixed-dose vasopressin (0.03 units/min)</b>, then epinephrine if needed. <b>Hydrocortisone 200 mg/day</b> speeds shock reversal.`,
+      refs: [`Surviving Sepsis Campaign 2026`, `VASSPR (Peltan et al., JAMA 2026)`, `Passive leg raise accuracy (Bentzer et al., JAMA 2016)`, `ADRENAL and APROCCHSS (NEJM 2018)`]
+    },
+    {
+      time: `3 hours`, domain: 'source',
+      vitals: {hr:116, sbp:94, dbp:52, spo2:95, o2:`2 L nasal cannula`, rr:24, temp:39.0},
+      drips: [[`Norepinephrine`,`24 mcg/min`],[`Vasopressin`,`0.03 units/min`],[`Hydrocortisone`,`50 mg every 6 h`]],
+      scene: `The CT is back, and the nurse has paged urology.`,
+      findings: [[`CT abdomen and pelvis, non-contrast`,`8 mm obstructing stone in the left proximal ureter with moderate hydroureteronephrosis and perinephric stranding. No gas, no abscess.`]],
+      voice: {who:`Urologist, on call from home`, line:`I've seen the CT. She's on pressors with a lactate near 5. Anesthesia won't want her tonight, and frankly neither do I. Keep resuscitating, get her tuned up, and I'll stent her first case tomorrow morning.`},
+      question: `How do you respond?`,
+      hint: `What will actually stabilize her: more hours on pressors, or something else?`,
+      options: [
+        {t:`Push back: drainage is the resuscitation. Ask IR for a percutaneous nephrostomy under local anesthesia now (or a stent tonight, whichever is faster), and send the collecting-system urine for culture.`, v:'best', f:`An obstructed, infected kidney is a source-control emergency, and antibiotics penetrate an undrained, pressurized collecting system poorly. Early decompression, ideally within about 6 hours, is associated with lower mortality, and stent and nephrostomy work similarly well. The answer to "too unstable for the OR" is the route that can be done now, under local.`, c:`Pressed, the urologist agrees: "If IR can get a tube in under local faster than I can get an OR, do that." A left nephrostomy goes in at 5 hours and drains 60 mL of pus.`},
+        {t:`Accept a first-case stent tomorrow and keep optimizing overnight.`, v:'wrong', f:`Medical stabilization without drainage rarely succeeds in septic shock from obstruction, and delayed decompression is associated with higher odds of death.`, c:`By 6 hours: MAP 58 on norepinephrine 45 mcg/min, lactate 7.2, mottling to mid-thigh, urine output 5 mL/h.`},
+        {t:`Add an aminoglycoside to broaden coverage overnight and reassess the need for drainage in the morning.`, v:'wrong', f:`This isn't a coverage problem; meropenem is active. The problem is an undrained collecting system. More antibiotics won't substitute for source control, and an aminoglycoside adds kidney injury.`},
+        {t:`Start tamsulosin to help the stone pass and avoid a procedure.`, v:'wrong', f:`Medical expulsive therapy has no role in an infected, obstructed system in shock. Decompress now; definitive stone treatment comes after the infection is treated.`}
+      ],
+      key: `<b>Obstruction plus infection means urgent decompression</b>, ideally within about 6 hours, by whichever route is fastest (percutaneous nephrostomy or retrograde stent). Culture the collecting-system urine.`,
+      refs: [`Surviving Sepsis Campaign 2026: source control`, `Haas et al., J Urol 2020 (delayed decompression)`, `Pearle et al., J Urol 1998 (stent vs nephrostomy)`]
+    },
+    {
+      time: `8 hours`, domain: 'pressors',
+      vitals: {hr:158, sbp:76, dbp:40, spo2:94, o2:`3 L nasal cannula`, rr:26, temp:38.9},
+      drips: [[`Norepinephrine`,`30 mcg/min (0.42 mcg/kg/min)`],[`Vasopressin`,`0.03 units/min`],[`Hydrocortisone`,`50 mg every 6 h`]],
+      scene: `Her vasopressor needs rose transiently after the drainage, as expected. Now the monitor alarms: a fast, irregular rhythm, and her MAP has fallen from 66 to 52 in ten minutes. She's harder to wake.`,
+      labs: [[`Potassium`,`3.3 mmol/L`,'low'],[`Magnesium`,`1.4 mg/dL`,'low'],[`Ionized calcium`,`1.02 mmol/L`,'low'],[`Creatinine`,`2.6 mg/dL`,'high']],
+      findings: [[`12-lead ECG`,`Atrial fibrillation, ventricular rate about 155, narrow QRS, no ST elevation, QTc 440 ms.`],[`Limited echo`,`The LV looks less vigorous than on arrival. No pericardial effusion.`]],
+      voice: {who:`Bedside nurse`, line:`Do you want me to pull diltiazem? I have 20 mg ready, or I can give 5 of IV metoprolol.`},
+      question: `What do you do?`,
+      hint: `The rhythm changed first, then the pressure fell. Both drugs on offer lower blood pressure or contractility.`,
+      options: [
+        {t:`Treat it as unstable AF: synchronized cardioversion with cautious sedation, start IV amiodarone (150 mg over 10 minutes, then an infusion), and replace potassium and magnesium.`, v:'best', f:`Her MAP and mental status fell at the onset of AF, so the rhythm is driving the instability, and cardioversion is the treatment for that. Expect relapse: in critical illness, durable success is only about one in three, which is why amiodarone follows. Starting amiodarone first, with cardioversion ready if the MAP doesn't recover, is also defensible. Correct the triggers: K 3.3, Mg 1.4.`, c:`She converts to sinus at 96 with a MAP of 68 for 12 minutes, then AF returns at 140. On amiodarone, the rate settles to 105–115 by 10 hours.`},
+        {t:`Diltiazem 20 mg IV.`, v:'wrong', f:`Non-dihydropyridine calcium channel blockers are harmful with reduced LV function, and her LV now looks weaker. In a patient on two vasopressors, diltiazem's vasodilation and negative inotropy are a dangerous combination.`, c:`MAP 44 within 5 minutes; norepinephrine has to go to 50 mcg/min to recover it.`},
+        {t:`Metoprolol 5 mg IV.`, v:'wrong', f:`Beta-blockade in vasopressor-dependent septic shock lowered blood pressure and signaled harm in the STRESS-L trial, and the 2026 sepsis guideline suggests against beta-blockers as a treatment for septic shock.`, c:`MAP 48 and lactate 5.0 at the next check; the rate only falls to 132.`},
+        {t:`Add epinephrine to restore the MAP.`, v:'wrong', f:`More catecholamine will speed the AF and raise lactate. Treat the rhythm and its triggers, and keep catecholamine exposure down.`, c:`Rate 170, lactate 6.4.`}
+      ],
+      key: `New AF in septic shock: <b>cardiovert if it's causing instability</b>, expecting frequent relapse. <b>Amiodarone</b> is the practical drug when beta-blockers and calcium channel blockers are off the table. <b>Correct K and Mg</b>, limit catecholamines, and avoid diltiazem with reduced LV function.`,
+      refs: [`2023 ACC/AHA/ACCP/HRS atrial fibrillation guideline (Joglar et al.)`, `STRESS-L (Whitehouse et al., JAMA 2023)`, `Surviving Sepsis Campaign 2026: beta-blockers`]
+    },
+    {
+      time: `10 hours`, domain: 'pressors',
+      vitals: {hr:110, sbp:96, dbp:50, spo2:94, o2:`3 L nasal cannula`, rr:24, temp:38.6},
+      drips: [[`Norepinephrine`,`30 mcg/min`],[`Vasopressin`,`0.03 units/min`],[`Amiodarone`,`1 mg/min`]],
+      scene: `She's in rate-controlled AF with a MAP of 65. Her platelets are drifting down and the nephrostomy is draining well. The night intern stops you.`,
+      voice: {who:`Night intern`, line:`Her CHA₂DS₂-VASc is 4. Should we start a heparin drip for the AF?`},
+      question: `What do you tell the intern?`,
+      hint: `Weigh the stroke benefit of anticoagulating AF that arose during sepsis against her bleeding risk today.`,
+      options: [
+        {t:`No therapeutic anticoagulation for now. Continue prophylactic-dose VTE prevention, and reassess the AF and her stroke risk after she recovers.`, v:'best', f:`The benefit of anticoagulating AF that arises during sepsis is uncertain; in a large cohort, parenteral anticoagulation didn't reduce stroke and increased bleeding. She has a fresh nephrostomy, falling platelets, and evolving AKI. Note the score for follow-up, because AF that starts during sepsis often recurs later.`},
+        {t:`Yes, start a heparin infusion now.`, v:'wrong', f:`The score was built for stable outpatients and predicts poorly during sepsis. Here the bleeding risk is concrete.`, c:`At 14 hours the nephrostomy output turns frankly bloody and hemoglobin falls to 8.6. IR asks you to stop the heparin.`},
+        {t:`Start apixaban 5 mg twice daily.`, v:'wrong', f:`Same problem as heparin, plus absorption is unreliable in shock and her kidney function is changing. There's no indication for therapeutic anticoagulation today.`},
+        {t:`Stop all anticoagulation, including VTE prophylaxis, because of the AF.`, v:'wrong', f:`AF doesn't make VTE prophylaxis unsafe. Unless there's a specific contraindication, such as active bleeding from the nephrostomy, she still needs it.`}
+      ],
+      key: `AF arising during sepsis: <b>no routine therapeutic anticoagulation</b> during the acute illness, <b>keep VTE prophylaxis</b>, and plan a stroke-risk assessment after recovery.`,
+      refs: [`Walkey et al., JAMA Cardiology 2016`, `2023 ACC/AHA/ACCP/HRS atrial fibrillation guideline`]
+    },
+    {
+      time: `14 hours`, domain: 'pressors',
+      vitals: {hr:108, sbp:96, dbp:51, spo2:93, o2:`4 L nasal cannula`, rr:24, temp:38.2},
+      drips: [[`Norepinephrine`,`32 mcg/min (0.44 mcg/kg/min)`],[`Vasopressin`,`0.03 units/min`],[`Amiodarone`,`0.5 mg/min`]],
+      scene: `She's in rate-controlled AF. Her extremities are cool, mottling reaches mid-thigh, capillary refill is 5 seconds, and urine output has been 10 mL/h for 3 hours. Net fluid balance is +4.8 L.`,
+      voice: {who:`Bedside nurse`, line:`Her numbers look okay on the monitor, but she looks worse to me. Her legs are mottled again and she's barely made urine. The 2 pm lactate is back up. Do you want another liter?`},
+      labs: [[`Lactate`,`4.6 mmol/L (was 3.1)`,'high'],[`ScvO₂`,`52%`,'low'],[`Venous-arterial CO₂ gap`,`9 mmHg`,'high'],[`hs-troponin`,`410 ng/L`,'high']],
+      findings: [[`Passive leg raise`,`VTI up 4%: not fluid-responsive.`],[`Echo`,`LVEF about 30% with global hypokinesis and no regional wall-motion abnormality. LVOT VTI 11 cm. IVC 2.4 cm without variation. Bilateral B-lines.`]],
+      question: `MAP is at goal. What's going on, and what do you do?`,
+      hint: `On arrival her heart was hyperdynamic. Compare pressure with flow.`,
+      options: [
+        {t:`Low-output septic cardiomyopathy. Add dobutamine 2.5 mcg/kg/min (180 mcg/min) to the norepinephrine, titrate to capillary refill, ScvO₂, lactate, and urine output, and keep amiodarone running for rate control.`, v:'best', f:`Pressure is fine; flow isn't. A new LVEF of 30%, a VTI of 11 cm, an ScvO₂ of 52%, and a CO₂ gap above 6 all point to low cardiac output. The 2026 guideline suggests adding dobutamine to norepinephrine, or using epinephrine alone, for cardiac dysfunction with persistent hypoperfusion. Dobutamine speeds AV conduction, so rate control has to stay in place.`, c:`At 5 mcg/kg/min by 16 hours: capillary refill 3 seconds, ScvO₂ 68%, and she converts to sinus rhythm. By 20 hours, lactate is 2.4 and urine output 45 mL/h.`},
+        {t:`Give 1 L of lactated Ringer's.`, v:'wrong', f:`She isn't fluid-responsive (VTI up 4%), and she has B-lines and a plethoric IVC. More fluid will go to her lungs.`, c:`SpO₂ 84% on 4 L with diffuse crackles; she needs high-flow oxygen at 60 L/min and FiO₂ 0.7. Lactate unchanged.`},
+        {t:`Raise the MAP target to 75–80 with more norepinephrine.`, v:'wrong', f:`The problem is flow, not pressure. More vasoconstriction raises the afterload on a weak ventricle and can lower cardiac output further.`, c:`Lactate 5.8, capillary refill 6 seconds, dusky toes.`},
+        {t:`Switch to epinephrine as a single agent.`, v:'partial', f:`Guideline-acceptable, but a poorer fit here. Epinephrine raises lactate, which you're using to track her, and promotes tachyarrhythmia in a patient who just had rapid AF.`, c:`Perfusion improves a little, but AF speeds to 150 and lactate climbs to 6.5.`}
+      ],
+      key: `<b>A normal MAP doesn't mean adequate flow.</b> Rising lactate, long capillary refill, low ScvO₂, and a wide CO₂ gap on stable pressors should prompt a repeat echo. For septic cardiomyopathy with hypoperfusion, <b>add dobutamine to norepinephrine</b> or use epinephrine alone. The evidence is very low certainty, and levosimendan isn't suggested.`,
+      refs: [`Surviving Sepsis Campaign 2026: inotropes and levosimendan`, `CATS (Annane et al., Lancet 2007)`]
+    },
+    {
+      time: `15 hours`, domain: 'pressors',
+      vitals: {hr:112, sbp:98, dbp:52, spo2:93, o2:`4 L nasal cannula`, rr:23, temp:38.1},
+      drips: [[`Norepinephrine`,`30 mcg/min`],[`Vasopressin`,`0.03 units/min`],[`Dobutamine`,`2.5 mcg/kg/min`],[`Amiodarone`,`0.5 mg/min`]],
+      scene: `The ECG shows AF at 108 with nonspecific ST-T changes and no ST elevation. The echo shows global, not regional, hypokinesis.`,
+      voice: {who:`Cardiology fellow, on the phone`, line:`Troponin 410 and climbing, and her EF went from 60 to 30. Do you want us to take her to the cath lab, or should we at least start heparin for an NSTEMI?`},
+      question: `How do you answer?`,
+      hint: `Look at the pattern on the echo and the ECG, not just the troponin.`,
+      options: [
+        {t:`Neither. Global dysfunction without a regional wall-motion abnormality or ST elevation fits sepsis-related myocardial injury. Trend the troponin, repeat the echo after recovery, and revisit an ischemic workup if function doesn't return.`, v:'best', f:`Troponin rises are common in septic shock and track its severity. Septic cardiomyopathy is typically global and recovers over 7–10 days. Emergent angiography or heparin would add risk (a fresh nephrostomy, falling platelets, AKI) without a clear target. This is expert-opinion teaching rather than guideline-anchored.`},
+        {t:`Start a heparin infusion for presumed NSTEMI.`, v:'wrong', f:`This anchors on the troponin. The pattern doesn't fit a culprit coronary lesion, and her bleeding risks are real.`, c:`The nephrostomy output turns bloody and hemoglobin drops to 8.6.`},
+        {t:`Activate the cath lab.`, v:'wrong', f:`Without ST elevation or a regional wall-motion abnormality, emergent angiography has no target, and moving her now risks decompensation.`, c:`Cardiology reviews the ECG and echo and declines emergent angiography.`},
+        {t:`Start a beta-blocker to lower myocardial oxygen demand.`, v:'wrong', f:`Beta-blockers in vasopressor-dependent shock with low cardiac output are harmful. Her troponin reflects the shock state, so treat the shock.`}
+      ],
+      key: `<b>A troponin rise in septic shock usually means myocardial injury, not an MI.</b> Global dysfunction without a regional abnormality or ST elevation fits septic cardiomyopathy, which typically recovers in 7–10 days.`,
+      refs: [`Expert opinion`, `Surviving Sepsis Campaign 2026: beta-blockers`]
+    },
+    {
+      time: `40 hours`, domain: 'abx',
+      vitals: {hr:92, sbp:104, dbp:56, spo2:95, o2:`2 L nasal cannula`, rr:20, temp:37.4},
+      drips: [[`Norepinephrine`,`8 mcg/min`],[`Vasopressin`,`0.03 units/min`],[`Dobutamine`,`2.5 mcg/kg/min`],[`Amiodarone`,`0.5 mg/min`]],
+      scene: `She has been afebrile for 12 hours and is back in sinus rhythm. Lactate is 1.6, albumin 2.1, and creatinine peaked at 3.0.`,
+      findings: [[`Blood cultures`,`2 of 2 sets: E. coli. Rapid panel: CTX-M detected, no carbapenemase genes. The same organism grew from the ED urine and the nephrostomy urine.`],[`Susceptibilities`,`Resistant: ampicillin, ampicillin-sulbactam, cefazolin, ceftriaxone, cefepime, ciprofloxacin, levofloxacin. Susceptible: piperacillin-tazobactam (MIC 8), ertapenem, meropenem, TMP-SMX, gentamicin, nitrofurantoin.`]],
+      voice: {who:`Stewardship pharmacist`, line:`Her E. coli is pip-tazo susceptible. Can we de-escalate from meropenem to pip-tazo and spare the carbapenem?`},
+      question: `How do you respond to stewardship?`,
+      hint: `For ESBL producers, in-vitro susceptibility and clinical outcomes don't always agree. Which trial tested exactly this?`,
+      options: [
+        {t:`Decline. Continue meropenem as prolonged infusions dosed with pharmacy for her kidney function, and stop any vancomycin or aminoglycoside.`, v:'best', f:`In MERINO, for ceftriaxone-resistant E. coli or Klebsiella bacteremia (mostly from a urinary source), 30-day mortality was 12.3% with piperacillin-tazobactam versus 3.7% with meropenem, despite in-vitro susceptibility. IDSA guidance prefers a carbapenem for invasive ESBL infection. Stewardship is still served: no gram-positive organism grew, so stop the vancomycin.`},
+        {t:`Agree and switch to piperacillin-tazobactam.`, v:'wrong', f:`This is the in-vitro trap. Susceptibility testing for piperacillin-tazobactam against ESBL producers is unreliable, and the trial data point to harm in bacteremia.`, c:`On day 4: fever to 39.1, MAP 58 needing norepinephrine again, WBC 22, and a repeat blood culture grows E. coli.`},
+        {t:`Switch to cefepime as a carbapenem-sparing option.`, v:'wrong', f:`CTX-M enzymes hydrolyze cefepime, and the lab reports it resistant. It isn't an option.`},
+        {t:`Switch to ertapenem now to spare meropenem.`, v:'partial', f:`Ertapenem will be reasonable once she's off vasopressors, but she's still on three infusions with an albumin of 2.1. Meropenem or imipenem is preferred in critical illness and hypoalbuminemia; revisit in a day or two.`}
+      ],
+      key: `<b>For ESBL bacteremia, continue the carbapenem even if piperacillin-tazobactam tests susceptible.</b> Stop agents you no longer need, and switch to ertapenem only once she's out of shock.`,
+      refs: [`MERINO (Harris et al., JAMA 2018)`, `IDSA guidance on antimicrobial-resistant gram-negative infections`]
+    },
+    {
+      time: `42 hours`, domain: 'abx',
+      vitals: {hr:90, sbp:106, dbp:58, spo2:95, o2:`2 L nasal cannula`, rr:20, temp:37.3},
+      drips: [[`Norepinephrine`,`6 mcg/min`],[`Vasopressin`,`0.03 units/min`],[`Dobutamine`,`2.5 mcg/kg/min`]],
+      scene: `The stewardship pharmacist follows up: "Fine, meropenem it is. How long, and is there an oral plan?" Carbapenem susceptibility is confirmed despite last month's ertapenem course.`,
+      question: `What's your duration and step-down plan?`,
+      hint: `Count from the first day of active therapy, and pick an oral drug that is both active and reaches the blood and kidney.`,
+      options: [
+        {t:`About 7 days counted from the first meropenem dose. Step down to oral TMP-SMX once she's off vasopressors and absorbing, if her kidney function and potassium allow. If she stops improving, look for an undrained focus rather than extending the course.`, v:'best', f:`The 2025 IDSA guideline suggests 7 days for bacteremic complicated UTI that's improving on effective therapy, and an oral switch when an effective oral option exists. Its supporting trials mostly enrolled stable patients with source control and excluded septic shock and severe kidney disease, so say out loud that she's under-represented, and individualize if her course changes.`},
+        {t:`14 days of IV therapy, because she was bacteremic and in shock.`, v:'partial', f:`Not harmful in the short term, but there's no evidence it helps an improving patient with source control, and it means more line days, more resistance pressure, and more C. difficile risk. Seven days was non-inferior to 14 in bloodstream infection (BALANCE).`},
+        {t:`Step down to oral nitrofurantoin, since the isolate is susceptible.`, v:'wrong', f:`Nitrofurantoin doesn't reach meaningful blood or kidney tissue levels. It's a cystitis drug, not a treatment for pyelonephritis or bacteremia.`},
+        {t:`Step down to oral amoxicillin-clavulanate, since clavulanate inhibits ESBLs.`, v:'wrong', f:`Clavulanate inhibits many ESBLs in the lab, but her isolate is resistant to ampicillin-sulbactam, and amoxicillin-clavulanate isn't a reliable choice for ESBL bacteremia.`}
+      ],
+      key: `<b>About 7 days from the first active dose</b> for bacteremic complicated UTI with source control and improvement, with an <b>oral TMP-SMX</b> step-down once she's stable, absorbing, and her kidney function allows. Nitrofurantoin, fosfomycin, and amoxicillin-clavulanate aren't suggested for ESBL bacteremia.`,
+      refs: [`IDSA 2025 complicated UTI guideline: duration and IV-to-oral switch`, `BALANCE (NEJM 2025)`]
+    },
+    {
+      time: `Day 3`, domain: 'pressors',
+      vitals: {hr:84, sbp:112, dbp:60, spo2:95, o2:`2 L nasal cannula`, rr:18, temp:37.1},
+      drips: [[`Norepinephrine`,`4 mcg/min`],[`Vasopressin`,`0.03 units/min`],[`Amiodarone`,`0.5 mg/min`]],
+      scene: `Dobutamine came off at 56 hours. Lactate is 1.2 and creatinine is 2.2 and falling. Fluid balance is +6.2 L, with leg edema. Glucose runs 170–220 on insulin.`,
+      voice: {who:`Bedside nurse`, line:`She looks great today. Which pressor do you want off first, and what about the steroids?`},
+      question: `How do you de-escalate support?`,
+      hint: `The order of weaning is genuinely uncertain. The steroid question is not.`,
+      options: [
+        {t:`Wean norepinephrine off first, then vasopressin (either order is defensible), watching MAP after each change. Stop hydrocortisone once vasopressors are off, without a taper, and plan diuresis.`, v:'best', f:`Observational meta-analyses favor stopping norepinephrine first (less hypotension), other studies are mixed, no mortality difference has been shown, and guidelines don't address it. State the uncertainty and monitor. The steroid trials gave hydrocortisone for up to 7 days or until ICU discharge, without a taper.`, c:`A brief MAP dip to 61 for about 15 minutes after the first agent stops resolves on its own. She's off all vasopressors by 80 hours.`},
+        {t:`Taper hydrocortisone over 2 weeks to avoid adrenal insufficiency.`, v:'wrong', f:`A few days of stress-dose hydrocortisone doesn't need a long taper; the trial regimens stopped without one.`},
+        {t:`Stop norepinephrine, vasopressin, and hydrocortisone all at once.`, v:'wrong', f:`If her pressure drops afterward, you won't know which change caused it. Change one thing at a time.`},
+        {t:`Wean the pressors, but continue hydrocortisone for a full 7 days regardless.`, v:'partial', f:`Acceptable (APROCCHSS gave 7 days), but there's no need to continue once vasopressors are off, and the steroid is keeping her glucose at 170–220.`}
+      ],
+      key: `Wean vasopressors <b>one at a time</b> with monitoring; the order is uncertain. <b>Stop hydrocortisone when vasopressors are off</b>; no taper is needed after a short course. Then start de-resuscitation.`,
+      refs: [`Hammond et al., Pharmacotherapy 2019 (vasopressor discontinuation order)`, `ADRENAL and APROCCHSS (NEJM 2018)`]
+    },
+    {
+      time: `Day 4`, domain: 'transitions',
+      vitals: {hr:82, sbp:118, dbp:64, spo2:96, o2:`Room air`, rr:16, temp:36.9},
+      scene: `Off vasopressors, in sinus rhythm for 48 hours, and eating a soft diet. Creatinine is 1.9. A repeat limited echo shows an LVEF of 40–45%. Urology wants to keep the nephrostomy until definitive stone treatment after the infection is cleared. She's going to the ward.`,
+      question: `Which transfer plan is safest?`,
+      hint: `The most common failure with held medications is never restarting them, or restarting them too soon.`,
+      options: [
+        {t:`A written restart plan with criteria and an owner for each held drug (lisinopril once creatinine is stable and she's euvolemic; metformin once kidney function is stable and adequate; empagliflozin only after full recovery with normal intake), plus follow-up for the AF, a repeat echo, urology for the stone, and penicillin allergy delabeling.`, v:'best', f:`Each piece closes a known gap. AF during sepsis often recurs, so she needs rhythm follow-up and a stroke-risk discussion (CHA₂DS₂-VASc 4). Septic cardiomyopathy should recover; persistent dysfunction needs a different workup. A remote, mild rash is suitable for a direct oral amoxicillin challenge.`},
+        {t:`Restart all her home medications now that she's eating.`, v:'wrong', f:`Her creatinine is still 1.9 and recovering. Restarting the ACE inhibitor, metformin, and SGLT2 inhibitor now risks worsening AKI, lactic acidosis, and ketoacidosis.`, c:`The ward pharmacist declines to verify them and asks for restart criteria.`},
+        {t:`Hold all her home medications and let her primary care doctor sort out restarts after discharge.`, v:'partial', f:`Safe today, but this is how held medications get lost. Write the criteria and name who restarts each drug.`},
+        {t:`Continue amiodarone indefinitely, since the AF has resolved, and skip outpatient rhythm follow-up.`, v:'wrong', f:`Long-term amiodarone carries real toxicity, and resolved AF still needs follow-up because recurrence after sepsis-associated AF is common. Decide on stopping amiodarone before discharge and arrange follow-up.`}
+      ],
+      key: `Before she leaves the ICU: <b>a restart plan for every held drug</b>, <b>AF follow-up</b> with stroke-risk assessment, a <b>repeat echo</b>, <b>urology</b> for definitive stone treatment, and <b>penicillin allergy delabeling</b>.`,
+      refs: [`Surviving Sepsis Campaign 2026: transitions of care`, `ADA Standards of Care 2026: diabetes care in the hospital`, `Drug Allergy Practice Parameter 2022`]
+    }
+  ]
+},
+{
+  id: 'ards', bed: 2,
+  title: `Influenza ARDS and a ventilator that keeps alarming`,
+  oneLiner: `45-year-old man, 178 cm and 95 kg, with influenza A pneumonia and no chronic lung disease. Intubated in the ED for worsening hypoxemia.`,
+  focus: `Ventilator troubleshooting in severe ARDS`,
+  discussion: [
+    `When would you choose neuromuscular blockade over deeper sedation for dyssynchrony?`,
+    `How much hypercapnia are you willing to accept, and what would make you accept less?`,
+    `What's your threshold for calling the ECMO center, and what would make him a poor candidate?`,
+    `The ATS guideline suggests corticosteroids for ARDS in general. How does influenza as the cause change your thinking?`
+  ],
+  uncertain: [
+    `Best method for setting PEEP`,
+    `Neuromuscular blockade versus lighter sedation`,
+    `Whether corticosteroid effects differ by ARDS cause, including influenza`,
+    `Timing and patient selection for ECMO`
+  ],
+  steps: [
+    {
+      time: `ICU arrival`, domain: 'vent',
+      vitals: {hr:104, sbp:128, dbp:76, spo2:88, o2:`Ventilator`, rr:14, temp:38.4},
+      vent: [[`Mode`,`Volume control`],[`VT`,`700 mL`],[`Rate`,`14`],[`PEEP`,`5`],[`FiO₂`,`1.0`]],
+      scene: `His chest X-ray shows bilateral opacities, and a bedside echo shows normal function in both ventricles. The ED set the ventilator by his actual weight.`,
+      labs: [[`pH`,`7.31`,'low'],[`PaCO₂`,`48 mmHg`,'high'],[`PaO₂`,`58 mmHg`,'low']],
+      question: `What initial settings do you choose?`,
+      hint: `Predicted body weight for men = 50 + 0.91 × (height in cm − 152.4). Then think about minute ventilation and PEEP for severe ARDS.`,
+      options: [
+        {t:`VT 440 mL (6 mL/kg of predicted weight, about 73 kg), rate 24–26 to hold minute ventilation, higher PEEP (for example 14–16 from the high PEEP/FiO₂ table), and FiO₂ titrated to SpO₂ 88–95%.`, v:'best', f:`His P/F is 58: severe ARDS. Tidal volume follows predicted weight, not actual weight: 50 + 0.91 × 25.6 ≈ 73 kg, and 6 × 73 ≈ 440 mL. Raising the rate keeps minute ventilation near the current 9.8 L/min. The 2024 ATS update suggests higher PEEP, without recruitment maneuvers, in moderate to severe ARDS.`},
+        {t:`VT 570 mL (6 mL/kg of actual weight), rate 14, PEEP 5.`, v:'wrong', f:`Lung size follows height and sex, not weight. 570 mL is nearly 8 mL/kg of predicted weight, and PEEP 5 is too low for severe ARDS.`},
+        {t:`VT 440 mL and PEEP 14, leaving the rate at 14.`, v:'partial', f:`The volume and PEEP are right, but cutting the tidal volume from 700 to 440 without raising the rate drops minute ventilation by about 40%, and his CO₂ will climb fast.`},
+        {t:`Keep VT at 700 mL and raise PEEP to 15 to improve oxygenation.`, v:'wrong', f:`700 mL is nearly 10 mL/kg of predicted weight. Adding PEEP on top of a large tidal volume drives the plateau pressure up, and that combination injures lungs.`}
+      ],
+      key: `Severe ARDS start: <b>VT 6 mL/kg of predicted body weight</b>, <b>raise the rate</b> to keep minute ventilation, <b>higher PEEP</b> without recruitment maneuvers, and SpO₂ 88–95%. Then check the plateau pressure.`,
+      refs: [`ARDSNet (NEJM 2000)`, `ATS ARDS guideline update (Qadir et al., AJRCCM 2024)`]
+    },
+    {
+      time: `1 hour`, domain: 'vent',
+      vitals: {hr:112, sbp:132, dbp:80, spo2:86, o2:`Ventilator`, rr:26, temp:38.4},
+      vent: [[`VT`,`440 mL`],[`Rate`,`26`],[`PEEP`,`14`],[`FiO₂`,`0.8`],[`Peak`,`48 cmH₂O`],[`Plateau`,`26 cmH₂O`]],
+      scene: `The high-pressure alarm keeps sounding and his SpO₂ has dropped to 86%. He's coughing and biting on the tube. Breath sounds are equal on both sides, and his blood pressure is holding.`,
+      question: `Peak pressure 48, plateau 26. Where's the problem?`,
+      hint: `Peak pressure reflects resistance plus compliance; plateau reflects compliance alone. Look at the gap between them.`,
+      options: [
+        {t:`Airway resistance. The peak-to-plateau gap is 22. Check for a kinked or bitten tube, pass a suction catheter for secretions or a plug, look for bronchospasm, and add a bite block and analgesia.`, v:'best', f:`A peak-to-plateau gap above about 10 cmH₂O points to resistance, in the tube or the airways. The plateau is acceptable (26), so the lungs themselves haven't stiffened. Biting and secretions are the usual culprits in a freshly intubated, coughing patient.`},
+        {t:`Tension pneumothorax: needle decompression now.`, v:'wrong', f:`A pneumothorax stiffens the respiratory system and raises the plateau, usually with unequal breath sounds and falling blood pressure. His plateau is 26, his breath sounds are equal, and his pressure is stable.`},
+        {t:`Worsening ARDS: increase PEEP to 18.`, v:'wrong', f:`Worsening lung compliance raises the plateau. Here the plateau is acceptable and the excess pressure is resistive. More PEEP won't fix a bitten tube.`},
+        {t:`Lower the tidal volume to 300 mL to bring the peak pressure down.`, v:'wrong', f:`Peak pressure isn't the lung-protective target; plateau is. A smaller tidal volume won't relieve the obstruction and will worsen his CO₂.`}
+      ],
+      key: `<b>High peak with a normal plateau means resistance</b> (tube, secretions, bronchospasm). <b>High peak with a high plateau means compliance</b> (pneumothorax, mainstem intubation, worsening lung, high abdominal pressure).`,
+      refs: [`Standard respiratory mechanics`]
+    },
+    {
+      time: `4 hours`, domain: 'vent',
+      vitals: {hr:118, sbp:138, dbp:82, spo2:90, o2:`Ventilator`, rr:34, temp:38.2},
+      vent: [[`VT set`,`440 mL`],[`VT measured`,`up to 860 mL`],[`Rate set`,`26`],[`Rate measured`,`34`],[`PEEP`,`14`],[`FiO₂`,`0.7`]],
+      scene: `The tube is clear now and he has a bite block. At RASS −1 on a light propofol infusion, he's breathing hard against the ventilator. The waveform shows two breaths delivered back to back without full exhalation between them, and the measured tidal volume on those breaths is nearly double the set value.`,
+      question: `What is happening, and what do you do?`,
+      hint: `His own effort is triggering a second breath before the first one has emptied.`,
+      options: [
+        {t:`Double-triggering with breath stacking, delivering about 12 mL/kg. Treat pain and breathlessness first (analgesia-first sedation), adjust inspiratory time or flow to match his effort, and if it persists in early severe ARDS, give a short course of neuromuscular blockade (48 hours or less).`, v:'best', f:`Stacked breaths defeat lung protection: 860 mL is about 12 mL/kg of predicted weight. Start with analgesia and ventilator adjustments. The 2024 ATS update suggests neuromuscular blockers in early severe ARDS (conditional, low certainty), particularly when dyssynchrony with clinical worsening persists despite ventilator and sedation changes, for no more than 48 hours.`},
+        {t:`Switch to pressure support so he can breathe comfortably.`, v:'wrong', f:`With a drive this strong, pressure support will let him take very large, uncontrolled breaths, which is exactly what you're trying to prevent in severe ARDS.`},
+        {t:`Raise the set rate to 34 to match his breathing.`, v:'wrong', f:`A higher set rate doesn't stop him from triggering a second breath on top of the first, and it shortens exhalation, which invites auto-PEEP.`},
+        {t:`Deepen sedation to RASS −5 with propofol and a midazolam bolus.`, v:'partial', f:`Deeper sedation may stop the dyssynchrony, but benzodiazepine-heavy deep sedation prolongs ventilation and delirium. Treat pain and breathlessness first, then adjust the ventilator. If that fails, brief neuromuscular blockade is the targeted option.`}
+      ],
+      key: `<b>Double-triggering stacks breaths</b> and can nearly double the delivered tidal volume. Fix it with <b>analgesia-first sedation and ventilator adjustment</b>, and reserve <b>neuromuscular blockade (48 hours or less)</b> for early severe ARDS with persistent dyssynchrony.`,
+      refs: [`ATS ARDS guideline update 2024: neuromuscular blockers`, `ROSE (PETAL Network, NEJM 2019)`]
+    },
+    {
+      time: `8 hours`, domain: 'vent',
+      vitals: {hr:124, sbp:84, dbp:50, spo2:91, o2:`Ventilator`, rr:34, temp:38.0},
+      vent: [[`VT`,`440 mL`],[`Rate`,`34`],[`PEEP set`,`14`],[`Total PEEP (expiratory hold)`,`21 cmH₂O`],[`Plateau`,`33 cmH₂O`],[`FiO₂`,`0.6`]],
+      scene: `To bring his CO₂ down, the night team raised the set rate to 34. His blood pressure has drifted down over the past hour. The expiratory flow waveform doesn't return to zero before the next breath starts.`,
+      labs: [[`pH`,`7.22`,'low'],[`PaCO₂`,`64 mmHg`,'high']],
+      question: `What's causing the hypotension, and what do you do?`,
+      hint: `Compare the set PEEP with the total PEEP on the expiratory hold.`,
+      options: [
+        {t:`Auto-PEEP of 7 from too little expiratory time. Lower the rate (toward 26–28), shorten the inspiratory time, accept the hypercapnia, and if he crashes, briefly disconnect the circuit to let him exhale.`, v:'best', f:`Total PEEP of 21 minus set PEEP of 14 leaves 7 cmH₂O of intrinsic PEEP. Trapped gas raises intrathoracic pressure, cuts venous return, and drops blood pressure, and it pushed his plateau to 33. Giving the lung time to empty fixes both problems. Permissive hypercapnia is the price; ARDSNet tolerates a pH down to 7.15.`},
+        {t:`Give a 1 L fluid bolus for the hypotension.`, v:'wrong', f:`Fluid may briefly raise preload, but it doesn't address the cause and it adds lung water in ARDS. The fix is ventilatory.`},
+        {t:`Raise the rate to 38 to bring the CO₂ down.`, v:'wrong', f:`That shortens exhalation further and worsens the trapping. CO₂ and blood pressure will likely both get worse.`},
+        {t:`Increase the tidal volume to 8 mL/kg and lower the rate to 20.`, v:'wrong', f:`Trading rate for volume pushes the plateau pressure further above 30. Keep the tidal volume at 6 mL/kg or lower and accept the CO₂.`}
+      ],
+      key: `<b>Auto-PEEP = total PEEP on an expiratory hold − set PEEP.</b> It causes hypotension and high plateau pressures. Fix it with <b>more expiratory time</b> (lower rate, shorter inspiration), and disconnect briefly if he's crashing.`,
+      refs: [`ARDSNet protocol: pH management`, `Standard respiratory mechanics`]
+    },
+    {
+      time: `16 hours`, domain: 'vent',
+      vitals: {hr:104, sbp:118, dbp:68, spo2:90, o2:`Ventilator`, rr:28, temp:37.9},
+      vent: [[`VT`,`440 mL`],[`Rate`,`28`],[`PEEP`,`16`],[`FiO₂`,`0.8`],[`Plateau`,`29 cmH₂O`]],
+      scene: `The dyssynchrony and auto-PEEP are fixed, and he's no longer hypotensive. After more than 12 hours of lung-protective ventilation on higher PEEP, his oxygenation is still poor. A colleague suggests a recruitment maneuver.`,
+      labs: [[`pH`,`7.26`,'low'],[`PaCO₂`,`58 mmHg`,'high'],[`PaO₂`,`76 mmHg`,'low']],
+      question: `His P/F is about 95. What's your next step?`,
+      hint: `One option here has a mortality benefit; another has a strong recommendation against it.`,
+      options: [
+        {t:`Prone positioning for at least 16 hours a day, and call the regional ECMO center now in case proning fails.`, v:'best', f:`In PROSEVA, proning patients with a P/F under 150 on FiO₂ of 0.6 or more for about 16 hours a day lowered mortality. VV-ECMO is suggested for selected patients with severe ARDS once less invasive measures, including proning, have been used; an early call keeps that option open.`},
+        {t:`A recruitment maneuver at 40 cmH₂O for 60 seconds, then a decremental PEEP trial.`, v:'wrong', f:`The ART trial found higher mortality with prolonged recruitment and PEEP titration, and the 2024 ATS update strongly recommends against prolonged recruitment maneuvers (35 cmH₂O or more for over 60 seconds).`},
+        {t:`Start inhaled nitric oxide as the main rescue strategy.`, v:'wrong', f:`Nitric oxide can briefly improve oxygenation but hasn't improved survival, and it doesn't replace proning.`},
+        {t:`Go straight to VV-ECMO.`, v:'partial', f:`ECMO is reasonable to consider in severe ARDS, but guidance places it after lung-protective ventilation, higher PEEP, neuromuscular blockade, and proning have been tried. Call the center now, and prone first.`}
+      ],
+      key: `Severe ARDS escalation: <b>low tidal volume with plateau ≤ 30</b>, <b>higher PEEP without recruitment maneuvers</b>, <b>proning at least 16 hours a day</b> for P/F under 150, short-course neuromuscular blockade, then <b>VV-ECMO</b> in selected patients.`,
+      refs: [`PROSEVA (Guérin et al., NEJM 2013)`, `ART (JAMA 2017)`, `EOLIA (NEJM 2018)`, `ATS ARDS guideline update 2024`]
+    }
+  ]
+},
+{
+  id: 'dka', bed: 3,
+  title: `Two days after surgery, breathing fast with a normal-looking glucose`,
+  oneLiner: `54-year-old man, 88 kg, with type 2 diabetes on empagliflozin and metformin. Laparoscopic cholecystectomy 2 days ago; he kept taking empagliflozin through surgery. Nausea, poor intake, and fast breathing since this morning.`,
+  focus: `Euglycemic DKA from an SGLT2 inhibitor`,
+  discussion: [
+    `Who should have caught the empagliflozin before surgery, and what system fix would prevent this?`,
+    `Why do urine ketone strips mislead in both directions, at diagnosis and during recovery?`,
+    `How would you explain to the surgical team why he needs insulin with a glucose under 200?`,
+    `Would you ever restart an SGLT2 inhibitor in this patient? What would have to be true?`
+  ],
+  uncertain: [
+    `Best insulin infusion rate in euglycemic DKA`,
+    `Whether and when to rechallenge an SGLT2 inhibitor after DKA`,
+    `Exact phosphate threshold for replacement`
+  ],
+  steps: [
+    {
+      time: `Rapid response`, domain: 'metabolic',
+      vitals: {hr:118, sbp:118, dbp:72, spo2:97, o2:`Room air`, rr:30, temp:37.1},
+      scene: `He's breathing deeply and quickly. His abdomen is soft with healing port sites. The surgical team checked a fingerstick glucose of 188 and thought his diabetes was "under control."`,
+      labs: [[`Glucose`,`188 mg/dL (10.4 mmol/L)`,''],[`Sodium`,`136 mmol/L`,''],[`Chloride`,`102 mmol/L`,''],[`Bicarbonate`,`8 mmol/L`,'low'],[`Anion gap`,`26`,'high'],[`Venous pH`,`7.20`,'low'],[`β-hydroxybutyrate`,`6.2 mmol/L`,'high'],[`Lactate`,`1.3 mmol/L`,''],[`Potassium`,`4.8 mmol/L`,''],[`Lipase`,`normal`,''],[`Urine ketones`,`1+`,'']],
+      question: `What's the diagnosis?`,
+      hint: `The glucose is the distraction. Look at the anion gap and the β-hydroxybutyrate.`,
+      options: [
+        {t:`Euglycemic DKA from the SGLT2 inhibitor, triggered by surgery and poor intake.`, v:'best', f:`A high anion gap (26), β-hydroxybutyrate 6.2, pH 7.20, and a glucose under 200 make this euglycemic DKA. SGLT2 inhibitors lower glucose through the urine while insulin deficiency and fasting drive ketone production, so the usual glucose alarm never sounds. The 2024 consensus diagnoses DKA in anyone with diabetes regardless of glucose.`},
+        {t:`Starvation ketosis from postoperative fasting.`, v:'wrong', f:`Starvation ketosis rarely drops the bicarbonate below about 18. A bicarbonate of 8 with a pH of 7.20 is ketoacidosis.`},
+        {t:`Lactic acidosis from metformin.`, v:'wrong', f:`His lactate is 1.3. The gap is fully explained by ketones (β-hydroxybutyrate 6.2).`},
+        {t:`Not DKA, because glucose is under 250 and urine ketones are only 1+.`, v:'wrong', f:`Two traps. DKA doesn't require a high glucose, and urine nitroprusside strips detect acetoacetate, not β-hydroxybutyrate (the main ketone), so they underestimate ketosis. Measure blood β-hydroxybutyrate.`}
+      ],
+      key: `<b>Euglycemic DKA</b> is ketoacidosis with a glucose under 200 mg/dL, classically on an SGLT2 inhibitor around surgery, illness, or fasting. <b>Measure blood β-hydroxybutyrate</b>; urine strips underestimate it.`,
+      refs: [`Hyperglycemic crises consensus report (Umpierrez et al., Diabetes Care 2024)`]
+    },
+    {
+      time: `20 minutes`, domain: 'metabolic',
+      vitals: {hr:112, sbp:120, dbp:72, spo2:97, o2:`Room air`, rr:28, temp:37.1},
+      scene: `He's had 1 L of lactated Ringer's, and his potassium is 4.8. The surgical intern asks whether he really needs insulin "with a sugar under 200."`,
+      question: `How do you treat the ketoacidosis?`,
+      hint: `Insulin is what turns off ketone production. What do you need alongside it to keep the glucose safe?`,
+      options: [
+        {t:`Start an IV insulin infusion with dextrose (D5 or D10) running alongside it from the start, potassium in the fluids, and hourly glucose checks. Stop the empagliflozin.`, v:'best', f:`Insulin stops ketone production whatever the glucose. In euglycemic DKA, the 2024 consensus says to start 5–10% dextrose at the same time as the insulin, not later. With potassium at 4.8, insulin can start now; add potassium as it falls.`},
+        {t:`Hold insulin until his glucose rises above 250, and give fluids only.`, v:'wrong', f:`Fluids alone won't clear the ketoacidosis, and waiting for a glucose that may never come leaves him acidotic.`},
+        {t:`Give 10 units of subcutaneous rapid-acting insulin and recheck in 4 hours.`, v:'wrong', f:`With a pH of 7.20 and a bicarbonate of 8 two days after surgery, this isn't mild DKA. He needs a titratable IV infusion, and without dextrose he risks hypoglycemia.`},
+        {t:`Give sodium bicarbonate for the bicarbonate of 8.`, v:'wrong', f:`Bicarbonate is reserved for a pH below 7.0. Insulin and fluids will correct this acidosis, and bicarbonate can worsen hypokalemia.`}
+      ],
+      key: `In euglycemic DKA, run <b>an insulin infusion with dextrose from the start</b>. The usual potassium rules still apply. Stop the SGLT2 inhibitor.`,
+      refs: [`Hyperglycemic crises consensus report 2024`]
+    },
+    {
+      time: `8 hours`, domain: 'metabolic',
+      vitals: {hr:96, sbp:124, dbp:74, spo2:98, o2:`Room air`, rr:22, temp:36.9},
+      drips: [[`Insulin`,`0.05 units/kg/h`],[`Dextrose 10%`,`running`],[`0.9% saline`,`150 mL/h`]],
+      scene: `The ward team gave several liters of 0.9% saline before he came to the ICU. He feels better but is still breathing a little fast.`,
+      labs: [[`Sodium`,`140 mmol/L`,''],[`Chloride`,`117 mmol/L`,'high'],[`Bicarbonate`,`13 mmol/L`,'low'],[`Anion gap`,`10`,''],[`Venous pH`,`7.27`,'low'],[`β-hydroxybutyrate`,`0.9 mmol/L`,'high'],[`Glucose`,`176 mg/dL`,'']],
+      question: `The gap has closed, but the bicarbonate is only 13. How do you read this?`,
+      hint: `Look at the chloride, and at what the 2024 consensus uses to define resolution.`,
+      options: [
+        {t:`The ketosis is nearly cleared; the remaining acidosis is mostly hyperchloremic, from the saline. Switch to a balanced crystalloid, and keep the insulin and dextrose going until β-hydroxybutyrate is below 0.6.`, v:'best', f:`A chloride of 117 with a closed gap is a normal-gap acidosis from large volumes of saline. The 2024 consensus defines resolution as ketones below 0.6 mmol/L with a pH of 7.3 or more or a bicarbonate of 18 or more, and it specifically says not to use the anion gap. His β-hydroxybutyrate of 0.9 says he isn't quite there. Balanced crystalloids cause less hyperchloremia.`},
+        {t:`The DKA has resolved because the gap is closed; stop the insulin infusion.`, v:'wrong', f:`The 2024 consensus advises against using the gap to define resolution, and his β-hydroxybutyrate is still 0.9. Stopping now risks rebound ketoacidosis.`},
+        {t:`The ketoacidosis is getting worse; increase the insulin rate.`, v:'wrong', f:`The gap has closed and β-hydroxybutyrate has fallen from 6.2 to 0.9. The low bicarbonate comes from chloride, not ketones.`},
+        {t:`Continue insulin until the bicarbonate reaches 18, whatever the ketones show.`, v:'partial', f:`Bicarbonate is part of the definition, but in a hyperchloremic acidosis it can lag a day behind the ketones. Chasing it alone means unnecessary hours on an infusion; follow the ketones.`}
+      ],
+      key: `<b>Judge resolution by β-hydroxybutyrate (below 0.6), not the anion gap.</b> A closed gap with a low bicarbonate and a high chloride is <b>saline-induced hyperchloremic acidosis</b>; switch to a balanced crystalloid.`,
+      refs: [`Hyperglycemic crises consensus report 2024`, `Self et al., JAMA Netw Open 2020 (balanced crystalloids in DKA)`]
+    },
+    {
+      time: `12 hours`, domain: 'metabolic',
+      vitals: {hr:92, sbp:122, dbp:72, spo2:96, o2:`Room air`, rr:24, temp:36.8},
+      drips: [[`Insulin`,`0.05 units/kg/h`],[`Dextrose 10%`,`running`],[`Lactated Ringer's`,`125 mL/h`]],
+      scene: `He's now complaining of weakness and says he "can't get a full breath." Proximal strength is 4/5.`,
+      labs: [[`Phosphate`,`0.8 mg/dL (0.26 mmol/L)`,'low'],[`Potassium`,`3.6 mmol/L`,''],[`Ionized calcium`,`1.14 mmol/L`,''],[`β-hydroxybutyrate`,`0.5 mmol/L`,'']],
+      question: `What do you do about the phosphate?`,
+      hint: `Routine replacement isn't recommended in DKA, but a threshold and symptoms change that.`,
+      options: [
+        {t:`Replace it IV (for example potassium phosphate over several hours, per protocol), and monitor calcium and phosphate.`, v:'best', f:`Phosphate falls as insulin drives it into cells. Routine replacement isn't recommended, but severe hypophosphatemia (below about 1.0 mg/dL), especially with muscle weakness or respiratory or cardiac compromise, should be treated. Give it slowly, because rapid phosphate can cause hypocalcemia.`},
+        {t:`Give oral phosphate supplements.`, v:'partial', f:`Reasonable for milder deficits, but at 0.8 with breathing symptoms, oral replacement is too slow and often causes diarrhea. Use IV.`},
+        {t:`Don't replace it; routine phosphate replacement doesn't help in DKA.`, v:'wrong', f:`That's true of routine replacement, but this isn't routine. A level below 1.0 with weakness and breathlessness is the indication to treat.`},
+        {t:`Give 30 mmol of sodium phosphate IV over 30 minutes.`, v:'wrong', f:`Right idea, unsafe rate. Rapid IV phosphate can cause hypocalcemia, arrhythmias, and calcium-phosphate precipitation. Infuse it over several hours.`}
+      ],
+      key: `<b>No routine phosphate</b> in DKA, but <b>replace it when severe</b> (below about 1.0 mg/dL), especially with weakness or respiratory or cardiac compromise. Infuse slowly and watch the calcium.`,
+      refs: [`Hyperglycemic crises consensus report 2024`]
+    },
+    {
+      time: `Day 2`, domain: 'transitions',
+      vitals: {hr:84, sbp:128, dbp:76, spo2:98, o2:`Room air`, rr:16, temp:36.8},
+      scene: `β-hydroxybutyrate is 0.3, pH 7.34, bicarbonate 20. He's eating and wants to know what happens with his diabetes medicines. His HbA1c is 8.4%.`,
+      question: `What's the discharge plan?`,
+      hint: `Think about coming off the infusion, whether the SGLT2 inhibitor comes back, and what he needs to know before any future surgery.`,
+      options: [
+        {t:`Give basal insulin 1–2 hours before stopping the infusion. Don't routinely restart empagliflozin; use another regimen, and check C-peptide (and GAD antibodies) for unrecognized insulin deficiency. If an SGLT2 inhibitor is ever resumed, teach sick-day rules and the 3-day hold before surgery.`, v:'best', f:`The 2024 consensus advises against routinely restarting an SGLT2 inhibitor after DKA in type 2 diabetes. DKA on an SGLT2 inhibitor can unmask insulin deficiency, including latent autoimmune diabetes. FDA labeling advises stopping empagliflozin at least 3 days before scheduled surgery.`},
+        {t:`Restart empagliflozin at discharge, since the DKA was triggered by surgery.`, v:'wrong', f:`Surgery was the trigger, but the drug made the DKA possible, and he's still recovering. Routine restart isn't recommended.`},
+        {t:`Stop the infusion now and start basal insulin at bedtime.`, v:'wrong', f:`IV insulin stops working within minutes, while basal insulin takes hours to start. Without overlap, ketoacidosis can recur. Give basal insulin 1–2 hours before stopping the infusion.`},
+        {t:`Never use any SGLT2 inhibitor again, and look no further.`, v:'partial', f:`Avoiding it is reasonable for now, but SGLT2 inhibitors have real heart and kidney benefits, so a permanent ban may not suit every patient. The bigger miss is not checking for insulin deficiency, which would change his whole regimen.`}
+      ],
+      key: `<b>Overlap basal insulin by 1–2 hours</b> before stopping the infusion. <b>Don't routinely restart the SGLT2 inhibitor</b> after DKA, and look for insulin deficiency. If an SGLT2 inhibitor is used again: <b>sick-day rules and a 3-day hold before surgery</b>.`,
+      refs: [`Hyperglycemic crises consensus report 2024`, `FDA SGLT2 inhibitor labeling: perioperative hold`]
+    }
+  ]
+},
+{
+  id: 'gib', bed: 4,
+  title: `Cirrhosis, massive hematemesis, and banding that doesn't hold`,
+  oneLiner: `58-year-old man with alcohol-related cirrhosis (Child-Pugh C, 10 points) and ascites, with no prior bleeding. Vomiting large volumes of bright red blood for the past hour.`,
+  focus: `Refractory variceal bleeding`,
+  discussion: [
+    `When does the restrictive transfusion threshold not apply?`,
+    `He is Child-Pugh C with 10 points. If banding had worked, would he have qualified for pre-emptive TIPS, and what would that have changed?`,
+    `Stent or balloon: which does your hospital have, and who places it at 2 a.m.?`,
+    `How do you talk with him about transplant and alcohol on day 4?`
+  ],
+  uncertain: [
+    `Hemoglobin targets during active, massive bleeding`,
+    `Stent versus balloon tamponade where both are available`,
+    `Timing of TIPS beyond the 72-hour window`,
+    `Strength of evidence for alcohol-use medications in cirrhosis`
+  ],
+  steps: [
+    {
+      time: `Arrival`, domain: 'airway',
+      vitals: {hr:132, sbp:78, dbp:44, spo2:93, o2:`Room air`, rr:24, temp:36.6},
+      scene: `He has vomited about 1 L of bright red blood in the ED and is drowsy and confused (grade 2 encephalopathy). Two 16-gauge IVs are in.`,
+      labs: [[`Hemoglobin`,`8.6 g/dL`,'low'],[`Platelets`,`54 ×10⁹/L`,'low'],[`INR`,`2.3`,'high'],[`Fibrinogen`,`140 mg/dL`,'low'],[`Creatinine`,`1.0 mg/dL`,''],[`Lactate`,`4.1 mmol/L`,'high']],
+      question: `What's your resuscitation plan?`,
+      hint: `He's actively hemorrhaging. What does an early hemoglobin tell you during acute blood loss?`,
+      options: [
+        {t:`Intubate for airway protection, transfuse red cells now guided by his hemodynamics and ongoing loss rather than the hemoglobin, and aim for about 7–8 g/dL once bleeding is controlled. Don't give FFP to correct the INR.`, v:'best', f:`Hemoglobin lags behind acute blood loss, so 8.6 doesn't mean he's safe. The restrictive threshold is for stable patients; massive ongoing bleeding with shock is the exception. Ongoing hematemesis plus encephalopathy means a high aspiration risk, so secure the airway before endoscopy. In cirrhosis, the INR doesn't measure bleeding risk well, and FFP volume raises portal pressure.`},
+        {t:`Hold transfusion, because his hemoglobin is above 7.`, v:'wrong', f:`The restrictive threshold applies once bleeding is controlled and the patient is stable. With a MAP of 55, a lactate of 4.1, and ongoing hematemesis, he needs blood now.`, c:`His MAP falls to 48 and he becomes unresponsive while you wait for the next hemoglobin.`},
+        {t:`Give 4 units of FFP and a platelet transfusion to correct the INR and platelets before endoscopy.`, v:'wrong', f:`Correcting the INR with FFP doesn't reduce bleeding in cirrhosis and adds volume that raises portal pressure. Routine platelet correction isn't recommended either.`},
+        {t:`Activate the massive transfusion protocol and target a hemoglobin of 10 to stay ahead.`, v:'partial', f:`Activating the protocol is reasonable at this rate of loss, but don't overshoot. Transfusing above about 8 raises portal pressure and increases rebleeding.`}
+      ],
+      key: `In <b>active variceal hemorrhage</b>, transfuse by hemodynamics and ongoing loss, then switch to a <b>restrictive target of about 7–8 g/dL</b>. <b>Intubate</b> for ongoing hematemesis or encephalopathy. <b>No FFP</b> to chase the INR.`,
+      refs: [`Baveno VII (2022) and Baveno VIII (2026)`, `Villanueva et al., NEJM 2013`, `ESGE variceal hemorrhage guideline 2022`]
+    },
+    {
+      time: `30 minutes`, domain: 'hepatology',
+      vitals: {hr:118, sbp:92, dbp:54, spo2:99, o2:`Ventilator`, rr:16, temp:36.6},
+      scene: `He's intubated and has had 2 units of red cells. GI is on the way for endoscopy.`,
+      question: `Which medications should be running before endoscopy?`,
+      hint: `Lower the portal pressure, prevent infection, and help the endoscopist see.`,
+      options: [
+        {t:`Octreotide (50 mcg bolus, then 50 mcg/h), ceftriaxone 1 g IV, erythromycin 250 mg IV 30–120 minutes before endoscopy if the QTc allows, and a PPI until the source is known.`, v:'best', f:`A vasoactive drug should start before endoscopy and continue for 2–5 days. Antibiotic prophylaxis reduces infection, rebleeding, and death in cirrhosis with GI bleeding. Erythromycin before endoscopy clears blood from the stomach and improves the view; ESGE gives it a strong recommendation.`},
+        {t:`Tranexamic acid 1 g IV plus octreotide.`, v:'wrong', f:`In HALT-IT, tranexamic acid didn't reduce deaths from GI bleeding and increased venous thromboembolism, including in patients with liver disease. It isn't recommended.`},
+        {t:`Octreotide and a PPI; hold antibiotics, since he has no fever.`, v:'partial', f:`Antibiotic prophylaxis is recommended for everyone with cirrhosis and GI bleeding, fever or not. Erythromycin would also help the endoscopist.`},
+        {t:`Propranolol to lower portal pressure, plus a PPI.`, v:'wrong', f:`Nonselective beta-blockers prevent future bleeds in stable patients. In acute hemorrhage with shock, they blunt the heart-rate response and lower blood pressure, so hold them.`}
+      ],
+      key: `Before endoscopy: a <b>vasoactive drug</b>, <b>ceftriaxone</b>, <b>erythromycin 250 mg IV</b> (check the QTc), and a PPI until the source is known. <b>No tranexamic acid.</b>`,
+      refs: [`Baveno VII (2022)`, `ESGE variceal hemorrhage guideline 2022: erythromycin`, `HALT-IT (Lancet 2020)`]
+    },
+    {
+      time: `2 hours`, domain: 'hepatology',
+      vitals: {hr:128, sbp:80, dbp:46, spo2:98, o2:`Ventilator`, rr:16, temp:36.5},
+      drips: [[`Octreotide`,`50 mcg/h`],[`Norepinephrine`,`0.08 mcg/kg/min`]],
+      scene: `Endoscopy shows a large esophageal varix spurting at the gastroesophageal junction. Three bands are placed, but the bleeding continues and the view is lost. He's had 6 units of red cells.`,
+      voice: {who:`Gastroenterologist`, line:`I can't get control. What do you want to do?`},
+      question: `Endoscopic therapy has failed. What next?`,
+      hint: `You need something to stop the bleeding now, and a definitive treatment within hours.`,
+      options: [
+        {t:`Bridge with a covered esophageal stent (or balloon tamponade if no stent is available), and call IR for rescue TIPS.`, v:'best', f:`Baveno VII recommends balloon tamponade or a self-expanding metal stent as a bridge to definitive treatment such as covered TIPS, noting that stents are as effective as tamponade and safer. Balloon tamponade should be limited to about 24 hours because of pressure necrosis, perforation, and aspiration, and it needs a secured airway, which he has.`},
+        {t:`Repeat endoscopy and banding tomorrow morning.`, v:'wrong', f:`He's bleeding now, on a vasopressor, with 6 units in. Bleeding that persists despite drugs and endoscopy needs rescue therapy tonight.`},
+        {t:`Double the octreotide and add a vasopressin infusion.`, v:'wrong', f:`More vasoactive drug won't control a spurting varix that has failed banding, and high-dose vasopressin carries ischemic risk. Mechanical control and TIPS are the answer.`},
+        {t:`Emergency surgical portosystemic shunt.`, v:'wrong', f:`Emergency surgical shunts carry very high mortality in Child-Pugh C cirrhosis and have been replaced by TIPS.`}
+      ],
+      key: `<b>Refractory variceal bleeding</b>: bridge with a <b>covered esophageal stent or balloon tamponade (about 24 hours at most)</b>, then <b>rescue TIPS</b>. In high-risk patients whose bleeding is controlled endoscopically, <b>pre-emptive TIPS within 72 hours</b> (ideally within 24) is preferred.`,
+      refs: [`Baveno VII (2022) and Baveno VIII (2026)`, `Escorsell et al., Hepatology 2016 (stent vs balloon)`, `García-Pagán et al., NEJM 2010 (early TIPS)`]
+    },
+    {
+      time: `Day 2`, domain: 'hepatology',
+      vitals: {hr:92, sbp:108, dbp:62, spo2:97, o2:`2 L nasal cannula`, rr:18, temp:37.0},
+      drips: [[`Octreotide`,`50 mcg/h`]],
+      scene: `A covered rescue TIPS went in overnight and the bleeding stopped. He was extubated this morning. Now he's confused and drowsy again, with asterixis. There's no new bleeding.`,
+      labs: [[`Hemoglobin`,`8.0 g/dL`,'low'],[`Sodium`,`133 mmol/L`,'low'],[`Potassium`,`3.2 mmol/L`,'low'],[`Glucose`,`112 mg/dL`,''],[`WBC`,`9.8 ×10⁹/L`,''],[`Ammonia`,`98 µmol/L`,'high']],
+      question: `How do you manage his encephalopathy?`,
+      hint: `The TIPS diverts portal blood around the liver. Treat the encephalopathy and look for other precipitants.`,
+      options: [
+        {t:`Lactulose titrated to 2–3 soft stools a day plus rifaximin, correct the potassium, and look for precipitants (infection, sedatives, constipation, hypoglycemia). Keep protein intake normal.`, v:'best', f:`Encephalopathy is common after TIPS because the shunt bypasses the liver. Lactulose is first-line, and rifaximin adds benefit against recurrence. Low potassium increases ammonia production in the kidney. Don't restrict protein: malnutrition worsens outcomes in cirrhosis.`},
+        {t:`Restrict dietary protein to 0.5 g/kg/day.`, v:'wrong', f:`Protein restriction is outdated and harmful in cirrhosis, where muscle wasting is common. Aim for about 1.2–1.5 g/kg/day.`},
+        {t:`Trend ammonia every 6 hours to guide the lactulose dose.`, v:'wrong', f:`Ammonia levels correlate poorly with severity and shouldn't guide therapy. Titrate lactulose to stool output and mental status.`},
+        {t:`Lactulose alone, and order an urgent TIPS revision to narrow the shunt.`, v:'partial', f:`Lactulose is right. Narrowing the shunt is reserved for encephalopathy that doesn't respond to medical therapy; it isn't the first move on day 2.`}
+      ],
+      key: `<b>Encephalopathy after TIPS</b>: lactulose to 2–3 stools a day, add rifaximin, correct low potassium, and look for precipitants. <b>Don't restrict protein</b>, and don't chase ammonia levels.`,
+      refs: [`AASLD/EASL hepatic encephalopathy guideline (Vilstrup et al., Hepatology 2014)`, `Bureau et al., Ann Intern Med 2021 (rifaximin after TIPS)`]
+    },
+    {
+      time: `Day 4`, domain: 'transitions',
+      vitals: {hr:84, sbp:112, dbp:66, spo2:97, o2:`Room air`, rr:16, temp:36.8},
+      scene: `He's oriented, eating, and taking lactulose and rifaximin. His MELD-Na is 24. He says he wants to stop drinking.`,
+      question: `What's the plan for preventing rebleeding and for the longer term?`,
+      hint: `Think about what the TIPS already does, and which alcohol-use medications are safe in decompensated cirrhosis.`,
+      options: [
+        {t:`With a patent covered TIPS, he doesn't need a beta-blocker or a banding program to prevent rebleeding. Arrange Doppler ultrasound to confirm shunt function, refer for transplant evaluation, and treat the alcohol use disorder with counseling plus a liver-safe medication such as acamprosate or baclofen.`, v:'best', f:`Once a covered TIPS is in place and working, beta-blockers and banding aren't needed to prevent rebleeding; shunt patency is the priority. With decompensated cirrhosis and a MELD-Na of 24, he needs transplant referral. Acamprosate (adjusted for kidney function) and baclofen are used in cirrhosis, while naltrexone and disulfiram are avoided in decompensated disease.`},
+        {t:`Start carvedilol and schedule repeat banding every 2–4 weeks, as for any variceal bleed.`, v:'wrong', f:`That's standard rebleeding prevention without a TIPS. With a patent covered TIPS it isn't needed, and the beta-blocker adds hypotension risk.`},
+        {t:`Start naltrexone for the alcohol use disorder.`, v:'wrong', f:`Naltrexone is generally avoided in decompensated cirrhosis because of concern about liver toxicity. Acamprosate or baclofen are safer choices.`},
+        {t:`Refer for transplant only after 6 months of documented abstinence.`, v:'partial', f:`A fixed 6-month rule is no longer a universal requirement, and referral itself starts the assessment, support, and planning. Refer now and treat the alcohol use disorder in parallel.`}
+      ],
+      key: `After rescue TIPS: <b>Doppler surveillance</b> instead of beta-blockers and banding, <b>transplant referral</b> for decompensated cirrhosis, and <b>liver-safe alcohol-use treatment</b> (acamprosate or baclofen; avoid naltrexone and disulfiram).`,
+      refs: [`Baveno VII (2022) and Baveno VIII (2026)`, `AASLD guidance on alcohol-associated liver disease`]
+    }
+  ]
+}
+];
+
+const CHECKS = [
+  ['F', `Feeding`, `Eating, or on tube feeds? Start enteral nutrition early when it's safe.`],
+  ['A', `Analgesia`, `Pain assessed with a scale (CPOT or BPS if they can't self-report) and treated?`],
+  ['S', `Sedation`, `Lightest effective level? Agree on a RASS target and plan a daily sedation pause.`],
+  ['T', `Thromboprophylaxis`, `Clot prevention ordered, or a documented reason it's held?`],
+  ['H', `Head of bed`, `Raised 30–45° in ventilated patients to reduce aspiration?`],
+  ['U', `Ulcer prophylaxis`, `Stress ulcer prophylaxis only if indicated (for example ventilated or coagulopathic). Stop it when it isn't.`],
+  ['G', `Glucose`, `Roughly 140–180 mg/dL (7.8–10 mmol/L), avoiding hypoglycemia?`],
+  ['S', `Spontaneous breathing trial`, `If ventilated, eligible today for a sedation pause paired with a breathing trial?`],
+  ['B', `Bowel care`, `Last bowel movement? On a bowel regimen if taking opioids?`],
+  ['I', `Indwelling catheters`, `Can any line, urinary catheter, or drain come out today?`],
+  ['D', `De-escalation`, `Can antibiotics be narrowed or stopped, based on cultures and the clinical course?`]
+];
+
+const ABG_EXAMPLES = {
+  dka:      {ph:7.18, pco2:22, hco3:8,  na:131, cl:94,  alb:''},
+  diarrhea: {ph:7.29, pco2:30, hco3:14, na:138, cl:114, alb:''},
+  vomit:    {ph:7.52, pco2:47, hco3:37, na:138, cl:90,  alb:''},
+  copd:     {ph:7.25, pco2:75, hco3:32, na:'',  cl:'',  alb:''},
+  asa:      {ph:7.50, pco2:16, hco3:12, na:140, cl:104, alb:''}
+};
+const VERDICT = {
+  best:    {label:'Best answer', icon:'✓'},
+  partial: {label:'Partly right', icon:'◐'},
+  wrong:   {label:'Not the best choice', icon:'✕'}
+};
+const LETTERS = 'ABCD';
+const state = {view:'board', caseId:null, progress:{}};
+
+/* ---------- Pure helpers ---------- */
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function getCase(id){ return CASES.find(c => c.id === id); }
+function newProgress(c){
+  return {at:0, solved:{}, tried:{}, first:{}, revealed:{}, hint:{}, explainAll:{}, done:false,
+          order: c.steps.map(s => shuffle(s.options.map((_, i) => i)))};
+}
+function mapOf(v){ return Math.round((v.sbp + 2 * v.dbp) / 3); }
+function solvedCount(p){ return Object.keys(p.solved).length; }
+function firstCount(p){ return Object.values(p.first).filter(Boolean).length; }
+function fmt(n, d = 1){ const f = Math.pow(10, d); return String(Math.round(n * f) / f); }
+
+function ecgPath(beats){
+  let d = 'M0,30';
+  for (let b = 0; b < beats; b++){
+    const x = b * 100;
+    d += ` L${x+12},30 Q${x+16},23 ${x+20},30 L${x+28},30 L${x+31},34 L${x+35},5 L${x+39},41 L${x+42},30 L${x+54},30 Q${x+62},18 ${x+70},30 L${x+100},30`;
+  }
+  return d;
+}
+function plethPath(beats){
+  let d = 'M0,40';
+  for (let b = 0; b < beats; b++){
+    const x = b * 100;
+    d += ` C${x+8},40 ${x+14},9 ${x+24},9 C${x+32},9 ${x+38},26 ${x+44},28 C${x+48},29 ${x+50},23 ${x+54},23 C${x+66},23 ${x+80},40 ${x+100},40`;
+  }
+  return d;
+}
+
+/* ---------- Unit board ---------- */
+function statusOf(c){
+  const p = state.progress[c.id], n = c.steps.length;
+  if (!p) return {text:`${n} decisions`, btn:'Take this patient'};
+  if (p.done) return {text:`Done: ${firstCount(p)} of ${n} right first time`, btn:'Review'};
+  return {text:`Decision ${Math.min(solvedCount(p) + 1, n)} of ${n}`, btn:'Continue'};
+}
+function boardHTML(){
+  return CASES.map(c => {
+    const v = c.steps[0].vitals, st = statusOf(c);
+    return `<div class="bed" role="listitem">
+      <div class="bed-num" aria-hidden="true">${c.bed}</div>
+      <div class="bed-body">
+        <h3><span class="sr-only">Bed ${c.bed}: </span>${c.title}</h3>
+        <p class="bed-line">${c.oneLiner}</p>
+        <p class="bed-focus">${c.focus}</p>
+      </div>
+      <div class="mini-mon" role="img" aria-label="Arrival vitals: heart rate ${v.hr}, blood pressure ${v.sbp} over ${v.dbp}, oxygen saturation ${v.spo2} percent">
+        <span class="c-hr"><small>HR</small>${v.hr}</span>
+        <span class="c-bp"><small>BP</small>${v.sbp}/${v.dbp}</span>
+        <span class="c-spo2"><small>SpO₂</small>${v.spo2}</span>
+      </div>
+      <div class="bed-act">
+        <span class="bed-status">${st.text}</span>
+        <button class="btn" data-open="${c.id}">${st.btn}<span class="sr-only">: bed ${c.bed}</span></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- Case player ---------- */
+function monitorHTML(s, prev){
+  const v = s.vitals, beats = 16, W = beats * 100;
+  const beat = (60 / v.hr).toFixed(3) + 's';
+  const was = (txt) => txt ? `<span class="was">was ${txt}</span>` : '';
+  const ch = (k) => prev && prev[k] !== v[k];
+  const bpChanged = prev && (prev.sbp !== v.sbp || prev.dbp !== v.dbp);
+  const cell = (cls, label, num, sub, prevTxt) =>
+    `<div class="vital ${cls}"><span class="v-label">${label}</span><span class="v-num">${num}</span><span class="v-sub">${sub}</span>${was(prevTxt)}</div>`;
+  const row = (title, items) =>
+    `<div class="settings"><span class="set-title">${title}</span>${items.map(([k, val]) => `<span>${k}<b>${val}</b></span>`).join('')}</div>`;
+  const vent = v.o2 === 'Ventilator';
+  return `<section class="monitor" aria-label="Bedside monitor">
+    <div class="waves" aria-hidden="true" style="--beat:${beat}">
+      <div class="wave"><span class="w-label c-hr">II</span><svg width="${W}" height="46" viewBox="0 0 ${W} 46"><path d="${ecgPath(beats)}" fill="none" stroke="var(--mon-hr)" stroke-width="2" stroke-linejoin="round"/></svg></div>
+      <div class="wave"><span class="w-label c-spo2">Pleth</span><svg width="${W}" height="46" viewBox="0 0 ${W} 46"><path d="${plethPath(beats)}" fill="none" stroke="var(--mon-spo2)" stroke-width="2" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="vitals">
+      ${cell('c-hr', 'HR', v.hr, 'beats/min', ch('hr') && prev.hr)}
+      ${cell('c-bp', 'BP', `${v.sbp}/${v.dbp}`, s.hideMap ? 'MAP hidden' : `MAP ${mapOf(v)}`, bpChanged && `${prev.sbp}/${prev.dbp}`)}
+      ${cell('c-spo2', 'SpO₂', `${v.spo2}<small>%</small>`, v.o2, ch('spo2') && `${prev.spo2}%`)}
+      ${cell('c-rr', 'RR', v.rr, vent ? 'measured' : 'breaths/min', ch('rr') && prev.rr)}
+      ${cell('c-temp', 'Temp', `${v.temp.toFixed(1)}<small>°C</small>`, `${(v.temp * 9 / 5 + 32).toFixed(1)} °F`, ch('temp') && `${prev.temp.toFixed(1)}`)}
+    </div>
+    ${s.vent ? row('Ventilator', s.vent) : ''}
+    ${s.drips ? row('Infusions', s.drips) : ''}
+  </section>`;
+}
+
+function labsHTML(labs){
+  return `<dl class="labs">${labs.map(([k, val, flag]) =>
+    `<div><dt>${k}</dt><dd>${val}${flag ? `<span class="flag ${flag}">${flag === 'high' ? '↑ high' : '↓ low'}</span>` : ''}</dd></div>`
+  ).join('')}</dl>`;
+}
+
+function findingsHTML(items){
+  return `<dl class="findings">${items.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+}
+function voiceHTML(v){
+  return `<figure class="voice"><figcaption>${v.who}</figcaption><blockquote>“${v.line}”</blockquote></figure>`;
+}
+
+function timelineHTML(c, p){
+  const items = c.steps.map((s, i) => {
+    const unlocked = i === 0 || !!p.solved[i - 1];
+    const cur = p.at === i;
+    const cls = [p.solved[i] ? 'is-solved' : '', cur ? 'is-current' : '', unlocked ? '' : 'is-locked'].join(' ').trim();
+    const sub = p.solved[i] ? (p.first[i] ? 'Right first time' : 'Solved') : (cur ? 'Now' : '');
+    return `<li class="${cls}"><button data-goto="${i}" ${unlocked ? '' : 'disabled'} ${cur ? 'aria-current="step"' : ''}><span class="dot"></span><span class="tl-time">${s.time}</span><span class="tl-sub">${sub}</span></button></li>`;
+  });
+  if (p.done){
+    const cur = p.at === 'summary';
+    items.push(`<li class="is-solved ${cur ? 'is-current' : ''}"><button data-goto="summary" ${cur ? 'aria-current="step"' : ''}><span class="dot"></span><span class="tl-time">Summary</span><span class="tl-sub">${firstCount(p)} of ${c.steps.length} first time</span></button></li>`);
+  }
+  return `<nav class="timeline" aria-label="Case timeline"><ol>${items.join('')}</ol></nav>`;
+}
+
+function stepHTML(c, p, si){
+  const s = c.steps[si], solved = !!p.solved[si], tried = p.tried[si] || [], order = p.order[si];
+  const opts = order.map((oi, di) => {
+    const o = s.options[oi], t = tried.includes(oi), show = t || (solved && p.explainAll[si]);
+    const V = VERDICT[o.v];
+    return `<div class="opt ${show ? 'v-' + o.v : ''}">
+      <button class="opt-btn" data-oi="${oi}" ${solved || t ? 'disabled' : ''}><span class="opt-letter" aria-hidden="true">${LETTERS[di]}</span><span class="opt-text"><span class="sr-only">Option ${LETTERS[di]}: </span>${o.t}</span></button>
+      ${show ? `<div class="opt-fb" id="fb-${si}-${oi}" tabindex="-1"><p class="verdict"><span aria-hidden="true">${V.icon}</span> ${V.label}</p><p>${o.f}</p>${o.c ? `<p class="conseq"><b>At the bedside:</b> ${o.c}</p>` : ''}</div>` : ''}
+    </div>`;
+  }).join('');
+  const wrongTries = tried.filter(oi => s.options[oi].v !== 'best').length;
+  const aux = solved ? '' : `<div class="step-aux">
+      ${p.hint[si] ? '' : `<button class="btn-quiet" data-act="hint">Show a hint</button>`}
+      ${wrongTries > 0 ? `<button class="link-btn" data-act="reveal">Show me the answer</button>` : ''}
+      <span class="answer-tip">Keys A to D also choose an answer.</span>
+    </div>`;
+  const hint = p.hint[si] ? `<p class="hint"><b>Hint.</b> ${s.hint}</p>` : '';
+  const isLast = si === c.steps.length - 1;
+  const untried = s.options.some((o, oi) => !tried.includes(oi));
+  const refs = s.refs && s.refs.length ? `<p class="refs">Sources: ${s.refs.join('; ')}</p>` : '';
+  const after = solved ? `<div class="keypoint"><h4>Key point</h4><p>${s.key}</p>${refs}</div>
+      <div class="next-row">
+        <button class="btn" data-act="next">${isLast ? 'Finish the case' : 'Next decision'}</button>
+        ${untried && !p.explainAll[si] ? `<button class="btn-quiet" data-act="explain">Explain the other options</button>` : ''}
+      </div>` : '';
+  return `<article class="step" aria-labelledby="q-${si}">
+    <p class="step-time">${s.time}</p>
+    <p class="scene">${s.scene}</p>
+    ${s.labs ? labsHTML(s.labs) : ''}
+    ${s.findings ? findingsHTML(s.findings) : ''}
+    ${s.voice ? voiceHTML(s.voice) : ''}
+    <h3 class="question" id="q-${si}" tabindex="-1">${s.question}</h3>
+    <div class="options" role="group" aria-labelledby="q-${si}">${opts}</div>
+    ${aux}${hint}
+    <div class="after">${after}</div>
+  </article>`;
+}
+
+function domainStats(c, p){
+  const out = {};
+  c.steps.forEach((s, i) => {
+    const k = s.domain || 'other';
+    out[k] = out[k] || {n:0, f:0};
+    out[k].n += 1;
+    if (p.first[i]) out[k].f += 1;
+  });
+  return Object.entries(out);
+}
+function summaryHTML(c, p){
+  const n = c.steps.length, f = firstCount(p);
+  const msg = f === n
+    ? 'A clean run. Try another bed, and replay this one in a few days to check it has stuck.'
+    : f >= n / 2
+      ? 'Solid work. Replay this case tomorrow and pay attention to the steps marked below. Spacing practice out is what makes it stick.'
+      : "That's what practice is for. Read the key points below, then replay the case. The options shuffle each time, so you can't rely on their position.";
+  const doms = domainStats(c, p);
+  const domHTML = doms.length > 1 ? `<h4>By skill</h4><ul class="domains">${doms.map(([k, d]) => {
+      const pct = Math.round(100 * d.f / d.n);
+      return `<li><span class="dom-name">${DOMAINS[k] || k}</span><span class="dom-bar" aria-hidden="true"><span style="width:${pct}%"></span></span><span class="dom-num">${d.f} of ${d.n}</span></li>`;
+    }).join('')}</ul>` : '';
+  const disc = c.discussion && c.discussion.length ? `<h4>Questions to talk through with your attending</h4><ul class="discuss">${c.discussion.map(q => `<li>${q}</li>`).join('')}</ul>` : '';
+  const unc = c.uncertain && c.uncertain.length ? `<h4>Where the evidence is still uncertain</h4><ul class="discuss">${c.uncertain.map(q => `<li>${q}</li>`).join('')}</ul>` : '';
+  return `<section class="summary" aria-labelledby="sum-h">
+    <h3 id="sum-h" tabindex="-1">Case complete</h3>
+    <p class="score"><b>${f} of ${n}</b> decisions right on the first try.</p>
+    <p class="sum-msg">${msg}</p>
+    ${domHTML}
+    <h4>Key points from this patient</h4>
+    <ol class="takeaways">${c.steps.map((s, i) => `<li><span class="tk-time">${s.time}${p.first[i] ? '' : '<span class="miss">Review this one</span>'}</span><span class="tk-text">${s.key}</span></li>`).join('')}</ol>
+    ${disc}${unc}
+    <div class="next-row">
+      <button class="btn" data-act="replay">Replay this case</button>
+      <button class="btn-quiet" data-act="board">Back to the unit board</button>
+    </div>
+  </section>`;
+}
+
+function caseHTML(c, p){
+  const head = `<div class="case-head" id="case-top">
+      <button class="link-btn" data-act="board">Back to the unit board</button>
+      <h2 tabindex="-1">${c.title}</h2>
+      <p><strong>Bed ${c.bed}.</strong> ${c.oneLiner}</p>
+    </div>`;
+  if (p.at === 'summary') return head + `<div class="case-grid">${timelineHTML(c, p)}${summaryHTML(c, p)}</div>`;
+  const si = p.at, s = c.steps[si], prev = si > 0 ? c.steps[si - 1].vitals : null;
+  return head + monitorHTML(s, prev) + `<div class="case-grid">${timelineHTML(c, p)}${stepHTML(c, p, si)}</div>`;
+}
+
+/* ---------- Blood gas interpreter ---------- */
+function interpretABG(x){
+  const {ph, pco2, hco3} = x;
+  if (ph == null || pco2 == null || hco3 == null) return null;
+  if (ph < 6.5 || ph > 8 || pco2 < 10 || pco2 > 200 || hco3 < 1 || hco3 > 70){
+    return {error:'These values are outside what a living patient can have. Check the units: PaCO₂ should be in mmHg (multiply kPa by 7.5).'};
+  }
+  const notes = [], steps = [];
+  let summary = '';
+  const phCalc = 9 - Math.log10(24 * pco2 / hco3);
+  if (Math.abs(phCalc - ph) > 0.04){
+    notes.push(`From this PaCO₂ and HCO₃⁻, the pH should be about ${phCalc.toFixed(2)}. A difference this large usually means a typo, or values taken from different samples.`);
+  }
+
+  // 1. pH
+  const status = ph < 7.35 ? 'acidemia' : ph > 7.45 ? 'alkalemia' : 'normal';
+  steps.push({title:'Look at the pH', text:
+    status === 'acidemia' ? `pH ${ph.toFixed(2)} is below 7.35: acidemia.` :
+    status === 'alkalemia' ? `pH ${ph.toFixed(2)} is above 7.45: alkalemia.` :
+    `pH ${ph.toFixed(2)} is within 7.35–7.45. That can mean no disorder, or two disorders cancelling each other out. The next steps tell them apart.`});
+
+  // 2. Primary process
+  const lowH = hco3 < 22, highH = hco3 > 26, highC = pco2 > 45, lowC = pco2 < 35;
+  let primary = null, mixed = null, t2;
+  if (status === 'acidemia'){
+    if (lowH && highC){ mixed = 'acid'; t2 = `Both values push the pH down: HCO₃⁻ ${hco3} is low (metabolic) and PaCO₂ ${pco2} is high (respiratory). This is a mixed metabolic and respiratory acidosis. A patient with a metabolic acidosis who can't blow off CO₂ is often tiring.`; summary = 'Mixed metabolic and respiratory acidosis'; }
+    else if (lowH){ primary = 'metA'; t2 = `HCO₃⁻ ${hco3} is low (below 22), which explains the acidemia: a primary metabolic acidosis.`; }
+    else if (highC){ primary = 'respA'; t2 = `PaCO₂ ${pco2} is high (above 45), which explains the acidemia: a primary respiratory acidosis.`; }
+    else { t2 = 'Neither PaCO₂ nor HCO₃⁻ is clearly abnormal enough to explain the acidemia. Recheck the values, or consider a mild mixed picture.'; summary = 'Mild acidemia without a clear primary process'; }
+  } else if (status === 'alkalemia'){
+    if (highH && lowC){ mixed = 'alk'; t2 = `Both values push the pH up: HCO₃⁻ ${hco3} is high (metabolic) and PaCO₂ ${pco2} is low (respiratory). This is a mixed metabolic and respiratory alkalosis.`; summary = 'Mixed metabolic and respiratory alkalosis'; }
+    else if (highH){ primary = 'metK'; t2 = `HCO₃⁻ ${hco3} is high (above 26), which explains the alkalemia: a primary metabolic alkalosis.`; }
+    else if (lowC){ primary = 'respK'; t2 = `PaCO₂ ${pco2} is low (below 35), which explains the alkalemia: a primary respiratory alkalosis.`; }
+    else { t2 = 'Neither value is clearly abnormal enough to explain the alkalemia. Recheck the values.'; summary = 'Mild alkalemia without a clear primary process'; }
+  } else {
+    if (!lowH && !highH && !highC && !lowC){
+      t2 = 'PaCO₂ and HCO₃⁻ are both in range, so there is no primary disorder on these numbers. Still check the anion gap: a gap acidosis plus a metabolic alkalosis can hide behind normal values.';
+      summary = 'No primary acid–base disorder on these numbers';
+    } else if (lowH && lowC){
+      primary = ph < 7.40 ? 'metA' : 'respK';
+      t2 = `The pH is normal, but HCO₃⁻ and PaCO₂ are both low. Usually that's two processes cancelling out: a metabolic acidosis and a respiratory alkalosis. The pH leans ${ph < 7.40 ? 'acidic' : 'alkaline'}, so treat the ${ph < 7.40 ? 'metabolic acidosis' : 'respiratory alkalosis'} as primary and check whether the other is more than compensation.`;
+    } else if (highH && highC){
+      primary = ph < 7.40 ? 'respA' : 'metK';
+      t2 = `The pH is normal, but HCO₃⁻ and PaCO₂ are both high. Usually that's a respiratory acidosis and a metabolic alkalosis together. The pH leans ${ph < 7.40 ? 'acidic' : 'alkaline'}, so treat the ${ph < 7.40 ? 'respiratory acidosis' : 'metabolic alkalosis'} as primary and check whether the other is more than compensation.`;
+    } else {
+      t2 = 'The pH is normal and only one value is slightly outside its range. This may be lab variation or a subtle mixed disorder; read it alongside the clinical picture.';
+      summary = 'Borderline values with a normal pH';
+    }
+  }
+  steps.push({title:'Find the primary process', text:t2});
+
+  // 3. Compensation
+  let comp = null, compTxt = '';
+  if (primary === 'metA'){
+    const e = 1.5 * hco3 + 8, lo = e - 2, hi = e + 2;
+    compTxt = `Winter's formula: expected PaCO₂ = 1.5 × ${hco3} + 8 ± 2 = ${fmt(lo)}–${fmt(hi)} mmHg. Actual PaCO₂ is ${pco2}. `;
+    if (pco2 > hi){ compTxt += 'That is higher than expected, so there is also a respiratory acidosis. The patient is not breathing off enough CO₂ (tiring, sedated, or obstructed), which is a warning sign.'; comp = 'with a respiratory acidosis as well'; }
+    else if (pco2 < lo){ compTxt += 'That is lower than expected, so there is also a respiratory alkalosis (think salicylates, sepsis, liver failure, or pain).'; comp = 'with a respiratory alkalosis as well'; }
+    else { compTxt += 'That is within range: appropriate respiratory compensation.'; comp = 'with appropriate respiratory compensation'; }
+    summary = `Metabolic acidosis ${comp}`;
+  } else if (primary === 'metK'){
+    const e = 0.7 * hco3 + 21, lo = e - 2, hi = e + 2;
+    compTxt = `Expected PaCO₂ = 0.7 × ${hco3} + 21 ± 2 = ${fmt(lo)}–${fmt(hi)} mmHg. Actual PaCO₂ is ${pco2}. `;
+    if (pco2 > hi){ compTxt += 'That is higher than expected, so there is also a respiratory acidosis.'; comp = 'with a respiratory acidosis as well'; }
+    else if (pco2 < lo){ compTxt += 'That is lower than expected, so there is also a respiratory alkalosis.'; comp = 'with a respiratory alkalosis as well'; }
+    else { compTxt += 'That is within range: appropriate respiratory compensation. (Compensation rarely pushes PaCO₂ above about 55.)'; comp = 'with appropriate respiratory compensation'; }
+    summary = `Metabolic alkalosis ${comp}`;
+  } else if (primary === 'respA'){
+    const d = pco2 - 40, a = 24 + 0.1 * d, chr = 24 + 0.35 * d;
+    compTxt = `PaCO₂ is ${fmt(d, 0)} above 40. Expected HCO₃⁻ is about ${fmt(a)} if acute (it rises 1 per 10) or about ${fmt(chr)} if chronic (it rises 3.5 per 10). Actual HCO₃⁻ is ${hco3}. `;
+    if (hco3 < a - 2){ compTxt += 'That is lower than even acute compensation, so there is also a metabolic acidosis.'; summary = 'Respiratory acidosis with a metabolic acidosis as well'; }
+    else if (hco3 > chr + 2){ compTxt += 'That is higher than chronic compensation, so there is also a metabolic alkalosis (for example from diuretics or vomiting).'; summary = 'Respiratory acidosis with a metabolic alkalosis as well'; }
+    else if (Math.abs(hco3 - a) <= 2){ compTxt += 'That fits an acute respiratory acidosis.'; summary = 'Acute respiratory acidosis'; }
+    else if (Math.abs(hco3 - chr) <= 2){ compTxt += 'That fits a chronic, compensated respiratory acidosis.'; summary = 'Chronic respiratory acidosis'; }
+    else { compTxt += 'That sits between the acute and chronic values: most likely an acute-on-chronic respiratory acidosis.'; summary = 'Acute-on-chronic respiratory acidosis'; }
+  } else if (primary === 'respK'){
+    const d = 40 - pco2, a = 24 - 0.2 * d, chr = 24 - 0.4 * d;
+    compTxt = `PaCO₂ is ${fmt(d, 0)} below 40. Expected HCO₃⁻ is about ${fmt(a)} if acute (it falls 2 per 10) or about ${fmt(chr)} if chronic (it falls 4–5 per 10). Actual HCO₃⁻ is ${hco3}. `;
+    if (hco3 > a + 2){ compTxt += 'That is higher than expected, so there is also a metabolic alkalosis.'; summary = 'Respiratory alkalosis with a metabolic alkalosis as well'; }
+    else if (hco3 < chr - 2){ compTxt += 'That is lower than even chronic compensation, so there is also a metabolic acidosis.'; summary = 'Respiratory alkalosis with a metabolic acidosis as well'; }
+    else if (Math.abs(hco3 - a) <= 2){ compTxt += 'That fits an acute respiratory alkalosis.'; summary = 'Acute respiratory alkalosis'; }
+    else if (Math.abs(hco3 - chr) <= 2){ compTxt += 'That fits a chronic respiratory alkalosis.'; summary = 'Chronic respiratory alkalosis'; }
+    else { compTxt += 'That sits between the acute and chronic values: partly compensated.'; summary = 'Partly compensated respiratory alkalosis'; }
+  }
+  if (compTxt) steps.push({title:'Check the compensation', text:compTxt});
+
+  // 4. Anion gap and delta ratio
+  const hasMetAcid = (primary === 'metA') || mixed === 'acid' || /metabolic acidosis as well/.test(summary);
+  if (x.na != null && x.cl != null){
+    const ag = x.na - (x.cl + hco3);
+    let alb = x.alb;
+    if (alb != null && alb > 10) alb = alb / 10;
+    const agc = alb != null ? ag + 2.5 * (4 - alb) : null;
+    const use = agc != null ? agc : ag;
+    let t = `Anion gap = Na − (Cl + HCO₃⁻) = ${x.na} − (${x.cl} + ${hco3}) = ${fmt(ag)}.`;
+    if (agc != null) t += ` Corrected for an albumin of ${fmt(alb)} g/dL: ${fmt(ag)} + 2.5 × (4 − ${fmt(alb)}) = ${fmt(agc)}.`;
+    if (use > 12){
+      t += ` That is high (above about 12), so an anion gap metabolic acidosis is present${hasMetAcid ? '' : ', even though it isn’t the obvious disorder'}. Common causes (GOLDMARK): glycols, oxoproline, L-lactate, D-lactate, methanol, aspirin, renal failure, ketoacidosis.`;
+      steps.push({title:'Calculate the anion gap', text:t});
+      summary += `; high anion gap (${fmt(use)})`;
+      if (hco3 < 24){
+        const dr = (use - 12) / (24 - hco3);
+        let dt = `Delta ratio = (gap − 12) ÷ (24 − HCO₃⁻) = (${fmt(use)} − 12) ÷ (24 − ${hco3}) = ${dr.toFixed(2)}. `;
+        if (dr < 1){ dt += 'Below 1: HCO₃⁻ has fallen more than the gap explains, so there is also a normal-gap (hyperchloremic) acidosis, for example from diarrhea, large volumes of saline, or renal tubular acidosis.'; summary += ', plus a normal-gap acidosis'; }
+        else if (dr <= 2){ dt += 'Between 1 and 2: consistent with a pure anion gap acidosis.'; }
+        else { dt += 'Above 2: HCO₃⁻ is higher than the gap predicts, so there is also a metabolic alkalosis (for example from vomiting or diuretics), or a high baseline HCO₃⁻ from chronic CO₂ retention.'; summary += ', plus a metabolic alkalosis'; }
+        steps.push({title:'Check the delta ratio', text:dt + ' This assumes a normal gap of 12 and a normal HCO₃⁻ of 24.'});
+      } else {
+        steps.push({title:'Check the delta ratio', text:'The gap is high but HCO₃⁻ is not low. Something is adding bicarbonate back: a metabolic alkalosis is hiding the gap acidosis.'});
+        summary += ', with a hidden metabolic alkalosis';
+      }
+    } else {
+      t += ' That is normal (about 12 or less).';
+      if (hasMetAcid){ t += ' So this is a normal-gap (hyperchloremic) metabolic acidosis: think diarrhea, large volumes of saline, or renal tubular acidosis.'; summary += '; normal anion gap'; }
+      if (agc == null) t += ' Add albumin to correct it: low albumin can hide a high gap.';
+      steps.push({title:'Calculate the anion gap', text:t});
+    }
+  } else if (hasMetAcid){
+    steps.push({title:'Calculate the anion gap', text:'Enter sodium and chloride. In any metabolic acidosis, the anion gap is the next question.'});
+  }
+  return {notes, steps, summary: summary ? summary.charAt(0).toUpperCase() + summary.slice(1) + '.' : ''};
+}
+
+function abgHTML(r){
+  if (!r) return '<p class="empty">Enter pH, PaCO₂, and HCO₃⁻ to start, or load an example.</p>';
+  if (r.error) return `<p class="note">${r.error}</p>`;
+  return `${r.notes.map(n => `<p class="note">${n}</p>`).join('')}
+    ${r.summary ? `<p class="abg-summary">${r.summary}</p>` : ''}
+    <ol class="reason">${r.steps.map(s => `<li><strong>${s.title}</strong><p>${s.text}</p></li>`).join('')}</ol>`;
+}
+
+/* ---------- Ventilator and hemodynamics ---------- */
+const resRow = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+
+function ventHTML(x){
+  const rows = [];
+  if (x.height != null){
+    const cm = x.hunit === 'in' ? x.height * 2.54 : x.height;
+    if (cm < 120 || cm > 230) rows.push(resRow('Predicted weight', '<span class="tone-warn">Check the height and its unit.</span>'));
+    else {
+      const base = x.sex === 'f' ? 45.5 : 50, pbw = base + 0.91 * (cm - 152.4);
+      rows.push(resRow('Predicted body weight', `<span class="big">${pbw.toFixed(1)} kg</span><span class="sub">${base} + 0.91 × (${fmt(cm)} − 152.4)</span>`));
+      rows.push(resRow('Tidal volume', `<div class="vt-row">${[4,5,6,7,8].map(k => `<span class="vt ${k === 6 ? 'on' : ''}"><small>${k} mL/kg</small>${Math.round(pbw * k)} mL</span>`).join('')}</div><span class="sub">Start at 6 mL/kg. Go down toward 4 if the plateau pressure is above 30.</span>`));
+    }
+  }
+  if (x.pplat != null){
+    const hi = x.pplat > 30;
+    rows.push(resRow('Plateau pressure', `<span class="big ${hi ? 'tone-bad' : 'tone-good'}">${x.pplat} cmH₂O</span><span class="sub">${hi ? 'Above 30: lower the tidal volume.' : 'At or below 30: within the protective limit.'}</span>`));
+    if (x.peep != null){
+      const dp = x.pplat - x.peep, dhi = dp > 15;
+      rows.push(resRow('Driving pressure', `<span class="big ${dhi ? 'tone-bad' : 'tone-good'}">${fmt(dp)} cmH₂O</span><span class="sub">Plateau − PEEP. ${dhi ? 'Above 15 is linked to higher mortality; try a lower tidal volume.' : 'At or below 15: in the target range.'}</span>`));
+    }
+  }
+  if (x.pao2 != null && x.fio2 != null){
+    const fi = x.fio2 > 1 ? x.fio2 / 100 : x.fio2;
+    if (fi < 0.21 || fi > 1) rows.push(resRow('P/F ratio', '<span class="tone-warn">FiO₂ should be between 21% and 100% (0.21–1.0).</span>'));
+    else {
+      const pf = x.pao2 / fi;
+      let cat, tone;
+      if (pf > 300){ cat = 'Above 300: not in the ARDS range.'; tone = 'good'; }
+      else if (pf > 200){ cat = 'Mild ARDS range (201–300).'; tone = 'warn'; }
+      else if (pf > 100){ cat = 'Moderate ARDS range (101–200).'; tone = 'bad'; }
+      else { cat = 'Severe ARDS range (100 or less).'; tone = 'bad'; }
+      const prone = pf < 150 && fi >= 0.6 ? ' Under 150 on FiO₂ ≥ 0.6: consider prone positioning.' : '';
+      rows.push(resRow('P/F ratio', `<span class="big tone-${tone}">${Math.round(pf)}</span><span class="sub">${x.pao2} ÷ ${fi.toFixed(2)}. ${cat} The categories apply only if the other ARDS criteria are met, on PEEP of at least 5.${prone}</span>`));
+    }
+  }
+  return rows.length ? `<dl class="results">${rows.join('')}</dl>` : '<p class="empty">Enter a height for tidal volumes, pressures for driving pressure, or PaO₂ and FiO₂ for the P/F ratio.</p>';
+}
+
+function hemoHTML(x){
+  const rows = [];
+  const wt = x.wt != null ? (x.wunit === 'lb' ? x.wt * 0.4536 : x.wt) : null;
+  if (x.sbp != null && x.dbp != null){
+    const m = (x.sbp + 2 * x.dbp) / 3;
+    const tone = m < 60 ? 'tone-bad' : m < 65 ? 'tone-warn' : 'tone-good';
+    const note = m < 60 ? 'Below 60: under the septic shock target at any age.'
+      : m < 65 ? 'Between 60 and 65: within the suggested initial target for patients 65 or older, below the usual 65 for younger adults.'
+      : 'At or above 65.';
+    rows.push(resRow('MAP', `<span class="big ${tone}">${Math.round(m)} mmHg</span><span class="sub">(${x.sbp} + 2 × ${x.dbp}) ÷ 3. ${note}</span>`));
+  }
+  if (x.hr != null && x.sbp != null && x.sbp > 0){
+    const si = x.hr / x.sbp, tone = si >= 1 ? 'bad' : si > 0.7 ? 'warn' : 'good';
+    rows.push(resRow('Shock index', `<span class="big tone-${tone}">${si.toFixed(2)}</span><span class="sub">Heart rate ÷ systolic. Normal is about 0.5–0.7; 1.0 or more is a warning sign for shock.</span>`));
+  }
+  if (wt != null && wt > 0){
+    rows.push(resRow('30 mL/kg fluid', `<span class="big">${(wt * 30 / 1000).toFixed(1)} L</span><span class="sub">Initial crystalloid for sepsis with hypotension or lactate ≥ 4, given as boluses with reassessment.</span>`));
+  }
+  if (x.ne != null){
+    if (wt != null && wt > 0){
+      const perkg = x.neunit === 'min' ? x.ne / wt : x.ne;
+      const permin = x.neunit === 'min' ? x.ne : x.ne * wt;
+      const adv = perkg >= 0.25 ? ' At escalating doses like this, guidelines suggest adding fixed-dose vasopressin (0.03 units/min), without a set threshold, and IV hydrocortisone is commonly started.' : '';
+      rows.push(resRow('Norepinephrine', `<span class="big">${perkg.toFixed(2)} mcg/kg/min</span><span class="sub">Equal to ${permin.toFixed(1)} mcg/min at ${wt.toFixed(1)} kg.${adv}</span>`));
+    } else rows.push(resRow('Norepinephrine', '<span class="sub">Add a weight to convert the dose.</span>'));
+  }
+  return rows.length ? `<dl class="results">${rows.join('')}</dl>` : '<p class="empty">Enter a blood pressure for MAP, add heart rate for shock index, or add weight for fluid volume and dose conversion.</p>';
+}
+
+/* ---------- DOM wiring ---------- */
+function init(){
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const num = (id) => { const el = document.getElementById(id); const v = parseFloat(el.value); return Number.isFinite(v) ? v : null; };
+
+  function go(view){
+    state.view = view;
+    ['board', 'case', 'tools', 'rounds'].forEach(v => { $('#view-' + v).hidden = v !== view; });
+    const navKey = view === 'case' ? 'board' : view;
+    $$('.nav button').forEach(b => {
+      if (b.dataset.view === navKey) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    if (view === 'board') renderBoard();
+  }
+  function renderBoard(){
+    $('#board').innerHTML = boardHTML();
+    const done = CASES.filter(c => state.progress[c.id] && state.progress[c.id].done).length;
+    $('#board-count').textContent = `${done} of ${CASES.length} patients completed`;
+  }
+  function renderCase(){
+    const c = getCase(state.caseId);
+    $('#view-case').innerHTML = caseHTML(c, state.progress[c.id]);
+  }
+  function toCaseTop(focusSel){
+    const top = document.getElementById('case-top');
+    if (top) top.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'});
+    const f = focusSel && $(focusSel);
+    if (f) f.focus({preventScroll: true});
+  }
+  function openCase(id){
+    const c = getCase(id);
+    let p = state.progress[id];
+    if (!p) p = state.progress[id] = newProgress(c);
+    else if (p.done) p.at = 'summary';
+    state.caseId = id;
+    go('case');
+    renderCase();
+    toCaseTop('#case-top h2');
+  }
+  function choose(oi){
+    const c = getCase(state.caseId), p = state.progress[c.id], si = p.at;
+    if (si === 'summary' || p.solved[si]) return;
+    const tried = p.tried[si] || (p.tried[si] = []);
+    if (tried.includes(oi)) return;
+    tried.push(oi);
+    if (c.steps[si].options[oi].v === 'best'){
+      p.solved[si] = true;
+      p.first[si] = tried.length === 1 && !p.revealed[si];
+    }
+    renderCase();
+    const fb = document.getElementById(`fb-${si}-${oi}`);
+    if (fb){ fb.focus({preventScroll: true}); fb.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest'}); }
+  }
+  function reveal(){
+    const c = getCase(state.caseId), p = state.progress[c.id], si = p.at;
+    const best = c.steps[si].options.findIndex(o => o.v === 'best');
+    p.revealed[si] = true;
+    choose(best);
+  }
+  function next(){
+    const c = getCase(state.caseId), p = state.progress[c.id], si = p.at;
+    if (si === c.steps.length - 1){ p.done = true; p.at = 'summary'; renderCase(); toCaseTop('#sum-h'); }
+    else { p.at = si + 1; renderCase(); toCaseTop(`#q-${p.at}`); }
+  }
+
+  $('.nav').addEventListener('click', e => {
+    const b = e.target.closest('button[data-view]'); if (!b) return;
+    go(b.dataset.view);
+  });
+  $('#board').addEventListener('click', e => {
+    const b = e.target.closest('button[data-open]'); if (b) openCase(b.dataset.open);
+  });
+  $('#view-case').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    const c = getCase(state.caseId), p = state.progress[c.id];
+    if (b.dataset.oi !== undefined){ choose(+b.dataset.oi); return; }
+    if (b.dataset.goto !== undefined){
+      p.at = b.dataset.goto === 'summary' ? 'summary' : +b.dataset.goto;
+      renderCase(); toCaseTop(p.at === 'summary' ? '#sum-h' : `#q-${p.at}`); return;
+    }
+    switch (b.dataset.act){
+      case 'hint': p.hint[p.at] = true; renderCase(); break;
+      case 'reveal': reveal(); break;
+      case 'explain': p.explainAll[p.at] = true; renderCase(); break;
+      case 'next': next(); break;
+      case 'replay': state.progress[c.id] = newProgress(c); renderCase(); toCaseTop('#q-0'); break;
+      case 'board': go('board'); window.scrollTo(0, 0); break;
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (state.view !== 'case' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.closest && e.target.closest('input, select, textarea')) return;
+    const c = getCase(state.caseId), p = state.progress[c.id];
+    if (p.at === 'summary' || p.solved[p.at]) return;
+    const k = e.key.toLowerCase();
+    let idx = 'abcd'.indexOf(k); if (idx < 0) idx = '1234'.indexOf(k);
+    if (idx < 0 || k.length !== 1) return;
+    const order = p.order[p.at];
+    if (idx < order.length){ e.preventDefault(); choose(order[idx]); }
+  });
+
+  // Blood gas
+  const abgIds = ['ph', 'pco2', 'hco3', 'na', 'cl', 'alb'];
+  const renderABG = () => {
+    const x = {}; abgIds.forEach(k => { x[k] = num('abg-' + k); });
+    $('#abg-out').innerHTML = abgHTML(interpretABG(x));
+  };
+  $('#tool-abg').addEventListener('input', renderABG);
+  $('#tool-abg').addEventListener('click', e => {
+    const b = e.target.closest('button[data-ex]'); if (!b) return;
+    const ex = ABG_EXAMPLES[b.dataset.ex];
+    abgIds.forEach(k => { document.getElementById('abg-' + k).value = ex[k]; });
+    renderABG();
+  });
+
+  // Ventilator
+  const renderVent = () => {
+    $('#vent-out').innerHTML = ventHTML({sex: $('#v-sex').value, height: num('v-height'), hunit: $('#v-hunit').value,
+      pplat: num('v-pplat'), peep: num('v-peep'), pao2: num('v-pao2'), fio2: num('v-fio2')});
+  };
+  $('#tool-vent').addEventListener('input', renderVent);
+  $('#tool-vent').addEventListener('change', renderVent);
+
+  // Hemodynamics
+  const renderHemo = () => {
+    $('#hemo-out').innerHTML = hemoHTML({sbp: num('h-sbp'), dbp: num('h-dbp'), hr: num('h-hr'), wt: num('h-wt'),
+      wunit: $('#h-wunit').value, ne: num('h-ne'), neunit: $('#h-neunit').value});
+  };
+  $('#tool-hemo').addEventListener('input', renderHemo);
+  $('#tool-hemo').addEventListener('change', renderHemo);
+
+  // "Use Bed N's numbers"
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button[data-fill]'); if (!b) return;
+    const set = (id, v) => { document.getElementById(id).value = v; };
+    if (b.dataset.fill === 'vent'){
+      set('v-sex', 'm'); set('v-height', 178); set('v-hunit', 'cm'); set('v-pplat', 29); set('v-peep', 16); set('v-pao2', 76); set('v-fio2', 0.8);
+      renderVent();
+    } else {
+      set('h-sbp', 82); set('h-dbp', 44); set('h-hr', 124); set('h-wt', 72); set('h-wunit', 'kg'); set('h-ne', 22); set('h-neunit', 'min');
+      renderHemo();
+    }
+  });
+
+  // Rounds checklist
+  $('#checks').innerHTML = CHECKS.map(([l, n, t], i) =>
+    `<li><label class="check"><input type="checkbox" data-ci="${i}"><span class="ltr" aria-hidden="true">${l}</span><span><b>${n}</b><span class="p">${t}</span></span></label></li>`).join('');
+  const updateCount = () => {
+    const done = $$('#checks input:checked').length;
+    $('#check-count').textContent = `${done} of ${CHECKS.length} checked`;
+  };
+  $('#checks').addEventListener('change', updateCount);
+  $('#check-clear').addEventListener('click', () => { $$('#checks input').forEach(i => { i.checked = false; }); updateCount(); });
+
+  renderBoard(); renderABG(); renderVent(); renderHemo(); updateCount();
+}
+
+if (typeof document !== 'undefined') init();
+</script>
+</body>
+</html>
