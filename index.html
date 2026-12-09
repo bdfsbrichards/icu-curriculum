@@ -424,7 +424,16 @@ const CASES = [
     `Ertapenem versus meropenem in hypoalbuminemia`,
     `Oral step-down in gram-negative bacteremia, including oral fosfomycin`,
     `Hydrocortisone duration and stopping rule`,
-    `Active fluid removal after resuscitation`
+    `Active fluid removal after resuscitation`,
+    `When to restart an ACE inhibitor after acute kidney injury`,
+    `Restarting metformin at an eGFR of 30–44 after a hold`,
+    `Restarting an SGLT2 inhibitor after urosepsis with recurrent UTIs`,
+    `Anticoagulation after cardioversion in sepsis-onset AF`,
+    `How long to continue amiodarone after sepsis-onset AF`,
+    `Inpatient direct amoxicillin challenge without an allergist`,
+    `Timing of definitive stone treatment after drainage`,
+    `Post-sepsis follow-up services and structured discharge planning`,
+    `Timing of the repeat echocardiogram`
   ],
   steps: [
     {
@@ -447,7 +456,7 @@ const CASES = [
     {
       time: `15 minutes`, domain: 'abx',
       vitals: {hr:122, sbp:84, dbp:46, spo2:94, o2:`Room air`, rr:26, temp:39.4},
-      scene: `Fluids are running, her metformin and empagliflozin are on hold, and two sets of blood cultures and a urine culture have been sent. The pharmacist catches you at the workstation.`,
+      scene: `Fluids are running, her lisinopril, metformin, and empagliflozin are on hold, and two sets of blood cultures and a urine culture have been sent. The pharmacist catches you at the workstation.`,
       voice: {who:`ED pharmacist`, line:`The sepsis order set defaults to ceftriaxone for a urinary source. Her banner says penicillin allergy, though. Do you want me to swap to aztreonam, or just go with pip-tazo? I can have any of them up in ten minutes.`},
       question: `How do you answer the pharmacist?`,
       hint: `For a complicated UTI, the most useful information for choosing an empiric drug is often already in the chart.`,
@@ -463,7 +472,7 @@ const CASES = [
     {
       time: `20 minutes`, domain: 'abx',
       vitals: {hr:122, sbp:84, dbp:46, spo2:94, o2:`Room air`, rr:26, temp:39.4},
-      scene: `She was admitted 6 weeks ago with pyelonephritis. Her urine grew ESBL-producing E. coli, resistant to ceftriaxone and ciprofloxacin and susceptible to ertapenem, meropenem, and TMP-SMX. She was treated with IV ertapenem for 7 days. Her daughter says the "penicillin allergy" was an itchy rash a few days into amoxicillin at age 7: no hives, swelling, breathing trouble, blistering, or hospital stay. She had ertapenem last month without a reaction.`,
+      scene: `She was admitted 6 weeks ago with pyelonephritis. Her urine grew ESBL-producing E. coli, resistant to ceftriaxone and ciprofloxacin and susceptible to ertapenem, meropenem, and TMP-SMX. She was treated with IV ertapenem for 7 days. Her daughter says the "penicillin allergy" was an itchy rash a few days into amoxicillin at age 7: no hives, swelling, breathing trouble, blistering, treatment, or hospital stay. She had ertapenem last month without a reaction.`,
       question: `What do you give, and at what dose?`,
       hint: `Which carbapenem suits a patient in shock with an albumin of 2.4? And should her creatinine change the first dose?`,
       options: [
@@ -637,17 +646,19 @@ const CASES = [
     {
       time: `Day 4`, domain: 'transitions',
       vitals: {hr:82, sbp:118, dbp:64, spo2:96, o2:`Room air`, rr:16, temp:36.9},
-      scene: `Off vasopressors, in sinus rhythm for 48 hours, and eating a soft diet. Creatinine is 1.9. A repeat limited echo shows an LVEF of 40–45%. Urology wants to keep the nephrostomy until definitive stone treatment after the infection is cleared. She's going to the ward.`,
+      drips: [[`Amiodarone`,`0.5 mg/min`]],
+      scene: `Off vasopressors, in sinus rhythm since the 16-hour mark (about 3 days), and eating a soft diet. Creatinine is 1.9 (eGFR 28; estimated clearance about 32 mL/min). She is on day 4 of 7 of antibiotics and switches to oral TMP-SMX today. A repeat limited echo shows an LVEF of 40–45%. Urology wants to keep the nephrostomy until definitive stone treatment after the infection is cleared. She's going to the ward.`,
+      labs: [[`Creatinine`,`1.9 mg/dL (eGFR 28)`,'high'],[`Potassium`,`4.3 mmol/L`,''],[`Glucose`,`150–190 mg/dL on basal-bolus insulin`,''],[`Platelets`,`156 ×10⁹/L and rising`,'']],
       question: `Which transfer plan is safest?`,
-      hint: `The most common failure with held medications is never restarting them, or restarting them too soon.`,
+      hint: `Held medications fail in two ways: never restarted, or restarted too soon.`,
       options: [
-        {t:`A written restart plan with criteria and an owner for each held drug (lisinopril once creatinine is stable and she's euvolemic; metformin once kidney function is stable and adequate; empagliflozin only after full recovery with normal intake), plus follow-up for the AF, a repeat echo, urology for the stone, and penicillin allergy delabeling.`, v:'best', f:`Each piece closes a known gap. AF during sepsis often recurs, so she needs rhythm follow-up and a stroke-risk discussion (CHA₂DS₂-VASc 4). Septic cardiomyopathy should recover; persistent dysfunction needs a different workup. A remote, mild rash is suitable for a direct oral amoxicillin challenge.`},
-        {t:`Restart all her home medications now that she's eating.`, v:'wrong', f:`Her creatinine is still 1.9 and recovering. Restarting the ACE inhibitor, metformin, and SGLT2 inhibitor now risks worsening AKI, lactic acidosis, and ketoacidosis.`, c:`The ward pharmacist declines to verify them and asks for restart criteria.`},
-        {t:`Hold all her home medications and let her primary care doctor sort out restarts after discharge.`, v:'partial', f:`Safe today, but this is how held medications get lost. Write the criteria and name who restarts each drug.`},
-        {t:`Continue amiodarone indefinitely, since the AF has resolved, and skip outpatient rhythm follow-up.`, v:'wrong', f:`Long-term amiodarone carries real toxicity, and resolved AF still needs follow-up because recurrence after sepsis-associated AF is common. Decide on stopping amiodarone before discharge and arrange follow-up.`}
+        {t:`A written restart plan with a criterion, a recheck date, and an owner for each held drug (lisinopril, metformin, empagliflozin), a glucose plan while they are held, decisions on amiodarone and anticoagulation before discharge, and follow-up for the AF, her heart, her kidneys, the stone, sepsis recovery, and the penicillin allergy label.`, v:'best', f:`Each piece closes a known gap. Lisinopril waits for a plateaued creatinine, a normal potassium, and the end of TMP-SMX, because trimethoprim raises potassium and the label says to avoid the combination; restart it before discharge or soon after, with a named potassium and creatinine recheck, rather than leaving it open-ended. Metformin is contraindicated below an eGFR of 30 (hers is 28) and comes back at a reduced dose at 30–44. Empagliflozin has to be stopped at least 3 days before her stone procedure, and urosepsis on top of recurrent UTIs makes restarting it a benefit-risk decision, not a default. Basal insulin, with or without a DPP-4 inhibitor, covers her glucose in the meantime. AF during sepsis often recurs, so she needs rhythm follow-up; her CHA₂DS₂-VASc is 4 and she converted about 3 days ago, so decide on anticoagulation now with cardiology and urology, say that the evidence is uncertain, and record who revisits it. Stop amiodarone or set a stop date: long-term use carries lung, thyroid, and liver toxicity, and its effect outlasts the drug by weeks. Septic cardiomyopathy should recover; persistent dysfunction at a repeat echo in about 2 weeks needs a different workup. Her kidneys need early checks tied to the restart plan, a formal reassessment at 3 months, and a nephrology referral if her eGFR stays at 30 or less. A remote, mild rash is a low-risk history (PEN-FAST under 3), suitable for a supervised direct oral amoxicillin challenge without skin testing (conditional recommendation, low certainty), done once she has recovered and recorded in her allergy list. Writing the plan down with an owner is good practice consistent with the sepsis guideline's medication-reconciliation statement, not a tested intervention.`},
+        {t:`Restart all her home medications now that she's eating.`, v:'wrong', f:`Her creatinine is still 1.9 and recovering. Restarting the ACE inhibitor, metformin, and SGLT2 inhibitor now risks worsening AKI and hyperkalemia (she is starting TMP-SMX), lactic acidosis (metformin is contraindicated at an eGFR of 28), and ketoacidosis around the stone procedure.`, c:`The ward pharmacist declines to verify them and asks for restart criteria.`},
+        {t:`Hold all her home medications and let her primary care doctor sort out restarts after discharge.`, v:'partial', f:`Safe today, but this is how held medications get lost, and delay has a cost: in observational data, restarting an ACE inhibitor or ARB before discharge or within 3 months of AKI was associated with lower mortality than restarting at 4–6 months. Write the criteria and name who restarts each drug.`},
+        {t:`Continue amiodarone indefinitely to keep her in sinus rhythm, and skip outpatient rhythm follow-up.`, v:'wrong', f:`Long-term amiodarone carries real toxicity, and resolved AF still needs follow-up because recurrence after sepsis-associated AF is common. Decide on stopping amiodarone before discharge and arrange follow-up.`}
       ],
-      key: `Before she leaves the ICU: <b>a restart plan for every held drug</b>, <b>AF follow-up</b> with stroke-risk assessment, a <b>repeat echo</b>, <b>urology</b> for definitive stone treatment, and <b>penicillin allergy delabeling</b>.`,
-      refs: [`Surviving Sepsis Campaign 2026: transitions of care`, `ADA Standards of Care 2026: diabetes care in the hospital`, `Drug Allergy Practice Parameter 2022`]
+      key: `Before she leaves the ICU: <b>a restart plan for every held drug</b> with a criterion, a recheck date, and an owner (lisinopril after TMP-SMX with potassium checks; metformin only at an eGFR of 30 or above; empagliflozin not before the stone procedure), a <b>glucose plan</b> in the meantime, an <b>amiodarone stop date</b>, a <b>documented anticoagulation decision</b>, <b>AF and kidney follow-up</b>, a <b>repeat echo</b>, <b>urology</b> for the stone, <b>sepsis recovery follow-up</b>, and <b>penicillin allergy delabeling</b>.`,
+      refs: [`Surviving Sepsis Campaign 2026: medication reconciliation and post-sepsis follow-up`, `ADA Standards of Care 2026, section 16 (diabetes care in the hospital)`, `Drug Allergy Practice Parameter 2022`, `ADA Standards of Care 2026, section 9 (pharmacologic treatment)`, `2023 ACC/AHA/ACCP/HRS atrial fibrillation guideline (Joglar et al., J Am Coll Cardiol 2024)`, `AHA scientific statement: AF during acute hospitalization (Chyou et al., Circulation 2023)`, `Walkey et al., Chest 2014 (long-term outcomes of new AF in sepsis)`, `Metformin prescribing information: renal impairment`, `Jardiance (empagliflozin) prescribing information: surgery and genitourinary infections`, `Bactrim (TMP-SMX) prescribing information: drug interactions`, `Chen et al., Kidney Int Rep 2024 (ACE inhibitor or ARB restart after AKI)`, `KDIGO 2012 AKI guideline (KDOQI commentary, Palevsky et al., Am J Kidney Dis 2013)`, `PEN-FAST (Trubiano et al., JAMA Intern Med 2020)`]
     }
   ]
 },
