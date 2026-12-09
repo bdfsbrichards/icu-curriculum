@@ -766,7 +766,7 @@ const CASES = [
   ]
 },
 {
-  id: 'dka', bed: 3, updated: '2026-12-08',
+  id: 'dka', bed: 3, updated: '2026-12-09',
   title: `Two days after surgery, breathing fast with a normal-looking glucose`,
   oneLiner: `54-year-old man, 88 kg, with type 2 diabetes on empagliflozin and metformin. Laparoscopic cholecystectomy 2 days ago; he kept taking empagliflozin through surgery. Nausea, poor intake, and fast breathing since this morning.`,
   focus: `Euglycemic DKA from an SGLT2 inhibitor`,
@@ -779,24 +779,34 @@ const CASES = [
   uncertain: [
     `Best insulin infusion rate in euglycemic DKA`,
     `Whether and when to rechallenge an SGLT2 inhibitor after DKA`,
-    `Exact phosphate threshold for replacement`
+    `Exact phosphate threshold for replacement`,
+    `Balanced crystalloid versus saline, and switching mid-course`,
+    `Ketone-based endpoint for stopping the infusion`,
+    `When to stop insulin if ketones have cleared but hyperchloremic acidosis persists`,
+    `Expected time course of SGLT2 inhibitor ketoacidosis`,
+    `Overlap time between basal insulin and the infusion`,
+    `Antibody and C-peptide testing after SGLT2 inhibitor ketoacidosis`,
+    `How long to hold an SGLT2 inhibitor before surgery`,
+    `IV phosphate dose and rate in DKA`,
+    `When to restart metformin after DKA`,
+    `The bicarbonate cutoff separating starvation ketosis from ketoacidosis`
   ],
   steps: [
     {
       time: `Rapid response`, domain: 'metabolic',
       vitals: {hr:118, sbp:118, dbp:72, spo2:97, o2:`Room air`, rr:30, temp:37.1},
       scene: `He's breathing deeply and quickly. His abdomen is soft with healing port sites. The surgical team checked a fingerstick glucose of 188 and thought his diabetes was "under control."`,
-      labs: [[`Glucose`,`188 mg/dL (10.4 mmol/L)`,''],[`Sodium`,`136 mmol/L`,''],[`Chloride`,`102 mmol/L`,''],[`Bicarbonate`,`8 mmol/L`,'low'],[`Anion gap`,`26`,'high'],[`Venous pH`,`7.20`,'low'],[`β-hydroxybutyrate`,`6.2 mmol/L`,'high'],[`Lactate`,`1.3 mmol/L`,''],[`Potassium`,`4.8 mmol/L`,''],[`Lipase`,`normal`,''],[`Urine ketones`,`1+`,'']],
+      labs: [[`Glucose`,`188 mg/dL (10.4 mmol/L)`,''],[`Sodium`,`136 mmol/L`,''],[`Chloride`,`102 mmol/L`,''],[`Bicarbonate`,`8 mmol/L`,'low'],[`Anion gap`,`26`,'high'],[`Venous pH`,`7.20`,'low'],[`β-hydroxybutyrate`,`6.2 mmol/L (laboratory)`,'high'],[`Lactate`,`1.3 mmol/L`,''],[`Potassium`,`4.8 mmol/L`,''],[`Lipase`,`normal`,''],[`Urine ketones`,`1+`,'']],
       question: `What's the diagnosis?`,
       hint: `The glucose is the distraction. Look at the anion gap and the β-hydroxybutyrate.`,
       options: [
-        {t:`Euglycemic DKA from the SGLT2 inhibitor, triggered by surgery and poor intake.`, v:'best', f:`A high anion gap (26), β-hydroxybutyrate 6.2, pH 7.20, and a glucose under 200 make this euglycemic DKA. SGLT2 inhibitors lower glucose through the urine while insulin deficiency and fasting drive ketone production, so the usual glucose alarm never sounds. The 2024 consensus diagnoses DKA in anyone with diabetes regardless of glucose.`},
-        {t:`Starvation ketosis from postoperative fasting.`, v:'wrong', f:`Starvation ketosis rarely drops the bicarbonate below about 18. A bicarbonate of 8 with a pH of 7.20 is ketoacidosis.`},
-        {t:`Lactic acidosis from metformin.`, v:'wrong', f:`His lactate is 1.3. The gap is fully explained by ketones (β-hydroxybutyrate 6.2).`},
+        {t:`Euglycemic DKA from the SGLT2 inhibitor, triggered by surgery and poor intake.`, v:'best', f:`A high anion gap (26), β-hydroxybutyrate 6.2, pH 7.20, and a glucose under 200 make this euglycemic DKA. SGLT2 inhibitors lower glucose through the urine while insulin deficiency and fasting drive ketone production, so the usual glucose alarm never sounds. The 2024 consensus accepts either a glucose of 200 mg/dL or higher or a history of diabetes at any glucose, provided ketosis and metabolic acidosis are both present; all three components are required. A bicarbonate of 8 and a β-hydroxybutyrate above 6 are in the consensus severe range; a pH of 7.20 is in the moderate range. Treat this as severe.`},
+        {t:`Starvation ketosis from postoperative fasting.`, v:'wrong', f:`Starvation ketosis rarely drops the bicarbonate below about 18, because the kidney compensates over days (a rule of thumb from expert reviews, not a validated cutoff). Ketones alone do not separate the two: β-hydroxybutyrate can reach 4–6 mmol/L after many days of starvation. It is the bicarbonate and pH that mark this as ketoacidosis.`},
+        {t:`Lactic acidosis from metformin.`, v:'wrong', f:`His lactate is 1.3, which rules out metformin-associated lactic acidosis. Ketones account for most of the gap: β-hydroxybutyrate 6.2 plus acetoacetate, which is not measured.`},
         {t:`Not DKA, because glucose is under 250 and urine ketones are only 1+.`, v:'wrong', f:`Two traps. DKA doesn't require a high glucose, and urine nitroprusside strips detect acetoacetate, not β-hydroxybutyrate (the main ketone), so they underestimate ketosis. Measure blood β-hydroxybutyrate.`}
       ],
-      key: `<b>Euglycemic DKA</b> is ketoacidosis with a glucose under 200 mg/dL, classically on an SGLT2 inhibitor around surgery, illness, or fasting. <b>Measure blood β-hydroxybutyrate</b>; urine strips underestimate it.`,
-      refs: [`Hyperglycemic crises consensus report (Umpierrez et al., Diabetes Care 2024)`]
+      key: `<b>Euglycemic DKA</b> is ketoacidosis with a glucose under 200 mg/dL, classically on an SGLT2 inhibitor around surgery, illness, or fasting. <b>Measure blood β-hydroxybutyrate</b>; urine strips underestimate ketosis early and overestimate it during recovery.`,
+      refs: [`Hyperglycemic crises consensus report (Umpierrez et al., Diabetes Care 2024)`, `Palmer and Clegg, NEJM 2015 (electrolyte and acid-base disturbances in diabetes)`, `Dhatariya et al., Nat Rev Dis Primers 2020 (diabetic ketoacidosis)`]
     },
     {
       time: `20 minutes`, domain: 'metabolic',
@@ -805,62 +815,62 @@ const CASES = [
       question: `How do you treat the ketoacidosis?`,
       hint: `Insulin is what turns off ketone production. What do you need alongside it to keep the glucose safe?`,
       options: [
-        {t:`Start an IV insulin infusion with dextrose (D5 or D10) running alongside it from the start, potassium in the fluids, and hourly glucose checks. Stop the empagliflozin.`, v:'best', f:`Insulin stops ketone production whatever the glucose. In euglycemic DKA, the 2024 consensus says to start 5–10% dextrose at the same time as the insulin, not later. With potassium at 4.8, insulin can start now; add potassium as it falls.`},
+        {t:`Start an IV insulin infusion at 0.05–0.1 units/kg/h (4.4–8.8 units/h at 88 kg) with dextrose (D5 or D10) running alongside it from the start, 20–30 mmol of potassium per liter of fluid, hourly glucose checks, and electrolytes, phosphate, creatinine, β-hydroxybutyrate, and venous pH every 4 hours. Stop the empagliflozin.`, v:'best', f:`Insulin stops ketone production whatever the glucose. In euglycemic DKA, the 2024 consensus says 5–10% dextrose should be added to the intravenous fluid, or started alongside the initial crystalloid, rather than waiting for the glucose to fall below 250 mg/dL. With potassium at 4.8, insulin can start now. Because it is already below 5.0, potassium goes into the fluids from the start (20–30 mmol per liter, aiming for 4–5 mmol/L); insulin is delayed only when potassium is below 3.5. Recheck potassium 2 hours after starting insulin, then every 4 hours.`},
         {t:`Hold insulin until his glucose rises above 250, and give fluids only.`, v:'wrong', f:`Fluids alone won't clear the ketoacidosis, and waiting for a glucose that may never come leaves him acidotic.`},
-        {t:`Give 10 units of subcutaneous rapid-acting insulin and recheck in 4 hours.`, v:'wrong', f:`With a pH of 7.20 and a bicarbonate of 8 two days after surgery, this isn't mild DKA. He needs a titratable IV infusion, and without dextrose he risks hypoglycemia.`},
+        {t:`Give 10 units of subcutaneous rapid-acting insulin and recheck in 4 hours.`, v:'wrong', f:`Subcutaneous rapid-acting insulin every 1–2 hours is an accepted option for uncomplicated mild or moderate DKA. His bicarbonate of 8 and β-hydroxybutyrate above 6 are severe-range, a single dose with a 4-hour recheck is not that regimen, and without dextrose he risks hypoglycemia. He needs a titratable IV infusion.`},
         {t:`Give sodium bicarbonate for the bicarbonate of 8.`, v:'wrong', f:`Bicarbonate is reserved for a pH below 7.0. Insulin and fluids will correct this acidosis, and bicarbonate can worsen hypokalemia.`}
       ],
       key: `In euglycemic DKA, run <b>an insulin infusion with dextrose from the start</b>. The usual potassium rules still apply. Stop the SGLT2 inhibitor.`,
-      refs: [`Hyperglycemic crises consensus report 2024`]
+      refs: [`Hyperglycemic crises consensus report 2024`, `Simic et al., NEJM 2025 (Case 8-2025: euglycemic DKA)`, `Umapathysivam et al., JAMA Netw Open 2024 (SGLT2 inhibitor vs type 1 ketoacidosis)`, `ADA Standards of Care 2026, section 16 (diabetes care in the hospital)`]
     },
     {
       time: `8 hours`, domain: 'metabolic',
       vitals: {hr:96, sbp:124, dbp:74, spo2:98, o2:`Room air`, rr:22, temp:36.9},
       drips: [[`Insulin`,`0.05 units/kg/h`],[`Dextrose 10%`,`running`],[`0.9% saline`,`150 mL/h`]],
-      scene: `The ward team gave several liters of 0.9% saline before he came to the ICU. He feels better but is still breathing a little fast.`,
-      labs: [[`Sodium`,`140 mmol/L`,''],[`Chloride`,`117 mmol/L`,'high'],[`Bicarbonate`,`13 mmol/L`,'low'],[`Anion gap`,`10`,''],[`Venous pH`,`7.27`,'low'],[`β-hydroxybutyrate`,`0.9 mmol/L`,'high'],[`Glucose`,`176 mg/dL`,'']],
+      scene: `No ICU bed was free for several hours. After the first liter of lactated Ringer's, the ward DKA order set ran 0.9% saline, about 4 L in all, before he came to the ICU. He feels better but is still breathing a little fast.`,
+      labs: [[`Sodium`,`140 mmol/L`,''],[`Potassium`,`4.0 mmol/L`,''],[`Chloride`,`117 mmol/L`,'high'],[`Bicarbonate`,`13 mmol/L`,'low'],[`Anion gap`,`10`,''],[`Venous pH`,`7.27`,'low'],[`β-hydroxybutyrate`,`0.9 mmol/L`,'high'],[`Glucose`,`176 mg/dL`,''],[`Phosphate`,`1.8 mg/dL`,'low']],
       question: `The gap has closed, but the bicarbonate is only 13. How do you read this?`,
       hint: `Look at the chloride, and at what the 2024 consensus uses to define resolution.`,
       options: [
-        {t:`The ketosis is nearly cleared; the remaining acidosis is mostly hyperchloremic, from the saline. Switch to a balanced crystalloid, and keep the insulin and dextrose going until β-hydroxybutyrate is below 0.6.`, v:'best', f:`A chloride of 117 with a closed gap is a normal-gap acidosis from large volumes of saline. The 2024 consensus defines resolution as ketones below 0.6 mmol/L with a pH of 7.3 or more or a bicarbonate of 18 or more, and it specifically says not to use the anion gap. His β-hydroxybutyrate of 0.9 says he isn't quite there. Balanced crystalloids cause less hyperchloremia.`},
-        {t:`The DKA has resolved because the gap is closed; stop the insulin infusion.`, v:'wrong', f:`The 2024 consensus advises against using the gap to define resolution, and his β-hydroxybutyrate is still 0.9. Stopping now risks rebound ketoacidosis.`},
+        {t:`The ketosis is nearly cleared; the remaining acidosis is mostly hyperchloremic. Switch to a balanced crystalloid, and keep the insulin and dextrose going until β-hydroxybutyrate is below 0.6 and the pH is 7.3 or higher or the bicarbonate is 18 or higher.`, v:'best', f:`A chloride of 117 with a closed gap is a normal-gap acidosis. Two things produce it: ketoanions lost in the urine are bicarbonate that the kidney has to regenerate, and the saline supplies the chloride that takes their place. It is self-limiting with few clinical consequences, but large volumes of saline make it worse. The 2024 consensus defines resolution as ketones below 0.6 mmol/L with a pH of 7.3 or more or a bicarbonate of 18 or more, and it specifically says not to use the anion gap. His β-hydroxybutyrate of 0.9 says he isn't quite there. Balanced crystalloids lower chloride by about 3–4 mmol/L and probably shorten time to resolution: 13.0 vs 16.9 hours in a subgroup analysis of two cluster-randomized trials, with pooled estimates ranging from no significant difference to about 4–5 hours. The consensus accepts either fluid. Switching mid-course is reasonable but has not been tested.`},
+        {t:`The DKA has resolved because the gap is closed; stop the insulin infusion.`, v:'wrong', f:`The 2024 consensus advises against using the gap to define resolution, and his β-hydroxybutyrate is still 0.9. Stopping now risks rebound ketoacidosis. This is a consensus definition; outcome data comparing endpoints are limited.`},
         {t:`The ketoacidosis is getting worse; increase the insulin rate.`, v:'wrong', f:`The gap has closed and β-hydroxybutyrate has fallen from 6.2 to 0.9. The low bicarbonate comes from chloride, not ketones.`},
-        {t:`Continue insulin until the bicarbonate reaches 18, whatever the ketones show.`, v:'partial', f:`Bicarbonate is part of the definition, but in a hyperchloremic acidosis it can lag a day behind the ketones. Chasing it alone means unnecessary hours on an infusion; follow the ketones.`}
+        {t:`Continue insulin until the bicarbonate reaches 18, whatever the ketones show.`, v:'partial', f:`Bicarbonate is part of the definition, but in a hyperchloremic acidosis it can lag a day or more behind the ketones, because the kidney regenerates it over days. Chasing it alone means unnecessary hours on an infusion; follow the ketones together with the pH.`}
       ],
-      key: `<b>Judge resolution by β-hydroxybutyrate (below 0.6), not the anion gap.</b> A closed gap with a low bicarbonate and a high chloride is <b>saline-induced hyperchloremic acidosis</b>; switch to a balanced crystalloid.`,
-      refs: [`Hyperglycemic crises consensus report 2024`, `Self et al., JAMA Netw Open 2020 (balanced crystalloids in DKA)`]
+      key: `<b>Judge resolution by β-hydroxybutyrate below 0.6 mmol/L together with a pH of 7.3 or higher or a bicarbonate of 18 or higher, not by the anion gap.</b> A closed gap with a low bicarbonate and a high chloride is <b>hyperchloremic acidosis</b>; switch to a balanced crystalloid. If chloride is still holding the bicarbonate down after ketones have cleared, when to stop the infusion is a judgment call.`,
+      refs: [`Hyperglycemic crises consensus report 2024`, `Self et al., JAMA Netw Open 2020 (subgroup analysis of the SMART and SALT-ED cluster-randomized trials)`, `Palmer and Clegg, NEJM 2015`, `Liu et al., Front Endocrinol 2024 (meta-analysis)`, `Szabo et al., Diabetes Metab Res Rev 2024 (meta-analysis)`, `Lote et al., Diabetes Res Clin Pract 2026 (meta-analysis)`, `Cyr et al., Am J Crit Care 2026 (β-hydroxybutyrate vs anion gap endpoints)`]
     },
     {
       time: `12 hours`, domain: 'metabolic',
       vitals: {hr:92, sbp:122, dbp:72, spo2:96, o2:`Room air`, rr:24, temp:36.8},
       drips: [[`Insulin`,`0.05 units/kg/h`],[`Dextrose 10%`,`running`],[`Lactated Ringer's`,`125 mL/h`]],
       scene: `He's now complaining of weakness and says he "can't get a full breath." Proximal strength is 4/5.`,
-      labs: [[`Phosphate`,`0.8 mg/dL (0.26 mmol/L)`,'low'],[`Potassium`,`3.6 mmol/L`,''],[`Ionized calcium`,`1.14 mmol/L`,''],[`β-hydroxybutyrate`,`0.5 mmol/L`,'']],
+      labs: [[`Phosphate`,`0.8 mg/dL (0.26 mmol/L)`,'low'],[`Potassium`,`3.6 mmol/L`,''],[`Magnesium`,`1.7 mg/dL`,''],[`Ionized calcium`,`1.14 mmol/L`,''],[`Creatinine`,`1.0 mg/dL`,''],[`Sodium`,`139 mmol/L`,''],[`Chloride`,`113 mmol/L`,'high'],[`Bicarbonate`,`15 mmol/L`,'low'],[`Venous pH`,`7.29`,'low'],[`β-hydroxybutyrate`,`0.5 mmol/L`,''],[`Glucose`,`168 mg/dL`,'']],
       question: `What do you do about the phosphate?`,
       hint: `Routine replacement isn't recommended in DKA, but a threshold and symptoms change that.`,
       options: [
-        {t:`Replace it IV (for example potassium phosphate over several hours, per protocol), and monitor calcium and phosphate.`, v:'best', f:`Phosphate falls as insulin drives it into cells. Routine replacement isn't recommended, but severe hypophosphatemia (below about 1.0 mg/dL), especially with muscle weakness or respiratory or cardiac compromise, should be treated. Give it slowly, because rapid phosphate can cause hypocalcemia.`},
+        {t:`Replace it IV with potassium phosphate (his potassium is 3.6): for example 30–45 mmol, diluted, through its own line and not with the lactated Ringer's, at no more than 6.8 mmol/hour peripherally (about 4.5–7 hours). Pause or reduce the potassium in his maintenance fluid while it runs, and recheck phosphate, calcium, potassium, and magnesium.`, v:'best', f:`Phosphate falls as insulin drives it into cells. Routine replacement isn't recommended. The 2024 consensus treats a phosphate below 1.0 mmol/L (as printed) with muscle weakness such as respiratory or cardiac compromise; older guidance and most reviews use about 1.0 mg/dL (0.32 mmol/L). At 0.8 mg/dL with weakness and breathlessness he qualifies on either. Give it slowly, because rapid phosphate can cause hypocalcemia, and keep it off the lactated Ringer's line: the potassium phosphate label says not to infuse it with calcium-containing fluids.`},
         {t:`Give oral phosphate supplements.`, v:'partial', f:`Reasonable for milder deficits, but at 0.8 with breathing symptoms, oral replacement is too slow and often causes diarrhea. Use IV.`},
-        {t:`Don't replace it; routine phosphate replacement doesn't help in DKA.`, v:'wrong', f:`That's true of routine replacement, but this isn't routine. A level below 1.0 with weakness and breathlessness is the indication to treat.`},
-        {t:`Give 30 mmol of sodium phosphate IV over 30 minutes.`, v:'wrong', f:`Right idea, unsafe rate. Rapid IV phosphate can cause hypocalcemia, arrhythmias, and calcium-phosphate precipitation. Infuse it over several hours.`}
+        {t:`Don't replace it; routine phosphate replacement doesn't help in DKA.`, v:'wrong', f:`That's true of routine replacement, but this isn't routine. A level of 0.8 mg/dL with weakness and breathlessness is the indication to treat; the indication rests on physiology and expert consensus.`},
+        {t:`Give 30 mmol of sodium phosphate IV over 30 minutes.`, v:'wrong', f:`Right idea, unsafe rate. Thirty mmol over 30 minutes is 60 mmol/hour, four times the 15 mmol/hour central-line ceiling on the potassium phosphate label; infusions given over 1–3 hours and single doses of 50 mmol or more have caused cardiac arrest and death. Rapid phosphate also causes hypocalcemia and calcium-phosphate precipitation. Sodium phosphate is the salt to choose only when the potassium is 4 or higher; his is 3.6.`}
       ],
-      key: `<b>No routine phosphate</b> in DKA, but <b>replace it when severe</b> (below about 1.0 mg/dL), especially with weakness or respiratory or cardiac compromise. Infuse slowly and watch the calcium.`,
-      refs: [`Hyperglycemic crises consensus report 2024`]
+      key: `<b>No routine phosphate</b> in DKA. <b>Replace it when it is severely low</b> with weakness or respiratory or cardiac compromise; the published threshold differs between sources (1.0 mmol/L in the 2024 consensus, about 1.0 mg/dL elsewhere). <b>Infuse slowly</b>, keep it away from calcium-containing fluids, and watch calcium, potassium, and magnesium.`,
+      refs: [`Hyperglycemic crises consensus report 2024`, `Potassium phosphates injection prescribing information (FDA)`, `Sodium phosphates injection prescribing information (FDA)`, `Lactated Ringer's injection prescribing information (FDA)`, `Veauthier and Levy-Grau, Am Fam Physician 2024`, `Fisher and Kitabchi, J Clin Endocrinol Metab 1983 (randomized study of phosphate in DKA)`]
     },
     {
-      time: `Day 2`, domain: 'transitions',
+      time: `ICU day 2 (about 30 hours)`, domain: 'transitions',
       vitals: {hr:84, sbp:128, dbp:76, spo2:98, o2:`Room air`, rr:16, temp:36.8},
-      scene: `β-hydroxybutyrate is 0.3, pH 7.34, bicarbonate 20. He's eating and wants to know what happens with his diabetes medicines. His HbA1c is 8.4%.`,
+      scene: `β-hydroxybutyrate is 0.3, pH 7.34, bicarbonate 20, glucose 158 mg/dL. The insulin infusion and dextrose are still running. He's eating and wants to know what happens with his diabetes medicines. His HbA1c is 8.4%.`,
       question: `What's the discharge plan?`,
       hint: `Think about coming off the infusion, whether the SGLT2 inhibitor comes back, and what he needs to know before any future surgery.`,
       options: [
-        {t:`Give basal insulin 1–2 hours before stopping the infusion. Don't routinely restart empagliflozin; use another regimen, and check C-peptide (and GAD antibodies) for unrecognized insulin deficiency. If an SGLT2 inhibitor is ever resumed, teach sick-day rules and the 3-day hold before surgery.`, v:'best', f:`The 2024 consensus advises against routinely restarting an SGLT2 inhibitor after DKA in type 2 diabetes. DKA on an SGLT2 inhibitor can unmask insulin deficiency, including latent autoimmune diabetes. FDA labeling advises stopping empagliflozin at least 3 days before scheduled surgery.`},
+        {t:`Give basal insulin about 2 hours before stopping the infusion. Don't restart empagliflozin; discharge on basal-bolus insulin and check ketones for several days after the switch to subcutaneous insulin. Restart metformin once he is eating normally and his kidney function is confirmed stable. Send islet autoantibodies (GAD first) now, and check a C-peptide with a paired glucose no sooner than 2 weeks after the DKA and before any insulin is tapered, to look for unrecognized insulin deficiency. If an SGLT2 inhibitor is ever resumed, teach sick-day rules and the 3-day hold before surgery.`, v:'best', f:`The 2024 consensus does not routinely recommend starting or continuing an SGLT2 inhibitor after DKA. The ADA 2026 Standards go further: people who have had DKA should not be treated with SGLT inhibition. The label is more permissive (monitor for resolution of ketoacidosis before restarting). Any rechallenge is a specialist decision for a compelling heart or kidney indication, with ketone monitoring and sick-day rules. Ketoacidosis and glucosuria can last more than 6 days, and up to 2 weeks, after the last dose of an SGLT2 inhibitor. In an FDA review of 29 prolonged or relapsed cases, 7 relapsed when insulin was reduced or switched to the subcutaneous route. DKA on an SGLT2 inhibitor can unmask insulin deficiency, including latent autoimmune diabetes, but it also occurs in people without diabetes, so insulin deficiency is possible, not presumed. C-peptide isn't interpretable within 2 weeks of a hyperglycemic emergency, which is why it waits. Metformin did not cause this (lactate 1.3). It is held while food and fluid intake are restricted and can come back around discharge when kidney function is normal. FDA labeling advises withholding empagliflozin for at least 3 days, if possible, before surgery or procedures associated with prolonged fasting (4 days for ertugliflozin); ADA 2026 and the 2026 AHA/ACC perioperative guideline say 3–4 days.`},
         {t:`Restart empagliflozin at discharge, since the DKA was triggered by surgery.`, v:'wrong', f:`Surgery was the trigger, but the drug made the DKA possible, and he's still recovering. Routine restart isn't recommended.`},
-        {t:`Stop the infusion now and start basal insulin at bedtime.`, v:'wrong', f:`IV insulin stops working within minutes, while basal insulin takes hours to start. Without overlap, ketoacidosis can recur. Give basal insulin 1–2 hours before stopping the infusion.`},
-        {t:`Never use any SGLT2 inhibitor again, and look no further.`, v:'partial', f:`Avoiding it is reasonable for now, but SGLT2 inhibitors have real heart and kidney benefits, so a permanent ban may not suit every patient. The bigger miss is not checking for insulin deficiency, which would change his whole regimen.`}
+        {t:`Stop the infusion now and start basal insulin at bedtime.`, v:'wrong', f:`IV insulin stops working within minutes, while basal insulin takes hours to start. Without overlap, ketoacidosis can recur. Give basal insulin about 2 hours before stopping the infusion (the 2024 consensus says at least 1–2 hours; ADA 2026 says 2–4 hours after DKA).`},
+        {t:`Never use any SGLT2 inhibitor again, and look no further.`, v:'partial', f:`Avoiding the class matches the ADA 2026 Standards; other guidance allows a specialist-led risk discussion when a clear trigger existed and there is a strong heart or kidney indication. The miss here is not checking for insulin deficiency, which would change his whole regimen.`}
       ],
-      key: `<b>Overlap basal insulin by 1–2 hours</b> before stopping the infusion. <b>Don't routinely restart the SGLT2 inhibitor</b> after DKA, and look for insulin deficiency. If an SGLT2 inhibitor is used again: <b>sick-day rules and a 3-day hold before surgery</b>.`,
-      refs: [`Hyperglycemic crises consensus report 2024`, `FDA SGLT2 inhibitor labeling: perioperative hold`]
+      key: `<b>Overlap basal insulin by about 2 hours</b> before stopping the infusion (at least 1–2 hours in the 2024 consensus; 2–4 hours after DKA in ADA 2026). <b>Don't routinely restart the SGLT2 inhibitor</b> after DKA, and look for insulin deficiency. If an SGLT2 inhibitor is used again: <b>sick-day rules and a 3-day hold before surgery</b>.`,
+      refs: [`Hyperglycemic crises consensus report 2024`, `ADA Standards of Care 2026, section 9 (pharmacologic treatment)`, `ADA Standards of Care 2026, section 16 (diabetes care in the hospital)`, `ADA/EASD type 1 diabetes consensus report 2026 (Holt et al., Diabetes Care)`, `Woronow et al., Endocr Pract 2024 (prolonged SGLT2 inhibitor ketoacidosis)`, `Jardiance (empagliflozin) prescribing information: temporary interruption for surgery`]
     }
   ]
 },
