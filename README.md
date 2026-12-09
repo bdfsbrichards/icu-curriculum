@@ -25,4 +25,4 @@ All patients are fictional. This is for education and practice only, not for dec
 
 ## Editing
 
-The whole site is one self-contained file, `index.html`, with no build step or dependencies. Case content lives in the `CASES` array near the top of the script. Edit, commit, and GitHub Pages updates within a minute or two.
+The whole site is one self-contained file, `index.html`, with no build step or dependencies. Case content lives in the `CASES` array near the top of the script. When you change a case, update its `updated` date (YYYY-MM-DD) so the unit board shows when it was last revised. Edit, commit, and GitHub Pages updates within a minute or two.

@@ -73,6 +73,7 @@ main{padding:32px 0 56px}
 .bed h3{margin:0 0 4px;font-size:18px;font-weight:650;line-height:1.3}
 .bed-line{margin:0;color:var(--ink-soft);font-size:15px;max-width:62ch}
 .bed-focus{margin:6px 0 0;font-size:14px;color:var(--accent);font-weight:600}
+.bed-updated{margin:4px 0 0;font-size:13px;color:var(--ink-soft)}
 .mini-mon{background:var(--mon-bg);border:1px solid var(--mon-edge);border-radius:8px;padding:7px 12px 8px;display:grid;grid-template-columns:repeat(3,auto);gap:0 16px}
 .mini-mon span{display:flex;flex-direction:column;font-family:var(--num);font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
 .mini-mon small{font-family:var(--ui);font-size:11px;opacity:.8}
@@ -396,7 +397,7 @@ const DOMAINS = {
 
 const CASES = [
 {
-  id: 'sepsis', bed: 1,
+  id: 'sepsis', bed: 1, updated: '2026-12-09',
   title: `Flank pain, fever, and a penicillin allergy on the banner`,
   oneLiner: `68-year-old woman, 72 kg, with type 2 diabetes (on metformin and empagliflozin), hypertension (on lisinopril), CKD 3a (baseline creatinine 1.2), and recurrent UTIs. Two days of fever, left flank pain, and vomiting; confused since this morning.`,
   focus: `Septic shock from an obstructed, infected kidney`,
@@ -651,7 +652,7 @@ const CASES = [
   ]
 },
 {
-  id: 'ards', bed: 2,
+  id: 'ards', bed: 2, updated: '2026-12-08',
   title: `Influenza ARDS and a ventilator that keeps alarming`,
   oneLiner: `45-year-old man, 178 cm and 95 kg, with influenza A pneumonia and no chronic lung disease. Intubated in the ED for worsening hypoxemia.`,
   focus: `Ventilator troubleshooting in severe ARDS`,
@@ -754,7 +755,7 @@ const CASES = [
   ]
 },
 {
-  id: 'dka', bed: 3,
+  id: 'dka', bed: 3, updated: '2026-12-08',
   title: `Two days after surgery, breathing fast with a normal-looking glucose`,
   oneLiner: `54-year-old man, 88 kg, with type 2 diabetes on empagliflozin and metformin. Laparoscopic cholecystectomy 2 days ago; he kept taking empagliflozin through surgery. Nausea, poor intake, and fast breathing since this morning.`,
   focus: `Euglycemic DKA from an SGLT2 inhibitor`,
@@ -853,7 +854,7 @@ const CASES = [
   ]
 },
 {
-  id: 'gib', bed: 4,
+  id: 'gib', bed: 4, updated: '2026-12-08',
   title: `Cirrhosis, massive hematemesis, and banding that doesn't hold`,
   oneLiner: `58-year-old man with alcohol-related cirrhosis (Child-Pugh C, 10 points) and ascites, with no prior bleeding. Vomiting large volumes of bright red blood for the past hour.`,
   focus: `Refractory variceal bleeding`,
@@ -1020,6 +1021,11 @@ function statusOf(c){
   if (p.done) return {text:`Done: ${firstCount(p)} of ${n} right first time`, btn:'Review'};
   return {text:`Decision ${Math.min(solvedCount(p) + 1, n)} of ${n}`, btn:'Continue'};
 }
+// Parse 'YYYY-MM-DD' by hand so the shown day doesn't shift with the viewer's time zone.
+function fmtDate(iso){
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1]} ${d}, ${y}`;
+}
 function boardHTML(){
   return CASES.map(c => {
     const v = c.steps[0].vitals, st = statusOf(c);
@@ -1029,6 +1035,7 @@ function boardHTML(){
         <h3><span class="sr-only">Bed ${c.bed}: </span>${c.title}</h3>
         <p class="bed-line">${c.oneLiner}</p>
         <p class="bed-focus">${c.focus}</p>
+        ${c.updated ? `<p class="bed-updated">Last updated <time datetime="${c.updated}">${fmtDate(c.updated)}</time></p>` : ''}
       </div>
       <div class="mini-mon" role="img" aria-label="Arrival vitals: heart rate ${v.hr}, blood pressure ${v.sbp} over ${v.dbp}, oxygen saturation ${v.spo2} percent">
         <span class="c-hr"><small>HR</small>${v.hr}</span>
