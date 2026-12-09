@@ -652,7 +652,7 @@ const CASES = [
   ]
 },
 {
-  id: 'ards', bed: 2, updated: '2026-12-08',
+  id: 'ards', bed: 2, updated: '2026-12-09',
   title: `Influenza ARDS and a ventilator that keeps alarming`,
   oneLiner: `45-year-old man, 178 cm and 95 kg, with influenza A pneumonia and no chronic lung disease. Intubated in the ED for worsening hypoxemia.`,
   focus: `Ventilator troubleshooting in severe ARDS`,
@@ -666,91 +666,102 @@ const CASES = [
     `Best method for setting PEEP`,
     `Neuromuscular blockade versus lighter sedation`,
     `Whether corticosteroid effects differ by ARDS cause, including influenza`,
-    `Timing and patient selection for ECMO`
+    `Timing and patient selection for ECMO`,
+    `Corticosteroids in influenza ARDS: the ATS suggests them for ARDS in general, but IDSA and WHO influenza guidance advise against routine use`,
+    `Oxygen saturation target`,
+    `How much hypercapnia to accept`,
+    `Driving pressure as a treatment target`,
+    `How to manage double-triggering`,
+    `When to start proning`,
+    `Brief recruitment maneuvers`,
+    `The peak-to-plateau cutoff for airway resistance`,
+    `Antiviral benefit in critically ill influenza`
   ],
   steps: [
     {
       time: `ICU arrival`, domain: 'vent',
       vitals: {hr:104, sbp:128, dbp:76, spo2:88, o2:`Ventilator`, rr:14, temp:38.4},
       vent: [[`Mode`,`Volume control`],[`VT`,`700 mL`],[`Rate`,`14`],[`PEEP`,`5`],[`FiO₂`,`1.0`]],
-      scene: `His chest X-ray shows bilateral opacities, and a bedside echo shows normal function in both ventricles. The ED set the ventilator by his actual weight.`,
+      scene: `His chest X-ray shows bilateral opacities, and a bedside echo shows normal function in both ventricles. The ED set the ventilator by his actual weight. Oseltamivir was started in the ED.`,
       labs: [[`pH`,`7.31`,'low'],[`PaCO₂`,`48 mmHg`,'high'],[`PaO₂`,`58 mmHg`,'low']],
       question: `What initial settings do you choose?`,
       hint: `Predicted body weight for men = 50 + 0.91 × (height in cm − 152.4). Then think about minute ventilation and PEEP for severe ARDS.`,
       options: [
-        {t:`VT 440 mL (6 mL/kg of predicted weight, about 73 kg), rate 24–26 to hold minute ventilation, higher PEEP (for example 14–16 from the high PEEP/FiO₂ table), and FiO₂ titrated to SpO₂ 88–95%.`, v:'best', f:`His P/F is 58: severe ARDS. Tidal volume follows predicted weight, not actual weight: 50 + 0.91 × 25.6 ≈ 73 kg, and 6 × 73 ≈ 440 mL. Raising the rate keeps minute ventilation near the current 9.8 L/min. The 2024 ATS update suggests higher PEEP, without recruitment maneuvers, in moderate to severe ARDS.`},
+        {t:`VT 440 mL (6 mL/kg of predicted weight, about 73 kg), rate 24–26 to hold or slightly raise minute ventilation, higher PEEP (for example 14–16 to start, raised as far as a plateau pressure of 30 allows; the higher-PEEP table would assign 22–24 at this FiO₂), and FiO₂ titrated to SpO₂ 88–95% (the ARDSNet protocol range).`, v:'best', f:`His P/F is 58: severe ARDS. Tidal volume follows predicted weight, not actual weight: 50 + 0.91 × 25.6 ≈ 73 kg, and 6 × 73 ≈ 440 mL. A rate of 22 would match the current 9.8 L/min; 24–26 gives 10.6–11.4 L/min, a modest increase that suits a pH of 7.31 (the protocol targets 7.30–7.45). The 2024 ATS update suggests higher PEEP, without recruitment maneuvers, in moderate to severe ARDS (conditional, low-to-moderate certainty). It accepts three ways to set it: a PEEP/FiO₂ table, raising PEEP to a maximal safe plateau pressure, or titrating to best compliance.`},
         {t:`VT 570 mL (6 mL/kg of actual weight), rate 14, PEEP 5.`, v:'wrong', f:`Lung size follows height and sex, not weight. 570 mL is nearly 8 mL/kg of predicted weight, and PEEP 5 is too low for severe ARDS.`},
         {t:`VT 440 mL and PEEP 14, leaving the rate at 14.`, v:'partial', f:`The volume and PEEP are right, but cutting the tidal volume from 700 to 440 without raising the rate drops minute ventilation by about 40%, and his CO₂ will climb fast.`},
-        {t:`Keep VT at 700 mL and raise PEEP to 15 to improve oxygenation.`, v:'wrong', f:`700 mL is nearly 10 mL/kg of predicted weight. Adding PEEP on top of a large tidal volume drives the plateau pressure up, and that combination injures lungs.`}
+        {t:`Keep VT at 700 mL and raise PEEP to 15 to improve oxygenation.`, v:'wrong', f:`700 mL is about 9.5 mL/kg of predicted weight. Adding PEEP on top of a large tidal volume drives the plateau pressure up, and that combination injures lungs.`}
       ],
-      key: `Severe ARDS start: <b>VT 6 mL/kg of predicted body weight</b>, <b>raise the rate</b> to keep minute ventilation, <b>higher PEEP</b> without recruitment maneuvers, and SpO₂ 88–95%. Then check the plateau pressure.`,
-      refs: [`ARDSNet (NEJM 2000)`, `ATS ARDS guideline update (Qadir et al., AJRCCM 2024)`]
+      key: `Severe ARDS start: <b>VT 6 mL/kg of predicted body weight</b>, <b>raise the rate</b> to keep minute ventilation, <b>higher PEEP</b> without recruitment maneuvers, and SpO₂ in the low-to-mid 90s; the 88–95% range is protocol convention and the best target is unsettled. Then check the plateau pressure.`,
+      refs: [`ARDSNet (NEJM 2000)`, `ATS ARDS guideline update (Qadir et al., AJRCCM 2024)`, `ALVEOLI (Brower et al., NEJM 2004)`, `See et al., Sci Rep 2021 (PEEP/FiO₂ table adherence)`, `LOCO2 (Barrot et al., NEJM 2020)`, `UK-ROX (Martin et al., JAMA 2025)`, `IDSA influenza guideline (Uyeki et al., Clin Infect Dis 2019)`]
     },
     {
       time: `1 hour`, domain: 'vent',
       vitals: {hr:112, sbp:132, dbp:80, spo2:86, o2:`Ventilator`, rr:26, temp:38.4},
-      vent: [[`VT`,`440 mL`],[`Rate`,`26`],[`PEEP`,`14`],[`FiO₂`,`0.8`],[`Peak`,`48 cmH₂O`],[`Plateau`,`26 cmH₂O`]],
-      scene: `The high-pressure alarm keeps sounding and his SpO₂ has dropped to 86%. He's coughing and biting on the tube. Breath sounds are equal on both sides, and his blood pressure is holding.`,
+      vent: [[`VT`,`440 mL`],[`Rate`,`26`],[`PEEP`,`14`],[`FiO₂`,`0.8`],[`Flow`,`60 L/min, square wave`],[`Peak`,`48 cmH₂O`],[`Plateau`,`26 cmH₂O`]],
+      scene: `The high-pressure alarm keeps sounding and his SpO₂ has dropped to 86%. He's coughing and biting on the tube; the plateau was measured on an inspiratory hold between coughs. Breath sounds are equal on both sides, and his blood pressure is holding.`,
       question: `Peak pressure 48, plateau 26. Where's the problem?`,
       hint: `Peak pressure reflects resistance plus compliance; plateau reflects compliance alone. Look at the gap between them.`,
       options: [
-        {t:`Airway resistance. The peak-to-plateau gap is 22. Check for a kinked or bitten tube, pass a suction catheter for secretions or a plug, look for bronchospasm, and add a bite block and analgesia.`, v:'best', f:`A peak-to-plateau gap above about 10 cmH₂O points to resistance, in the tube or the airways. The plateau is acceptable (26), so the lungs themselves haven't stiffened. Biting and secretions are the usual culprits in a freshly intubated, coughing patient.`},
+        {t:`Airway resistance. The peak-to-plateau gap is 22. Check for a kinked or bitten tube, pass a suction catheter for secretions or a plug, look for bronchospasm, and add a bite block and analgesia.`, v:'best', f:`With constant (square-wave) flow, a peak-to-plateau gap well above the usual few cmH₂O points to resistance, in the tube or the airways. "Above about 10" is a bedside rule of thumb, not a validated cutoff. The plateau is acceptable (26), so the lungs themselves haven't stiffened. Biting and secretions are the usual culprits in a freshly intubated, coughing patient.`},
         {t:`Tension pneumothorax: needle decompression now.`, v:'wrong', f:`A pneumothorax stiffens the respiratory system and raises the plateau, usually with unequal breath sounds and falling blood pressure. His plateau is 26, his breath sounds are equal, and his pressure is stable.`},
         {t:`Worsening ARDS: increase PEEP to 18.`, v:'wrong', f:`Worsening lung compliance raises the plateau. Here the plateau is acceptable and the excess pressure is resistive. More PEEP won't fix a bitten tube.`},
         {t:`Lower the tidal volume to 300 mL to bring the peak pressure down.`, v:'wrong', f:`Peak pressure isn't the lung-protective target; plateau is. A smaller tidal volume won't relieve the obstruction and will worsen his CO₂.`}
       ],
-      key: `<b>High peak with a normal plateau means resistance</b> (tube, secretions, bronchospasm). <b>High peak with a high plateau means compliance</b> (pneumothorax, mainstem intubation, worsening lung, high abdominal pressure).`,
-      refs: [`Standard respiratory mechanics`]
+      key: `<b>High peak with a normal plateau means resistance</b> (tube, secretions, bronchospasm). <b>High peak with a high plateau means compliance or gas trapping</b> (pneumothorax, mainstem intubation, worsening lung, high abdominal pressure, auto-PEEP).`,
+      refs: [`Tobin, NEJM 2001 (advances in mechanical ventilation)`, `Guérin and Richard, Intensive Care Med 2007 (measuring respiratory system resistance)`, `Maung et al., J Trauma Acute Care Surg 2015 (flow waveform and peak-to-plateau gradient)`]
     },
     {
       time: `4 hours`, domain: 'vent',
       vitals: {hr:118, sbp:138, dbp:82, spo2:90, o2:`Ventilator`, rr:34, temp:38.2},
       vent: [[`VT set`,`440 mL`],[`VT measured`,`up to 860 mL`],[`Rate set`,`26`],[`Rate measured`,`34`],[`PEEP`,`14`],[`FiO₂`,`0.7`]],
-      scene: `The tube is clear now and he has a bite block. At RASS −1 on a light propofol infusion, he's breathing hard against the ventilator. The waveform shows two breaths delivered back to back without full exhalation between them, and the measured tidal volume on those breaths is nearly double the set value.`,
+      scene: `The tube is clear now and he has a bite block. At RASS −1 on a light propofol infusion, he's breathing hard against the ventilator. The waveform shows two breaths delivered back to back without full exhalation between them; each pair begins with a patient-triggered breath, and the measured tidal volume on those breaths is nearly double the set value.`,
       question: `What is happening, and what do you do?`,
       hint: `His own effort is triggering a second breath before the first one has emptied.`,
       options: [
-        {t:`Double-triggering with breath stacking, delivering about 12 mL/kg. Treat pain and breathlessness first (analgesia-first sedation), adjust inspiratory time or flow to match his effort, and if it persists in early severe ARDS, give a short course of neuromuscular blockade (48 hours or less).`, v:'best', f:`Stacked breaths defeat lung protection: 860 mL is about 12 mL/kg of predicted weight. Start with analgesia and ventilator adjustments. The 2024 ATS update suggests neuromuscular blockers in early severe ARDS (conditional, low certainty), particularly when dyssynchrony with clinical worsening persists despite ventilator and sedation changes, for no more than 48 hours.`},
-        {t:`Switch to pressure support so he can breathe comfortably.`, v:'wrong', f:`With a drive this strong, pressure support will let him take very large, uncontrolled breaths, which is exactly what you're trying to prevent in severe ARDS.`},
+        {t:`Double-triggering with breath stacking, delivering about 12 mL/kg. Adjust the ventilator first, alongside analgesia: lengthen the inspiratory time or adjust flow to match his effort, and treat pain and breathlessness. If dyssynchrony with clinical deterioration persists in early severe ARDS, give neuromuscular blockade for up to 48 hours.`, v:'best', f:`Stacked breaths defeat lung protection: 860 mL is about 12 mL/kg of predicted weight. Start with ventilator adjustments alongside analgesia; in the one study comparing them, ventilator adjustment cut breath stacking by 99%, versus 41% with more sedation and analgesia. The 2024 ATS update suggests neuromuscular blockers in early (under 48 hours) severe ARDS (conditional, low certainty). Its implementation remarks reserve them for patients already deeply sedated, or for lightly sedated patients with significant dyssynchrony and clinical deterioration despite ventilator and sedation changes, for a maximum of 48 hours whenever possible. The pooled mortality benefit was seen only against deep sedation. Raising the set tidal volume toward 7–8 mL/kg can also stop double-triggering, at the cost of giving up part of the 6 mL/kg target; it is a fallback, not a first step, in severe ARDS.`},
+        {t:`Switch to pressure support so he can breathe comfortably.`, v:'wrong', f:`Pressure support does reduce breath stacking, but with a drive this strong in early severe ARDS it lets him take very large, uncontrolled breaths with wide swings in transpulmonary pressure, which risks self-inflicted lung injury.`},
         {t:`Raise the set rate to 34 to match his breathing.`, v:'wrong', f:`A higher set rate doesn't stop him from triggering a second breath on top of the first, and it shortens exhalation, which invites auto-PEEP.`},
-        {t:`Deepen sedation to RASS −5 with propofol and a midazolam bolus.`, v:'partial', f:`Deeper sedation may stop the dyssynchrony, but benzodiazepine-heavy deep sedation prolongs ventilation and delirium. Treat pain and breathlessness first, then adjust the ventilator. If that fails, brief neuromuscular blockade is the targeted option.`}
+        {t:`Deepen sedation to RASS −5 with propofol and a midazolam bolus.`, v:'partial', f:`Deeper sedation may stop the dyssynchrony, but benzodiazepine-heavy deep sedation prolongs ventilation and delirium. Adjust the ventilator and treat pain and breathlessness first. If that fails, brief neuromuscular blockade is the targeted option. If the first breath of each pair were machine-triggered (reverse triggering), deeper sedation could make it worse.`}
       ],
-      key: `<b>Double-triggering stacks breaths</b> and can nearly double the delivered tidal volume. Fix it with <b>analgesia-first sedation and ventilator adjustment</b>, and reserve <b>neuromuscular blockade (48 hours or less)</b> for early severe ARDS with persistent dyssynchrony.`,
-      refs: [`ATS ARDS guideline update 2024: neuromuscular blockers`, `ROSE (PETAL Network, NEJM 2019)`]
+      key: `<b>Double-triggering stacks breaths</b> and can nearly double the delivered tidal volume. Fix it with <b>ventilator adjustment and analgesia-first sedation</b>, and reserve <b>neuromuscular blockade (up to 48 hours)</b> for early severe ARDS with persistent dyssynchrony and deterioration.`,
+      refs: [`ATS ARDS guideline update 2024: neuromuscular blockers`, `ROSE (PETAL Network, NEJM 2019)`, `ACURASYS (Papazian et al., NEJM 2010)`, `Chanques et al., Crit Care Med 2013 (ventilator adjustment vs sedation for asynchrony)`, `ESICM 2023 ARDS guideline (Angus et al., JAMA 2023)`, `SCCM 2026 neuromuscular blockade guideline (Erstad et al., Crit Care Med)`]
     },
     {
       time: `8 hours`, domain: 'vent',
       vitals: {hr:124, sbp:84, dbp:50, spo2:91, o2:`Ventilator`, rr:34, temp:38.0},
       vent: [[`VT`,`440 mL`],[`Rate`,`34`],[`PEEP set`,`14`],[`Total PEEP (expiratory hold)`,`21 cmH₂O`],[`Plateau`,`33 cmH₂O`],[`FiO₂`,`0.6`]],
-      scene: `To bring his CO₂ down, the night team raised the set rate to 34. His blood pressure has drifted down over the past hour. The expiratory flow waveform doesn't return to zero before the next breath starts.`,
+      drips: [[`Fentanyl`,`running`],[`Propofol`,`running`],[`Cisatracurium`,`since 5 h, after ventilator and analgesia changes failed`]],
+      scene: `To bring his CO₂ down, the night team raised the set rate to 34. His blood pressure has drifted down over the past hour. The expiratory flow waveform doesn't return to zero before the next breath starts. He is paralyzed, so the expiratory hold is reliable. Bedside ultrasound shows lung sliding on both sides and a right ventricle that is not dilated.`,
       labs: [[`pH`,`7.22`,'low'],[`PaCO₂`,`64 mmHg`,'high']],
       question: `What's causing the hypotension, and what do you do?`,
       hint: `Compare the set PEEP with the total PEEP on the expiratory hold.`,
       options: [
-        {t:`Auto-PEEP of 7 from too little expiratory time. Lower the rate (toward 26–28), shorten the inspiratory time, accept the hypercapnia, and if he crashes, briefly disconnect the circuit to let him exhale.`, v:'best', f:`Total PEEP of 21 minus set PEEP of 14 leaves 7 cmH₂O of intrinsic PEEP. Trapped gas raises intrathoracic pressure, cuts venous return, and drops blood pressure, and it pushed his plateau to 33. Giving the lung time to empty fixes both problems. Permissive hypercapnia is the price; ARDSNet tolerates a pH down to 7.15.`},
+        {t:`Auto-PEEP of 7 from too little expiratory time. Lower the rate (toward 26–28), which is the step that matters; shortening the inspiratory time adds only a little. Accept the hypercapnia, and if he crashes, briefly disconnect the circuit to let him exhale as a last resort; expect desaturation from lost PEEP and reconnect promptly.`, v:'best', f:`Total PEEP of 21 minus set PEEP of 14 leaves 7 cmH₂O of intrinsic PEEP. Trapped gas raises intrathoracic pressure, cuts venous return, raises right ventricular afterload, and drops blood pressure, and it pushed his plateau to 33. Giving the lung time to empty fixes both problems. With auto-PEEP, driving pressure is plateau minus total PEEP: 33 − 21 = 12 cmH₂O, not 33 − 14 = 19. Permissive hypercapnia is the price. The ARDSNet protocol raises the rate, up to 35, when the pH is 7.15–7.30, which is what the night team did; but that ceiling assumes the lung empties between breaths. Once expiratory flow fails to reach zero, lower the rate and accept a pH of 7.15–7.30. Below 7.15 the protocol allows a larger tidal volume and bicarbonate. How low a pH to accept is not settled.`},
         {t:`Give a 1 L fluid bolus for the hypotension.`, v:'wrong', f:`Fluid may briefly raise preload, but it doesn't address the cause and it adds lung water in ARDS. The fix is ventilatory.`},
         {t:`Raise the rate to 38 to bring the CO₂ down.`, v:'wrong', f:`That shortens exhalation further and worsens the trapping. CO₂ and blood pressure will likely both get worse.`},
         {t:`Increase the tidal volume to 8 mL/kg and lower the rate to 20.`, v:'wrong', f:`Trading rate for volume pushes the plateau pressure further above 30. Keep the tidal volume at 6 mL/kg or lower and accept the CO₂.`}
       ],
-      key: `<b>Auto-PEEP = total PEEP on an expiratory hold − set PEEP.</b> It causes hypotension and high plateau pressures. Fix it with <b>more expiratory time</b> (lower rate, shorter inspiration), and disconnect briefly if he's crashing.`,
-      refs: [`ARDSNet protocol: pH management`, `Standard respiratory mechanics`]
+      key: `<b>Auto-PEEP = total PEEP on an expiratory hold − set PEEP.</b> It causes hypotension and high plateau pressures. Fix it with <b>more expiratory time</b> (lower the rate first; a shorter inspiration adds little), and disconnect briefly as a last resort if he's crashing.`,
+      refs: [`ARDSNet protocol: pH management`, `Berlin, J Intensive Care Med 2012 (hemodynamics of auto-PEEP)`, `Coppola et al., Crit Care 2019 (intrinsic PEEP in ARDS)`, `Zakynthinos et al., Eur Respir J 1997 (measuring intrinsic PEEP)`, `Mekontso Dessap et al., Intensive Care Med 2016 (acute cor pulmonale in ARDS)`]
     },
     {
       time: `16 hours`, domain: 'vent',
-      vitals: {hr:104, sbp:118, dbp:68, spo2:90, o2:`Ventilator`, rr:28, temp:37.9},
+      vitals: {hr:104, sbp:118, dbp:68, spo2:94, o2:`Ventilator`, rr:28, temp:37.9},
       vent: [[`VT`,`440 mL`],[`Rate`,`28`],[`PEEP`,`16`],[`FiO₂`,`0.8`],[`Plateau`,`29 cmH₂O`]],
-      scene: `The dyssynchrony and auto-PEEP are fixed, and he's no longer hypotensive. After more than 12 hours of lung-protective ventilation on higher PEEP, his oxygenation is still poor. A colleague suggests a recruitment maneuver.`,
-      labs: [[`pH`,`7.26`,'low'],[`PaCO₂`,`58 mmHg`,'high'],[`PaO₂`,`76 mmHg`,'low']],
+      drips: [[`Fentanyl`,`running`],[`Propofol`,`running`],[`Cisatracurium`,`hour 11 of a planned maximum 48`]],
+      scene: `The dyssynchrony and auto-PEEP are fixed, and he's no longer hypotensive. Proning was deferred during the first hours while the tube, the dyssynchrony, and the hypotension were dealt with. With the gas trapping relieved, his PaCO₂ came down despite the lower rate. After more than 12 hours of lung-protective ventilation, with PEEP raised as far as a plateau pressure of 30 allows, his oxygenation is still poor. A colleague suggests a recruitment maneuver.`,
+      labs: [[`pH`,`7.26`,'low'],[`PaCO₂`,`58 mmHg`,'high'],[`PaO₂`,`76 mmHg (on FiO₂ 0.8; P/F 95)`,'']],
       question: `His P/F is about 95. What's your next step?`,
       hint: `One option here has a mortality benefit; another has a strong recommendation against it.`,
       options: [
-        {t:`Prone positioning for at least 16 hours a day, and call the regional ECMO center now in case proning fails.`, v:'best', f:`In PROSEVA, proning patients with a P/F under 150 on FiO₂ of 0.6 or more for about 16 hours a day lowered mortality. VV-ECMO is suggested for selected patients with severe ARDS once less invasive measures, including proning, have been used; an early call keeps that option open.`},
-        {t:`A recruitment maneuver at 40 cmH₂O for 60 seconds, then a decremental PEEP trial.`, v:'wrong', f:`The ART trial found higher mortality with prolonged recruitment and PEEP titration, and the 2024 ATS update strongly recommends against prolonged recruitment maneuvers (35 cmH₂O or more for over 60 seconds).`},
-        {t:`Start inhaled nitric oxide as the main rescue strategy.`, v:'wrong', f:`Nitric oxide can briefly improve oxygenation but hasn't improved survival, and it doesn't replace proning.`},
-        {t:`Go straight to VV-ECMO.`, v:'partial', f:`ECMO is reasonable to consider in severe ARDS, but guidance places it after lung-protective ventilation, higher PEEP, neuromuscular blockade, and proning have been tried. Call the center now, and prone first.`}
+        {t:`Prone positioning for at least 16 hours a day, and call the regional ECMO center now in case proning fails.`, v:'best', f:`In PROSEVA, proning patients with a P/F under 150 on FiO₂ of 0.6 or more for about 16 hours a day lowered 28-day mortality (16.0% vs 32.8%). Guidelines recommend it strongly: the 2017 ATS/ESICM/SCCM guideline for more than 12 hours a day in severe ARDS, and the 2023 European guideline for moderate to severe ARDS. VV-ECMO is suggested for selected patients with severe ARDS once less invasive measures, including proning, have been used; an early call keeps that option open.`},
+        {t:`A stepwise recruitment maneuver to a PEEP of 45 cmH₂O over several minutes, then a decremental PEEP trial.`, v:'wrong', f:`The ART trial found higher mortality with this strategy (28-day mortality 55.3% vs 49.3%), and the 2024 ATS update strongly recommends against prolonged recruitment maneuvers (PEEP of 35 cmH₂O or more for over 60 seconds). The ATS panel reached no consensus on brief maneuvers; the 2023 European guideline advises against those too.`},
+        {t:`Start inhaled nitric oxide as the main rescue strategy.`, v:'wrong', f:`Nitric oxide can briefly improve oxygenation but hasn't improved survival and is associated with more kidney injury, and it doesn't replace proning.`},
+        {t:`Go straight to VV-ECMO.`, v:'partial', f:`ECMO is suggested for selected patients with severe ARDS (conditional, low certainty), after lung-protective ventilation, higher PEEP, neuromuscular blockade, and proning. Selection thresholds are a P/F under 80, or a pH under 7.25 with a PaCO₂ of 60 or more, despite optimal management. At a P/F of 95, pH 7.26, and PaCO₂ 58 he is close to both but has met neither. Call the center now, and prone first.`}
       ],
       key: `Severe ARDS escalation: <b>low tidal volume with plateau ≤ 30</b>, <b>higher PEEP without recruitment maneuvers</b>, <b>proning at least 16 hours a day</b> for P/F under 150, short-course neuromuscular blockade, then <b>VV-ECMO</b> in selected patients.`,
-      refs: [`PROSEVA (Guérin et al., NEJM 2013)`, `ART (JAMA 2017)`, `EOLIA (NEJM 2018)`, `ATS ARDS guideline update 2024`]
+      refs: [`PROSEVA (Guérin et al., NEJM 2013)`, `ART (JAMA 2017)`, `EOLIA (NEJM 2018)`, `ATS ARDS guideline update 2024`, `ATS/ESICM/SCCM ventilation guideline (Fan et al., AJRCCM 2017)`, `ESICM 2023 ARDS guideline (Angus et al., JAMA 2023)`]
     }
   ]
 },
