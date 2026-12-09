@@ -150,12 +150,14 @@ main{padding:32px 0 56px}
 .opt.v-best .opt-letter{background:var(--good);border-color:var(--good);color:var(--surface)}
 .opt.v-partial{border-color:var(--warn);background:var(--warn-bg)}
 .opt.v-partial .opt-letter{border-color:var(--warn);color:var(--warn)}
+.opt.v-alt{border-color:var(--accent);background:var(--accent-soft)}
+.opt.v-alt .opt-letter{border-color:var(--accent);color:var(--accent)}
 .opt.v-wrong{border-color:var(--bad);background:var(--bad-bg)}
 .opt.v-wrong .opt-letter{border-color:var(--bad);color:var(--bad)}
 .opt-fb{padding:0 18px 16px 58px;font-family:var(--read);font-size:16px;line-height:1.6}
 .opt-fb p{margin:0}
 .opt-fb .verdict{font-family:var(--ui);font-weight:700;font-size:14px;margin-bottom:4px}
-.v-best .verdict{color:var(--good)} .v-partial .verdict{color:var(--warn)} .v-wrong .verdict{color:var(--bad)}
+.v-best .verdict{color:var(--good)} .v-partial .verdict{color:var(--warn)} .v-alt .verdict{color:var(--accent)} .v-wrong .verdict{color:var(--bad)}
 .step-aux{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:14px}
 .answer-tip{font-size:13px;color:var(--ink-soft)}
 .hint{margin:14px 0 0;padding:12px 16px;border-radius:10px;background:var(--surface-2);font-family:var(--read);font-size:16px;line-height:1.6;max-width:66ch}
@@ -396,7 +398,7 @@ const CASES = [
 {
   id: 'sepsis', bed: 1,
   title: `Flank pain, fever, and a penicillin allergy on the banner`,
-  oneLiner: `68-year-old woman, 72 kg, with type 2 diabetes (on metformin and empagliflozin), CKD 3a (baseline creatinine 1.2), and recurrent UTIs. Two days of fever, left flank pain, and vomiting; confused since this morning.`,
+  oneLiner: `68-year-old woman, 72 kg, with type 2 diabetes (on metformin and empagliflozin), hypertension (on lisinopril), CKD 3a (baseline creatinine 1.2), and recurrent UTIs. Two days of fever, left flank pain, and vomiting; confused since this morning.`,
   focus: `Septic shock from an obstructed, infected kidney`,
   discussion: [
     `The pharmacist offered three antibiotics. What made all three wrong, and how quickly did you find it?`,
@@ -412,7 +414,16 @@ const CASES = [
     `Cardioversion first versus amiodarone first for unstable AF in sepsis`,
     `Choice of inotrope in septic cardiomyopathy`,
     `Short-course antibiotics in patients with shock, obstruction, and CKD`,
-    `Antibiotic maintenance dosing during evolving AKI`
+    `Antibiotic maintenance dosing during evolving AKI`,
+    `An initial MAP of 60–65 for patients 65 or older`,
+    `The 6-hour target for source control`,
+    `Therapeutic anticoagulation for AF that starts during sepsis`,
+    `Whether an inotrope helps at all in septic cardiomyopathy`,
+    `Piperacillin-tazobactam versus a carbapenem for ESBL bacteremia`,
+    `Ertapenem versus meropenem in hypoalbuminemia`,
+    `Oral step-down in gram-negative bacteremia, including oral fosfomycin`,
+    `Hydrocortisone duration and stopping rule`,
+    `Active fluid removal after resuscitation`
   ],
   steps: [
     {
@@ -424,29 +435,29 @@ const CASES = [
       question: `What are your first resuscitation orders?`,
       hint: `Think about fluid volume and type, when to start a vasopressor, and a MAP target that fits her age.`,
       options: [
-        {t:`30 mL/kg of lactated Ringer's (about 2.2 L) as boluses with reassessment, norepinephrine through the forearm IV if MAP stays low during fluids, and a MAP target of 60–65.`, v:'best', f:`30 mL/kg × 72 kg ≈ 2,160 mL. Balanced crystalloid is suggested over saline, and starting norepinephrine peripherally is suggested rather than waiting for central access, through a good proximal IV with frequent site checks. For patients 65 or older, the 2026 guideline suggests an initial MAP of 60–65 over higher targets.`},
+        {t:`30 mL/kg of lactated Ringer's (about 2.2 L) as boluses with reassessment, norepinephrine through the forearm IV if MAP stays low during fluids, and a MAP target of 60–65.`, v:'best', f:`30 mL/kg × 72 kg ≈ 2,160 mL. Balanced crystalloid is suggested over saline, and starting norepinephrine peripherally is suggested rather than waiting for central access, through a good proximal IV with frequent site checks. For patients 65 or older, the 2026 guideline suggests an initial MAP of 60–65 over higher targets (conditional, low certainty). OPTPRESS compared 80–85 with 65–70; the 60–65 range comes from the 65 trial.`},
         {t:`2 L of 0.9% saline, and hold any vasopressor until a central line is in.`, v:'wrong', f:`Balanced crystalloids are suggested over saline, and waiting for a central line prolongs hypotension. Peripheral norepinephrine is the suggested bridge.`, c:`Her MAP falls to 52 and lactate rises to 6.3 by the 1-hour mark, and she's harder to rouse.`},
-        {t:`30 mL/kg of lactated Ringer's, with a MAP target of 80–85 because of her chronic hypertension.`, v:'wrong', f:`In older patients, higher targets haven't helped and may harm. OPTPRESS (age 65 or older) was stopped early: 90-day mortality was 39.3% when targeting 80–85 versus 28.6% when targeting 65–70, with no benefit even in patients with chronic hypertension. Higher targets also cause more atrial fibrillation.`, c:`Chasing 80–85 adds about 12 mcg/min of norepinephrine with no change in lactate or urine output.`},
-        {t:`30 mL/kg of lactated Ringer's, starting norepinephrine only once the full volume is in, whatever the MAP.`, v:'partial', f:`The fluid plan is right. But with a MAP of 57 and mottling, there's no reason to wait for the last bag. Starting norepinephrine during fluid resuscitation shortens the time she spends hypotensive.`}
+        {t:`30 mL/kg of lactated Ringer's, with a MAP target of 80–85 because of her chronic hypertension.`, v:'wrong', f:`In older patients, higher targets haven't helped and may harm. OPTPRESS (age 65 or older) was stopped early: 90-day mortality was 39.3% when targeting 80–85 versus 28.6% when targeting 65–70, with no benefit even in patients with chronic hypertension. In SEPSISPAM, the higher target caused more atrial fibrillation; it reduced renal replacement in patients with chronic hypertension, but later trials in older adults showed no benefit and possible harm.`, c:`Chasing 80–85 adds about 12 mcg/min of norepinephrine with no change in lactate or urine output.`},
+        {t:`30 mL/kg of lactated Ringer's, starting norepinephrine only once the full volume is in, whatever the MAP.`, v:'partial', f:`The fluid plan is right. With a MAP of 57, mottling, and confusion, the guideline allows a vasopressor during fluids rather than after them. ARISE FLUIDS (2026) found no difference in 90-day outcomes between earlier vasopressors and more fluid, so the reason to start now is her severe hypoperfusion, not a proven survival gain; pulmonary edema was less frequent with the vasopressor-first strategy (0.6% vs 5.0%).`}
       ],
       key: `<b>30 mL/kg balanced crystalloid</b> with reassessment, <b>early peripheral norepinephrine</b>, and an initial <b>MAP of 60–65 for patients 65 or older</b> (65 for younger adults). The bedside ultrasound has already shown you the likely source.`,
-      refs: [`Surviving Sepsis Campaign 2026 (Prescott et al., Crit Care Med)`, `OPTPRESS (Endo et al., Intensive Care Med 2025)`, `65 trial (Lamontagne et al., JAMA 2020)`]
+      refs: [`Surviving Sepsis Campaign 2026 (Prescott et al., Crit Care Med)`, `OPTPRESS (Endo et al., Intensive Care Med 2025)`, `65 trial (Lamontagne et al., JAMA 2020)`, `SEPSISPAM (Asfar et al., NEJM 2014)`, `ARISE FLUIDS (Peake et al., NEJM 2026)`]
     },
     {
       time: `15 minutes`, domain: 'abx',
       vitals: {hr:122, sbp:84, dbp:46, spo2:94, o2:`Room air`, rr:26, temp:39.4},
-      scene: `Fluids are running and two sets of blood cultures and a urine culture have been sent. The pharmacist catches you at the workstation.`,
+      scene: `Fluids are running, her metformin and empagliflozin are on hold, and two sets of blood cultures and a urine culture have been sent. The pharmacist catches you at the workstation.`,
       voice: {who:`ED pharmacist`, line:`The sepsis order set defaults to ceftriaxone for a urinary source. Her banner says penicillin allergy, though. Do you want me to swap to aztreonam, or just go with pip-tazo? I can have any of them up in ten minutes.`},
       question: `How do you answer the pharmacist?`,
       hint: `For a complicated UTI, the most useful information for choosing an empiric drug is often already in the chart.`,
       options: [
-        {t:`"Give me two minutes. I'm checking her recent cultures and asking her daughter about the allergy before I choose."`, v:'best', f:`Urine cultures from the past 3–6 months are the most useful single input for empiric therapy in complicated UTI, and an allergy label is only as good as its history. A two-minute check doesn't threaten the 1-hour target, and here it changes the answer.`},
+        {t:`"Give me two minutes. I'm checking her recent cultures and asking her daughter about the allergy before I choose."`, v:'best', f:`Urine cultures from the past 3–6 months are among the most useful inputs for empiric therapy in complicated UTI, and an allergy label is only as good as its history. A two-minute check doesn't threaten the 1-hour target, and here it changes the answer.`},
         {t:`Ceftriaxone 2 g IV, per the order set.`, v:'wrong', f:`The order set doesn't know her history. Six weeks ago she grew ESBL-producing E. coli resistant to ceftriaxone. In septic shock, the empiric regimen has to cover the organisms she's likely to have.`, c:`On an inactive drug, her vasopressor requirement keeps climbing until the lab calls at 11 hours: gram-negative rods in both blood culture sets, CTX-M detected.`},
-        {t:`Aztreonam 2 g IV, to avoid any beta-lactam cross-reactivity.`, v:'wrong', f:`ESBLs hydrolyze aztreonam, so it's unreliable against her likely organism. And as you'll see, the allergy history is low risk.`},
-        {t:`Piperacillin-tazobactam 4.5 g IV, since it's the broadest of the three.`, v:'wrong', f:`Broad isn't the same as active. Piperacillin-tazobactam isn't suggested for invasive ESBL infection; in the MERINO trial it had higher mortality than meropenem for ceftriaxone-resistant E. coli and Klebsiella bacteremia.`}
+        {t:`Aztreonam 2 g IV, to avoid penicillin cross-reactivity.`, v:'wrong', f:`ESBLs hydrolyze aztreonam, so it's unreliable against her likely organism. And as you'll see, the allergy history is low risk.`},
+        {t:`Piperacillin-tazobactam 4.5 g IV, since it's the broadest of the three.`, v:'wrong', f:`Broad isn't the same as active. In MERINO, definitive piperacillin-tazobactam had higher 30-day mortality than meropenem for ceftriaxone-resistant E. coli and Klebsiella bacteremia (12.3% vs 3.7%). A later reanalysis narrowed the gap, but IDSA 2026 guidance still does not suggest it for ESBL urinary infection with bacteremia or critical illness.`}
       ],
       key: `<b>Check prior cultures from the past 3–6 months and clarify the allergy before accepting an order-set default.</b> None of the three drugs offered is reliable for this patient.`,
-      refs: [`IDSA 2025 complicated UTI guideline (Trautner et al.)`, `Surviving Sepsis Campaign 2026: empiric coverage for patients at high risk of a specific resistant pathogen`]
+      refs: [`IDSA 2025 complicated UTI guideline (Trautner et al.)`, `Surviving Sepsis Campaign 2026: empiric coverage for patients at high risk of a specific resistant pathogen`, `MERINO (Harris et al., JAMA 2018)`, `IDSA 2026 guidance on antimicrobial-resistant gram-negative infections (Tamma et al., Clin Infect Dis)`]
     },
     {
       time: `20 minutes`, domain: 'abx',
@@ -456,12 +467,12 @@ const CASES = [
       hint: `Which carbapenem suits a patient in shock with an albumin of 2.4? And should her creatinine change the first dose?`,
       options: [
         {t:`Meropenem 1 g IV now as a full first dose, then prolonged infusions dosed with pharmacy as her kidney function changes.`, v:'best', f:`A carbapenem is the reliable choice for prior ESBL E. coli in septic shock. The allergy history is low risk: penicillin–carbapenem cross-reactivity is under 1%, and she has already tolerated ertapenem. Never reduce the first dose for kidney function. After the load, prolonged beta-lactam infusions are associated with lower mortality in sepsis.`},
-        {t:`Ertapenem 1 g IV, since she tolerated it and the isolate was susceptible.`, v:'partial', f:`It's active, and your allergy reasoning is right. But ertapenem is highly protein-bound, and with an albumin of 2.4 and shock, free-drug levels are unpredictable. Meropenem or imipenem is preferred in critically ill or hypoalbuminemic patients. Ertapenem becomes reasonable once she's out of shock.`},
-        {t:`Meropenem 500 mg IV, reduced for an estimated creatinine clearance of 29 mL/min.`, v:'wrong', f:`Right drug, wrong dose. Her creatinine isn't at steady state, so the clearance estimate is unreliable, and sepsis expands the volume of distribution. Underdosing early is the bigger risk. Give a full 1 g load and adjust maintenance doses with pharmacy.`},
-        {t:`Aztreonam plus vancomycin, avoiding all beta-lactams because of the allergy label.`, v:'wrong', f:`Aztreonam is unreliable against ESBL producers, and vancomycin doesn't cover gram-negative organisms. A remote, mild childhood rash is a low-risk history, and a carbapenem can be given without testing.`}
+        {t:`Ertapenem 1 g IV, since she tolerated it and the isolate was susceptible.`, v:'partial', f:`It's active, and your allergy reasoning is right. But ertapenem is highly protein-bound, and with an albumin of 2.4 and shock, free-drug levels are unpredictable. IDSA guidance prefers meropenem or imipenem in critically ill or hypoalbuminemic patients; outcome data comparing the carbapenems are limited and conflicting. Ertapenem becomes reasonable once she's out of shock.`},
+        {t:`Meropenem 500 mg IV, halved because her creatinine has nearly doubled.`, v:'wrong', f:`Right drug, wrong dose. Her creatinine isn't at steady state, so the clearance estimate is unreliable, and sepsis expands the volume of distribution. Underdosing early is the bigger risk. Give a full 1 g load and adjust maintenance doses with pharmacy.`},
+        {t:`Aztreonam plus vancomycin, avoiding penicillins, cephalosporins, and carbapenems because of the allergy label.`, v:'wrong', f:`Aztreonam is unreliable against ESBL producers, and vancomycin doesn't cover gram-negative organisms. A remote, mild childhood rash is a low-risk history, and a carbapenem can be given without testing.`}
       ],
-      key: `<b>Meropenem (or imipenem), full 1 g first dose, within the hour.</b> A remote mild rash is a low-risk penicillin history; penicillin–carbapenem cross-reactivity is under 1%. Use prolonged infusions after the load.`,
-      refs: [`MERINO (Harris et al., JAMA 2018)`, `Drug Allergy Practice Parameter (Khan et al., JACI 2022)`, `Prolonged vs intermittent beta-lactam infusion (Abdul-Aziz et al., JAMA 2024)`]
+      key: `<b>Meropenem 1 g (or imipenem at its full dose), within the hour.</b> A remote mild rash is a low-risk penicillin history; penicillin–carbapenem cross-reactivity is under 1%. Use prolonged infusions after the load.`,
+      refs: [`MERINO (Harris et al., JAMA 2018)`, `Drug Allergy Practice Parameter (Khan et al., JACI 2022)`, `Prolonged vs intermittent beta-lactam infusion (Abdul-Aziz et al., JAMA 2024)`, `IDSA 2026 guidance on antimicrobial-resistant gram-negative infections (Tamma et al., Clin Infect Dis)`]
     },
     {
       time: `2.5 hours`, domain: 'pressors',
@@ -471,11 +482,11 @@ const CASES = [
       labs: [[`Lactate`,`4.8 mmol/L`,'high']],
       findings: [[`Passive leg raise`,`LVOT VTI rises 6% (fluid responsiveness usually needs about 10–15%).`],[`Bedside echo`,`Hyperdynamic LV, IVC 1.9 cm with less than 50% collapse, no B-lines.`]],
       question: `Norepinephrine is at 0.31 mcg/kg/min and still rising. What's your hemodynamic plan?`,
-      hint: `The leg raise has already answered the fluid question. Think about a second, non-adrenergic agent and a hormone.`,
+      hint: `The leg raise makes fluid responsiveness unlikely. Think about a second, non-adrenergic agent and a hormone.`,
       options: [
-        {t:`No more fluid for now. Add vasopressin at a fixed 0.03 units/min, start hydrocortisone 50 mg IV every 6 hours, and place an arterial line and central access.`, v:'best', f:`She isn't fluid-responsive (VTI up only 6%), so more fluid adds risk without benefit. The 2026 guideline suggests adding vasopressin as norepinephrine escalates (moderate certainty); it spares catecholamine and is associated with less atrial fibrillation. The guideline sets no numeric threshold, and VASSPR (2026) found no mortality difference between starting at 0.1 and at 0.4 mcg/kg/min. Hydrocortisone speeds shock reversal, with a small and uncertain effect on mortality.`},
-        {t:`Another 1 L bolus of lactated Ringer's, then reassess.`, v:'wrong', f:`The passive leg raise was negative, so she's unlikely to raise her cardiac output with more volume. Unguided boluses at this stage mostly add lung water.`, c:`After two more liters: SpO₂ 88% on 2 L, bilateral B-lines, and she needs high-flow oxygen. MAP is unchanged.`},
-        {t:`Keep titrating norepinephrine alone, and add vasopressin if it reaches 0.5 mcg/kg/min.`, v:'partial', f:`Defensible on mortality grounds (VASSPR found no difference between earlier and later starts), but 0.5 is beyond the range trials tested. Vasopressin's catecholamine-sparing effect and lower AF risk are the reasons to add it as doses climb. Hydrocortisone is also due.`},
+        {t:`No more fluid for now. Add vasopressin at a fixed 0.03 units/min, start hydrocortisone 50 mg IV every 6 hours, and place an arterial line and central access.`, v:'best', f:`She isn't fluid-responsive (VTI up only 6%), so more fluid adds risk without benefit. The 2026 guideline suggests adding vasopressin as norepinephrine escalates (moderate certainty); it spares catecholamine and is associated with less atrial fibrillation. The guideline sets no numeric threshold, and VASSPR (2026) found no mortality difference between hospital strategies recommending vasopressin at 0.1 versus 0.4 mcg/kg/min of norepinephrine equivalent. Hydrocortisone speeds shock reversal, with a small and uncertain effect on mortality. The fixed 0.03 units/min dose follows guideline and trial practice; the product label for septic shock starts at 0.01 units/min and titrates up to 0.07 units/min.`},
+        {t:`Another 1 L bolus of lactated Ringer's, then reassess.`, v:'wrong', f:`The passive leg raise was negative, so she's unlikely to raise her cardiac output with more volume. Unguided boluses at this stage mostly add lung water.`, c:`After another liter: SpO₂ 88% on 2 L, bilateral B-lines, and she needs high-flow oxygen. MAP is unchanged.`},
+        {t:`Keep titrating norepinephrine alone, and add vasopressin if it reaches 0.5 mcg/kg/min.`, v:'partial', f:`Defensible on mortality grounds (VASSPR found no difference between hospital strategies recommending earlier versus later starts), but 0.5 is beyond the range trials tested. Vasopressin's catecholamine-sparing effect and lower AF risk are the reasons to add it as doses climb. Hydrocortisone is also suggested at this point (conditional, low certainty).`},
         {t:`Add epinephrine as the second vasopressor.`, v:'wrong', f:`The guideline order is norepinephrine, then vasopressin, then epinephrine. Epinephrine raises lactate, which you're using to track her, and causes more tachyarrhythmia. Her heart is currently hyperdynamic.`, c:`Heart rate climbs to 140 and lactate rises to 6.1, making the trend uninterpretable.`}
       ],
       key: `After the initial 30 mL/kg, <b>let a dynamic test decide on more fluid</b>. As norepinephrine escalates, <b>add fixed-dose vasopressin (0.03 units/min)</b>, then epinephrine if needed. <b>Hydrocortisone 200 mg/day</b> speeds shock reversal.`,
@@ -491,13 +502,13 @@ const CASES = [
       question: `How do you respond?`,
       hint: `What will actually stabilize her: more hours on pressors, or something else?`,
       options: [
-        {t:`Push back: drainage is the resuscitation. Ask IR for a percutaneous nephrostomy under local anesthesia now (or a stent tonight, whichever is faster), and send the collecting-system urine for culture.`, v:'best', f:`An obstructed, infected kidney is a source-control emergency, and antibiotics penetrate an undrained, pressurized collecting system poorly. Early decompression, ideally within about 6 hours, is associated with lower mortality, and stent and nephrostomy work similarly well. The answer to "too unstable for the OR" is the route that can be done now, under local.`, c:`Pressed, the urologist agrees: "If IR can get a tube in under local faster than I can get an OR, do that." A left nephrostomy goes in at 5 hours and drains 60 mL of pus.`},
+        {t:`Push back: drainage is the resuscitation. Ask IR for a percutaneous nephrostomy under local anesthesia now (or a stent tonight, whichever is faster), and send the collecting-system urine for culture.`, v:'best', f:`An obstructed, infected kidney is a source-control emergency, and antibiotics penetrate an undrained, pressurized collecting system poorly. Decompression delayed 2 or more days is associated with higher odds of death, and the sepsis guideline suggests source control ideally within 6 hours; a 2026 cohort linked nephrostomy within 6 hours of arrival to better in-hospital outcomes. Stent and nephrostomy work similarly well. The answer to "too unstable for the OR" is the route that can be done now, under local.`, c:`Pressed, the urologist agrees: "If IR can get a tube in under local faster than I can get an OR, do that." A left nephrostomy goes in at 5 hours and drains 60 mL of pus.`},
         {t:`Accept a first-case stent tomorrow and keep optimizing overnight.`, v:'wrong', f:`Medical stabilization without drainage rarely succeeds in septic shock from obstruction, and delayed decompression is associated with higher odds of death.`, c:`By 6 hours: MAP 58 on norepinephrine 45 mcg/min, lactate 7.2, mottling to mid-thigh, urine output 5 mL/h.`},
         {t:`Add an aminoglycoside to broaden coverage overnight and reassess the need for drainage in the morning.`, v:'wrong', f:`This isn't a coverage problem; meropenem is active. The problem is an undrained collecting system. More antibiotics won't substitute for source control, and an aminoglycoside adds kidney injury.`},
         {t:`Start tamsulosin to help the stone pass and avoid a procedure.`, v:'wrong', f:`Medical expulsive therapy has no role in an infected, obstructed system in shock. Decompress now; definitive stone treatment comes after the infection is treated.`}
       ],
       key: `<b>Obstruction plus infection means urgent decompression</b>, ideally within about 6 hours, by whichever route is fastest (percutaneous nephrostomy or retrograde stent). Culture the collecting-system urine.`,
-      refs: [`Surviving Sepsis Campaign 2026: source control`, `Haas et al., J Urol 2020 (delayed decompression)`, `Pearle et al., J Urol 1998 (stent vs nephrostomy)`]
+      refs: [`Surviving Sepsis Campaign 2026: source control`, `Haas et al., J Urol 2020 (delayed decompression)`, `Hemo et al., J Endourol 2026 (nephrostomy timing)`, `AUA 2025 kidney and ureteral stone guideline`, `Zul Khairul Azwadi et al., Sci Rep 2021 (nephrostomy vs stent meta-analysis)`]
     },
     {
       time: `8 hours`, domain: 'pressors',
@@ -505,122 +516,122 @@ const CASES = [
       drips: [[`Norepinephrine`,`30 mcg/min (0.42 mcg/kg/min)`],[`Vasopressin`,`0.03 units/min`],[`Hydrocortisone`,`50 mg every 6 h`]],
       scene: `Her vasopressor needs rose transiently after the drainage, as expected. Now the monitor alarms: a fast, irregular rhythm, and her MAP has fallen from 66 to 52 in ten minutes. She's harder to wake.`,
       labs: [[`Potassium`,`3.3 mmol/L`,'low'],[`Magnesium`,`1.4 mg/dL`,'low'],[`Ionized calcium`,`1.02 mmol/L`,'low'],[`Creatinine`,`2.6 mg/dL`,'high']],
-      findings: [[`12-lead ECG`,`Atrial fibrillation, ventricular rate about 155, narrow QRS, no ST elevation, QTc 440 ms.`],[`Limited echo`,`The LV looks less vigorous than on arrival. No pericardial effusion.`]],
+      findings: [[`12-lead ECG`,`Atrial fibrillation, ventricular rate about 155, narrow QRS, no ST elevation, QTc 440 ms.`],[`Limited echo`,`Visually estimated LVEF about 35%, down from hyperdynamic on arrival. No pericardial effusion.`]],
       voice: {who:`Bedside nurse`, line:`Do you want me to pull diltiazem? I have 20 mg ready, or I can give 5 of IV metoprolol.`},
       question: `What do you do?`,
       hint: `The rhythm changed first, then the pressure fell. Both drugs on offer lower blood pressure or contractility.`,
       options: [
-        {t:`Treat it as unstable AF: synchronized cardioversion with cautious sedation, start IV amiodarone (150 mg over 10 minutes, then an infusion), and replace potassium and magnesium.`, v:'best', f:`Her MAP and mental status fell at the onset of AF, so the rhythm is driving the instability, and cardioversion is the treatment for that. Expect relapse: in critical illness, durable success is only about one in three, which is why amiodarone follows. Starting amiodarone first, with cardioversion ready if the MAP doesn't recover, is also defensible. Correct the triggers: K 3.3, Mg 1.4.`, c:`She converts to sinus at 96 with a MAP of 68 for 12 minutes, then AF returns at 140. On amiodarone, the rate settles to 105–115 by 10 hours.`},
-        {t:`Diltiazem 20 mg IV.`, v:'wrong', f:`Non-dihydropyridine calcium channel blockers are harmful with reduced LV function, and her LV now looks weaker. In a patient on two vasopressors, diltiazem's vasodilation and negative inotropy are a dangerous combination.`, c:`MAP 44 within 5 minutes; norepinephrine has to go to 50 mcg/min to recover it.`},
-        {t:`Metoprolol 5 mg IV.`, v:'wrong', f:`Beta-blockade in vasopressor-dependent septic shock lowered blood pressure and signaled harm in the STRESS-L trial, and the 2026 sepsis guideline suggests against beta-blockers as a treatment for septic shock.`, c:`MAP 48 and lactate 5.0 at the next check; the rate only falls to 132.`},
+        {t:`Treat it as unstable AF: synchronized cardioversion with cautious sedation, start IV amiodarone (150 mg over 10 minutes, then an infusion), and replace potassium and magnesium.`, v:'best', f:`Her MAP and mental status fell at the onset of AF, so the rhythm is driving the instability, and cardioversion is the treatment for that. Expect relapse: in critical illness, immediate success may be as low as 30–37%, and relapse is frequent, which is why amiodarone follows. Starting amiodarone first, with cardioversion ready if the MAP doesn't recover, is also defensible. Correct the triggers: K 3.3, Mg 1.4. Amiodarone is used off-label here and itself causes hypotension, mostly related to infusion rate; give the load over the full 10 minutes with norepinephrine ready to titrate.`, c:`She converts to sinus at 96 with a MAP of 68 for 12 minutes, then AF returns at 140. On amiodarone, the rate settles to 105–115 by 10 hours.`},
+        {t:`Diltiazem 20 mg IV.`, v:'wrong', f:`Non-dihydropyridine calcium channel blockers are harmful with reduced LV function, and her LVEF is now about 35%. In a patient on two vasopressors, diltiazem's vasodilation and negative inotropy are a dangerous combination.`, c:`MAP 44 within 5 minutes; norepinephrine has to go to 50 mcg/min to recover it.`},
+        {t:`Metoprolol 5 mg IV.`, v:'wrong', f:`With a MAP of 52 on two vasopressors and a weakening ventricle, a negative inotrope will drop her pressure further, and unstable AF calls for cardioversion. Beta-blockers are a reasonable rate-control choice in stable critically ill patients; trials of beta-blockade as a treatment for septic shock itself (STRESS-L) showed lower MAP and higher norepinephrine needs without benefit.`, c:`MAP 48 and lactate 5.0 at the next check; the rate only falls to 132.`},
         {t:`Add epinephrine to restore the MAP.`, v:'wrong', f:`More catecholamine will speed the AF and raise lactate. Treat the rhythm and its triggers, and keep catecholamine exposure down.`, c:`Rate 170, lactate 6.4.`}
       ],
-      key: `New AF in septic shock: <b>cardiovert if it's causing instability</b>, expecting frequent relapse. <b>Amiodarone</b> is the practical drug when beta-blockers and calcium channel blockers are off the table. <b>Correct K and Mg</b>, limit catecholamines, and avoid diltiazem with reduced LV function.`,
-      refs: [`2023 ACC/AHA/ACCP/HRS atrial fibrillation guideline (Joglar et al.)`, `STRESS-L (Whitehouse et al., JAMA 2023)`, `Surviving Sepsis Campaign 2026: beta-blockers`]
+      key: `New AF in septic shock: <b>cardiovert if it's causing instability</b>, expecting frequent relapse. <b>Amiodarone</b> is the practical drug when her blood pressure rules out beta-blockers and calcium channel blockers. <b>Correct K and Mg</b>, limit catecholamines, and avoid diltiazem with reduced LV function.`,
+      refs: [`2023 ACC/AHA/ACCP/HRS atrial fibrillation guideline (Joglar et al.)`, `STRESS-L (Whitehouse et al., JAMA 2023)`, `Surviving Sepsis Campaign 2026: beta-blockers`, `AHA scientific statement on AF during acute hospitalization (Chyou et al., Circulation 2023)`, `EHRA consensus on arrhythmias in the critically ill (Boriani et al., Europace 2019)`]
     },
     {
       time: `10 hours`, domain: 'pressors',
       vitals: {hr:110, sbp:96, dbp:50, spo2:94, o2:`3 L nasal cannula`, rr:24, temp:38.6},
-      drips: [[`Norepinephrine`,`30 mcg/min`],[`Vasopressin`,`0.03 units/min`],[`Amiodarone`,`1 mg/min`]],
+      drips: [[`Norepinephrine`,`30 mcg/min`],[`Vasopressin`,`0.03 units/min`],[`Amiodarone`,`1 mg/min`],[`Hydrocortisone`,`50 mg every 6 h`]],
       scene: `She's in rate-controlled AF with a MAP of 65. Her platelets are drifting down and the nephrostomy is draining well. The night intern stops you.`,
       voice: {who:`Night intern`, line:`Her CHA₂DS₂-VASc is 4. Should we start a heparin drip for the AF?`},
       question: `What do you tell the intern?`,
       hint: `Weigh the stroke benefit of anticoagulating AF that arose during sepsis against her bleeding risk today.`,
       options: [
-        {t:`No therapeutic anticoagulation for now. Continue prophylactic-dose VTE prevention, and reassess the AF and her stroke risk after she recovers.`, v:'best', f:`The benefit of anticoagulating AF that arises during sepsis is uncertain; in a large cohort, parenteral anticoagulation didn't reduce stroke and increased bleeding. She has a fresh nephrostomy, falling platelets, and evolving AKI. Note the score for follow-up, because AF that starts during sepsis often recurs later.`},
-        {t:`Yes, start a heparin infusion now.`, v:'wrong', f:`The score was built for stable outpatients and predicts poorly during sepsis. Here the bleeding risk is concrete.`, c:`At 14 hours the nephrostomy output turns frankly bloody and hemoglobin falls to 8.6. IR asks you to stop the heparin.`},
-        {t:`Start apixaban 5 mg twice daily.`, v:'wrong', f:`Same problem as heparin, plus absorption is unreliable in shock and her kidney function is changing. There's no indication for therapeutic anticoagulation today.`},
+        {t:`No therapeutic anticoagulation for now. Continue prophylactic-dose VTE prevention (unfractionated heparin, or renally adjusted low-molecular-weight heparin with pharmacy, while her clearance is under 30 mL/min), and reassess the AF and her stroke risk after she recovers.`, v:'best', f:`The benefit of anticoagulating AF that arises during sepsis is uncertain; in a large observational cohort, parenteral anticoagulation didn't reduce stroke and was associated with more bleeding overall, though not in the subgroup with newly diagnosed AF. She has a fresh nephrostomy, falling platelets, and evolving AKI. Note the score for follow-up, because AF that starts during sepsis often recurs later.`},
+        {t:`Yes, start a heparin infusion now.`, v:'wrong', f:`The score was validated in general AF populations, not AF secondary to acute illness; in sepsis it predicts stroke little better than chance. Here the bleeding risk is concrete.`, c:`At 14 hours the nephrostomy output turns frankly bloody and hemoglobin falls to 8.6. IR asks you to stop the heparin.`},
+        {t:`Start apixaban 5 mg twice daily.`, v:'wrong', f:`Same problem as heparin, and her kidney function is changing. There's no indication for therapeutic anticoagulation today.`},
         {t:`Stop all anticoagulation, including VTE prophylaxis, because of the AF.`, v:'wrong', f:`AF doesn't make VTE prophylaxis unsafe. Unless there's a specific contraindication, such as active bleeding from the nephrostomy, she still needs it.`}
       ],
-      key: `AF arising during sepsis: <b>no routine therapeutic anticoagulation</b> during the acute illness, <b>keep VTE prophylaxis</b>, and plan a stroke-risk assessment after recovery.`,
-      refs: [`Walkey et al., JAMA Cardiology 2016`, `2023 ACC/AHA/ACCP/HRS atrial fibrillation guideline`]
+      key: `AF arising during sepsis: available evidence <b>does not favor routine therapeutic anticoagulation</b> during the acute illness (the guideline calls the benefit uncertain), <b>keep VTE prophylaxis</b>, and plan a stroke-risk assessment after recovery.`,
+      refs: [`Walkey et al., JAMA Cardiology 2016`, `2023 ACC/AHA/ACCP/HRS atrial fibrillation guideline`, `AHA scientific statement on AF during acute hospitalization (Chyou et al., Circulation 2023)`, `Walkey et al., Chest 2014 (long-term outcomes of AF during sepsis)`]
     },
     {
       time: `14 hours`, domain: 'pressors',
       vitals: {hr:108, sbp:96, dbp:51, spo2:93, o2:`4 L nasal cannula`, rr:24, temp:38.2},
-      drips: [[`Norepinephrine`,`32 mcg/min (0.44 mcg/kg/min)`],[`Vasopressin`,`0.03 units/min`],[`Amiodarone`,`0.5 mg/min`]],
+      drips: [[`Norepinephrine`,`32 mcg/min (0.44 mcg/kg/min)`],[`Vasopressin`,`0.03 units/min`],[`Amiodarone`,`0.5 mg/min`],[`Hydrocortisone`,`50 mg every 6 h`]],
       scene: `She's in rate-controlled AF. Her extremities are cool, mottling reaches mid-thigh, capillary refill is 5 seconds, and urine output has been 10 mL/h for 3 hours. Net fluid balance is +4.8 L.`,
-      voice: {who:`Bedside nurse`, line:`Her numbers look okay on the monitor, but she looks worse to me. Her legs are mottled again and she's barely made urine. The 2 pm lactate is back up. Do you want another liter?`},
-      labs: [[`Lactate`,`4.6 mmol/L (was 3.1)`,'high'],[`ScvO₂`,`52%`,'low'],[`Venous-arterial CO₂ gap`,`9 mmHg`,'high'],[`hs-troponin`,`410 ng/L`,'high']],
+      voice: {who:`Bedside nurse`, line:`Her numbers look okay on the monitor, but she looks worse to me. Her legs are mottled again and she's barely made urine. The latest lactate is back up. Do you want another liter?`},
+      labs: [[`Lactate`,`4.6 mmol/L (was 3.1)`,'high'],[`Hemoglobin`,`10.4 g/dL`,'low'],[`ScvO₂`,`52%`,'low'],[`Venous-arterial CO₂ gap`,`9 mmHg`,'high'],[`hs-troponin`,`410 ng/L`,'high']],
       findings: [[`Passive leg raise`,`VTI up 4%: not fluid-responsive.`],[`Echo`,`LVEF about 30% with global hypokinesis and no regional wall-motion abnormality. LVOT VTI 11 cm. IVC 2.4 cm without variation. Bilateral B-lines.`]],
       question: `MAP is at goal. What's going on, and what do you do?`,
       hint: `On arrival her heart was hyperdynamic. Compare pressure with flow.`,
       options: [
-        {t:`Low-output septic cardiomyopathy. Add dobutamine 2.5 mcg/kg/min (180 mcg/min) to the norepinephrine, titrate to capillary refill, ScvO₂, lactate, and urine output, and keep amiodarone running for rate control.`, v:'best', f:`Pressure is fine; flow isn't. A new LVEF of 30%, a VTI of 11 cm, an ScvO₂ of 52%, and a CO₂ gap above 6 all point to low cardiac output. The 2026 guideline suggests adding dobutamine to norepinephrine, or using epinephrine alone, for cardiac dysfunction with persistent hypoperfusion. Dobutamine speeds AV conduction, so rate control has to stay in place.`, c:`At 5 mcg/kg/min by 16 hours: capillary refill 3 seconds, ScvO₂ 68%, and she converts to sinus rhythm. By 20 hours, lactate is 2.4 and urine output 45 mL/h.`},
+        {t:`Low-output septic cardiomyopathy. Add dobutamine 2.5 mcg/kg/min (180 mcg/min) to the norepinephrine, titrate to capillary refill, ScvO₂, lactate, and urine output, and keep amiodarone running for rate control.`, v:'best', f:`Pressure is fine; flow isn't. A new LVEF of 30%, a VTI of 11 cm, an ScvO₂ of 52%, and a CO₂ gap above 6 all point to low cardiac output. The 2026 guideline suggests adding dobutamine to norepinephrine, or using epinephrine alone, for cardiac dysfunction with persistent hypoperfusion. Dobutamine speeds AV conduction, so rate control has to stay in place. Amiodarone may be contributing: it has negative inotropic and vasodilating effects. Starting at 2.5 mcg/kg/min follows expert guidance; the product label, written for cardiac decompensation, starts lower at 0.5–1 mcg/kg/min.`, c:`At 5 mcg/kg/min by 16 hours: capillary refill 3 seconds, ScvO₂ 68%, and she converts to sinus rhythm. By 20 hours, lactate is 2.4 and urine output 45 mL/h.`},
         {t:`Give 1 L of lactated Ringer's.`, v:'wrong', f:`She isn't fluid-responsive (VTI up 4%), and she has B-lines and a plethoric IVC. More fluid will go to her lungs.`, c:`SpO₂ 84% on 4 L with diffuse crackles; she needs high-flow oxygen at 60 L/min and FiO₂ 0.7. Lactate unchanged.`},
         {t:`Raise the MAP target to 75–80 with more norepinephrine.`, v:'wrong', f:`The problem is flow, not pressure. More vasoconstriction raises the afterload on a weak ventricle and can lower cardiac output further.`, c:`Lactate 5.8, capillary refill 6 seconds, dusky toes.`},
-        {t:`Switch to epinephrine as a single agent.`, v:'partial', f:`Guideline-acceptable, but a poorer fit here. Epinephrine raises lactate, which you're using to track her, and promotes tachyarrhythmia in a patient who just had rapid AF.`, c:`Perfusion improves a little, but AF speeds to 150 and lactate climbs to 6.5.`}
+        {t:`Switch to epinephrine as a single agent.`, v:'partial', f:`Guideline-acceptable, but a poorer fit here. In CATS, epinephrine raised lactate for the first days, which clouds the marker you're tracking; arrhythmia rates were similar between regimens, though the guideline remarks that norepinephrine may be preferred when tachyarrhythmia is present.`, c:`Perfusion improves a little, but AF speeds to 150 and lactate climbs to 6.5.`}
       ],
-      key: `<b>A normal MAP doesn't mean adequate flow.</b> Rising lactate, long capillary refill, low ScvO₂, and a wide CO₂ gap on stable pressors should prompt a repeat echo. For septic cardiomyopathy with hypoperfusion, <b>add dobutamine to norepinephrine</b> or use epinephrine alone. The evidence is very low certainty, and levosimendan isn't suggested.`,
-      refs: [`Surviving Sepsis Campaign 2026: inotropes and levosimendan`, `CATS (Annane et al., Lancet 2007)`]
+      key: `<b>A normal MAP doesn't mean adequate flow.</b> Rising lactate, long capillary refill, low ScvO₂, and a wide CO₂ gap on stable pressors should prompt a repeat echo. For septic cardiomyopathy with hypoperfusion, <b>add dobutamine to norepinephrine</b> or use epinephrine alone. The evidence is very low certainty, and levosimendan is suggested against.`,
+      refs: [`Surviving Sepsis Campaign 2026: inotropes and levosimendan`, `CATS (Annane et al., Lancet 2007; indirect evidence)`, `De Backer et al., Crit Care 2022 (personalized hemodynamic management)`]
     },
     {
       time: `15 hours`, domain: 'pressors',
       vitals: {hr:112, sbp:98, dbp:52, spo2:93, o2:`4 L nasal cannula`, rr:23, temp:38.1},
-      drips: [[`Norepinephrine`,`30 mcg/min`],[`Vasopressin`,`0.03 units/min`],[`Dobutamine`,`2.5 mcg/kg/min`],[`Amiodarone`,`0.5 mg/min`]],
-      scene: `The ECG shows AF at 108 with nonspecific ST-T changes and no ST elevation. The echo shows global, not regional, hypokinesis.`,
-      voice: {who:`Cardiology fellow, on the phone`, line:`Troponin 410 and climbing, and her EF went from 60 to 30. Do you want us to take her to the cath lab, or should we at least start heparin for an NSTEMI?`},
+      drips: [[`Norepinephrine`,`30 mcg/min`],[`Vasopressin`,`0.03 units/min`],[`Dobutamine`,`2.5 mcg/kg/min`],[`Amiodarone`,`0.5 mg/min`],[`Hydrocortisone`,`50 mg every 6 h`]],
+      scene: `The ECG shows AF at 108 with nonspecific ST-T changes unchanged from the 8-hour ECG, and no ST elevation. The echo shows global, not regional, hypokinesis.`,
+      voice: {who:`Cardiology fellow, on the phone`, line:`Troponin 410 and climbing, and her EF went from hyperdynamic to 30. Do you want us to take her to the cath lab, or should we at least start heparin for an NSTEMI?`},
       question: `How do you answer?`,
       hint: `Look at the pattern on the echo and the ECG, not just the troponin.`,
       options: [
-        {t:`Neither. Global dysfunction without a regional wall-motion abnormality or ST elevation fits sepsis-related myocardial injury. Trend the troponin, repeat the echo after recovery, and revisit an ischemic workup if function doesn't return.`, v:'best', f:`Troponin rises are common in septic shock and track its severity. Septic cardiomyopathy is typically global and recovers over 7–10 days. Emergent angiography or heparin would add risk (a fresh nephrostomy, falling platelets, AKI) without a clear target. This is expert-opinion teaching rather than guideline-anchored.`},
+        {t:`Neither. Global dysfunction without a regional wall-motion abnormality or ST elevation fits sepsis-related myocardial injury. Trend the troponin, repeat the echo after recovery, and revisit an ischemic workup if ST segments shift, a regional abnormality appears, or function doesn't recover.`, v:'best', f:`Troponin rises are common in septic shock and rise with its severity; whether they add independent prognostic information is inconsistent. Septic cardiomyopathy is typically global and usually improves within 1–2 weeks in survivors. Emergent angiography or heparin would add risk (a fresh nephrostomy, falling platelets, AKI) without a clear target. The Fourth Universal Definition classes sepsis without evidence of ischemia as myocardial injury, not infarction.`},
         {t:`Start a heparin infusion for presumed NSTEMI.`, v:'wrong', f:`This anchors on the troponin. The pattern doesn't fit a culprit coronary lesion, and her bleeding risks are real.`, c:`The nephrostomy output turns bloody and hemoglobin drops to 8.6.`},
         {t:`Activate the cath lab.`, v:'wrong', f:`Without ST elevation or a regional wall-motion abnormality, emergent angiography has no target, and moving her now risks decompensation.`, c:`Cardiology reviews the ECG and echo and declines emergent angiography.`},
-        {t:`Start a beta-blocker to lower myocardial oxygen demand.`, v:'wrong', f:`Beta-blockers in vasopressor-dependent shock with low cardiac output are harmful. Her troponin reflects the shock state, so treat the shock.`}
+        {t:`Start a beta-blocker to lower myocardial oxygen demand.`, v:'wrong', f:`Early beta-blockade is contraindicated in low-output states, and she is on an inotrope and two vasopressors. Her troponin reflects the shock state, so treat the shock.`}
       ],
-      key: `<b>A troponin rise in septic shock usually means myocardial injury, not an MI.</b> Global dysfunction without a regional abnormality or ST elevation fits septic cardiomyopathy, which typically recovers in 7–10 days.`,
-      refs: [`Expert opinion`, `Surviving Sepsis Campaign 2026: beta-blockers`]
+      key: `<b>A troponin rise in septic shock usually means myocardial injury, not an MI.</b> Global dysfunction without a regional abnormality or ST elevation fits septic cardiomyopathy, which usually improves within 1–2 weeks in survivors.`,
+      refs: [`Fourth Universal Definition of Myocardial Infarction (Thygesen et al., 2018)`, `2025 ACC/AHA/ACEP/NAEMSP/SCAI acute coronary syndromes guideline (Rao et al.)`, `Surviving Sepsis Campaign 2026: beta-blockers`]
     },
     {
       time: `40 hours`, domain: 'abx',
       vitals: {hr:92, sbp:104, dbp:56, spo2:95, o2:`2 L nasal cannula`, rr:20, temp:37.4},
-      drips: [[`Norepinephrine`,`8 mcg/min`],[`Vasopressin`,`0.03 units/min`],[`Dobutamine`,`2.5 mcg/kg/min`],[`Amiodarone`,`0.5 mg/min`]],
+      drips: [[`Norepinephrine`,`8 mcg/min`],[`Vasopressin`,`0.03 units/min`],[`Dobutamine`,`2.5 mcg/kg/min`],[`Amiodarone`,`0.5 mg/min`],[`Hydrocortisone`,`50 mg every 6 h`]],
       scene: `She has been afebrile for 12 hours and is back in sinus rhythm. Lactate is 1.6, albumin 2.1, and creatinine peaked at 3.0.`,
       findings: [[`Blood cultures`,`2 of 2 sets: E. coli. Rapid panel: CTX-M detected, no carbapenemase genes. The same organism grew from the ED urine and the nephrostomy urine.`],[`Susceptibilities`,`Resistant: ampicillin, ampicillin-sulbactam, cefazolin, ceftriaxone, cefepime, ciprofloxacin, levofloxacin. Susceptible: piperacillin-tazobactam (MIC 8), ertapenem, meropenem, TMP-SMX, gentamicin, nitrofurantoin.`]],
       voice: {who:`Stewardship pharmacist`, line:`Her E. coli is pip-tazo susceptible. Can we de-escalate from meropenem to pip-tazo and spare the carbapenem?`},
       question: `How do you respond to stewardship?`,
       hint: `For ESBL producers, in-vitro susceptibility and clinical outcomes don't always agree. Which trial tested exactly this?`,
       options: [
-        {t:`Decline. Continue meropenem as prolonged infusions dosed with pharmacy for her kidney function, and stop any vancomycin or aminoglycoside.`, v:'best', f:`In MERINO, for ceftriaxone-resistant E. coli or Klebsiella bacteremia (mostly from a urinary source), 30-day mortality was 12.3% with piperacillin-tazobactam versus 3.7% with meropenem, despite in-vitro susceptibility. IDSA guidance prefers a carbapenem for invasive ESBL infection. Stewardship is still served: no gram-positive organism grew, so stop the vancomycin.`},
-        {t:`Agree and switch to piperacillin-tazobactam.`, v:'wrong', f:`This is the in-vitro trap. Susceptibility testing for piperacillin-tazobactam against ESBL producers is unreliable, and the trial data point to harm in bacteremia.`, c:`On day 4: fever to 39.1, MAP 58 needing norepinephrine again, WBC 22, and a repeat blood culture grows E. coli.`},
+        {t:`Decline. Continue meropenem as prolonged infusions dosed with pharmacy for her kidney function, and stop any gram-positive or aminoglycoside agent if one was started.`, v:'best', f:`In MERINO, for ceftriaxone-resistant E. coli or Klebsiella bacteremia (mostly from a urinary source), 30-day mortality was 12.3% with piperacillin-tazobactam versus 3.7% with meropenem. A reanalysis using reference MICs narrowed the gap, but IDSA guidance still prefers a carbapenem for invasive ESBL infection. Stewardship is still served: no gram-positive organism grew, so nothing beyond the carbapenem is needed.`},
+        {t:`Agree and switch to piperacillin-tazobactam.`, v:'wrong', f:`This is the in-vitro trap. Susceptibility testing for piperacillin-tazobactam against ESBL producers may be inaccurate or poorly reproducible, and the trial data point to harm in bacteremia.`, c:`On day 4: fever to 39.1, MAP 58 needing norepinephrine again, WBC 22, and a repeat blood culture grows E. coli.`},
         {t:`Switch to cefepime as a carbapenem-sparing option.`, v:'wrong', f:`CTX-M enzymes hydrolyze cefepime, and the lab reports it resistant. It isn't an option.`},
-        {t:`Switch to ertapenem now to spare meropenem.`, v:'partial', f:`Ertapenem will be reasonable once she's off vasopressors, but she's still on three infusions with an albumin of 2.1. Meropenem or imipenem is preferred in critical illness and hypoalbuminemia; revisit in a day or two.`}
+        {t:`Switch to ertapenem now to spare meropenem.`, v:'partial', f:`Ertapenem will be reasonable once she's off vasopressors and her albumin has recovered, but she's still on three infusions with an albumin of 2.1. Meropenem or imipenem is preferred in critical illness and hypoalbuminemia; revisit in a day or two.`}
       ],
-      key: `<b>For ESBL bacteremia, continue the carbapenem even if piperacillin-tazobactam tests susceptible.</b> Stop agents you no longer need, and switch to ertapenem only once she's out of shock.`,
-      refs: [`MERINO (Harris et al., JAMA 2018)`, `IDSA guidance on antimicrobial-resistant gram-negative infections`]
+      key: `<b>For ESBL bacteremia, continue the carbapenem even if piperacillin-tazobactam tests susceptible.</b> Stop agents you no longer need, and switch to ertapenem only once she's out of shock and her albumin has recovered.`,
+      refs: [`MERINO (Harris et al., JAMA 2018)`, `MERINO reanalysis (Henderson et al., Clin Infect Dis 2021)`, `IDSA 2026 guidance on antimicrobial-resistant gram-negative infections (Tamma et al., Clin Infect Dis)`]
     },
     {
       time: `42 hours`, domain: 'abx',
       vitals: {hr:90, sbp:106, dbp:58, spo2:95, o2:`2 L nasal cannula`, rr:20, temp:37.3},
-      drips: [[`Norepinephrine`,`6 mcg/min`],[`Vasopressin`,`0.03 units/min`],[`Dobutamine`,`2.5 mcg/kg/min`]],
+      drips: [[`Norepinephrine`,`6 mcg/min`],[`Vasopressin`,`0.03 units/min`],[`Dobutamine`,`2.5 mcg/kg/min`],[`Amiodarone`,`0.5 mg/min`],[`Hydrocortisone`,`50 mg every 6 h`]],
       scene: `The stewardship pharmacist follows up: "Fine, meropenem it is. How long, and is there an oral plan?" Carbapenem susceptibility is confirmed despite last month's ertapenem course.`,
       question: `What's your duration and step-down plan?`,
       hint: `Count from the first day of active therapy, and pick an oral drug that is both active and reaches the blood and kidney.`,
       options: [
-        {t:`About 7 days counted from the first meropenem dose. Step down to oral TMP-SMX once she's off vasopressors and absorbing, if her kidney function and potassium allow. If she stops improving, look for an undrained focus rather than extending the course.`, v:'best', f:`The 2025 IDSA guideline suggests 7 days for bacteremic complicated UTI that's improving on effective therapy, and an oral switch when an effective oral option exists. Its supporting trials mostly enrolled stable patients with source control and excluded septic shock and severe kidney disease, so say out loud that she's under-represented, and individualize if her course changes.`},
+        {t:`About 7 days counted from the first meropenem dose. Step down to oral TMP-SMX once she's off vasopressors and absorbing, dose-adjusted with pharmacy while her clearance is near 30 mL/min, with potassium checks. If she stops improving, look for an undrained focus rather than extending the course.`, v:'best', f:`The 2025 IDSA guideline suggests 7 days for bacteremic complicated UTI that's improving on effective therapy, and an oral switch when an effective oral option exists (conditional, very low certainty in bacteremia). Most trials behind this suggestion excluded severe sepsis, chronic kidney disease, and complete urinary obstruction, so say out loud that she's under-represented; BALANCE did include ICU patients. Individualize if her course changes.`},
         {t:`14 days of IV therapy, because she was bacteremic and in shock.`, v:'partial', f:`Not harmful in the short term, but there's no evidence it helps an improving patient with source control, and it means more line days, more resistance pressure, and more C. difficile risk. Seven days was non-inferior to 14 in bloodstream infection (BALANCE).`},
         {t:`Step down to oral nitrofurantoin, since the isolate is susceptible.`, v:'wrong', f:`Nitrofurantoin doesn't reach meaningful blood or kidney tissue levels. It's a cystitis drug, not a treatment for pyelonephritis or bacteremia.`},
-        {t:`Step down to oral amoxicillin-clavulanate, since clavulanate inhibits ESBLs.`, v:'wrong', f:`Clavulanate inhibits many ESBLs in the lab, but her isolate is resistant to ampicillin-sulbactam, and amoxicillin-clavulanate isn't a reliable choice for ESBL bacteremia.`}
+        {t:`Step down to oral amoxicillin-clavulanate, since clavulanate inhibits ESBLs.`, v:'wrong', f:`Clavulanate inhibits many ESBLs in the lab, but amoxicillin-clavulanate doesn't reach reliable serum levels and isn't suggested for ESBL bloodstream infection.`}
       ],
-      key: `<b>About 7 days from the first active dose</b> for bacteremic complicated UTI with source control and improvement, with an <b>oral TMP-SMX</b> step-down once she's stable, absorbing, and her kidney function allows. Nitrofurantoin, fosfomycin, and amoxicillin-clavulanate aren't suggested for ESBL bacteremia.`,
-      refs: [`IDSA 2025 complicated UTI guideline: duration and IV-to-oral switch`, `BALANCE (NEJM 2025)`]
+      key: `<b>About 7 days from the first active dose</b> for bacteremic complicated UTI with source control and improvement, with an <b>oral TMP-SMX</b> step-down once she's stable, absorbing, and her kidney function allows. Nitrofurantoin and amoxicillin-clavulanate aren't suggested for ESBL bacteremia; oral fosfomycin step-down is an evolving area.`,
+      refs: [`IDSA 2025 complicated UTI guideline: duration and IV-to-oral switch`, `BALANCE (NEJM 2025)`, `IDSA 2026 guidance on antimicrobial-resistant gram-negative infections (Tamma et al., Clin Infect Dis)`, `Seo et al., Clin Infect Dis 2026 (oral fosfomycin step-down)`]
     },
     {
       time: `Day 3`, domain: 'pressors',
       vitals: {hr:84, sbp:112, dbp:60, spo2:95, o2:`2 L nasal cannula`, rr:18, temp:37.1},
-      drips: [[`Norepinephrine`,`4 mcg/min`],[`Vasopressin`,`0.03 units/min`],[`Amiodarone`,`0.5 mg/min`]],
+      drips: [[`Norepinephrine`,`4 mcg/min`],[`Vasopressin`,`0.03 units/min`],[`Amiodarone`,`0.5 mg/min`],[`Hydrocortisone`,`50 mg every 6 h`]],
       scene: `Dobutamine came off at 56 hours. Lactate is 1.2 and creatinine is 2.2 and falling. Fluid balance is +6.2 L, with leg edema. Glucose runs 170–220 on insulin.`,
       voice: {who:`Bedside nurse`, line:`She looks great today. Which pressor do you want off first, and what about the steroids?`},
       question: `How do you de-escalate support?`,
-      hint: `The order of weaning is genuinely uncertain. The steroid question is not.`,
+      hint: `Weaning order and steroid stopping rules are both uncertain; whether to taper has a practical answer.`,
       options: [
-        {t:`Wean norepinephrine off first, then vasopressin (either order is defensible), watching MAP after each change. Stop hydrocortisone once vasopressors are off, without a taper, and plan diuresis.`, v:'best', f:`Observational meta-analyses favor stopping norepinephrine first (less hypotension), other studies are mixed, no mortality difference has been shown, and guidelines don't address it. State the uncertainty and monitor. The steroid trials gave hydrocortisone for up to 7 days or until ICU discharge, without a taper.`, c:`A brief MAP dip to 61 for about 15 minutes after the first agent stops resolves on its own. She's off all vasopressors by 80 hours.`},
-        {t:`Taper hydrocortisone over 2 weeks to avoid adrenal insufficiency.`, v:'wrong', f:`A few days of stress-dose hydrocortisone doesn't need a long taper; the trial regimens stopped without one.`},
+        {t:`Wean norepinephrine off first, then vasopressin (either order is defensible), watching MAP after each change. Stop hydrocortisone without a taper, either when vasopressors are off or at 7 days, and plan diuresis.`, v:'best', f:`A pooled patient-level analysis of observational studies favors stopping norepinephrine first (less hypotension), the one small randomized trial (DOVSS) found the opposite, no consistent mortality difference has been shown, and guidelines don't address it. State the uncertainty and monitor. ADRENAL gave hydrocortisone for up to 7 days or until ICU discharge and APROCCHSS gave a fixed 7 days with fludrocortisone; neither tapered.`, c:`A brief MAP dip to 61 for about 15 minutes after the first agent stops resolves on its own. She's off all vasopressors by 80 hours.`},
+        {t:`Taper hydrocortisone over 2 weeks to avoid adrenal insufficiency.`, v:'wrong', f:`A few days of stress-dose hydrocortisone doesn't need a long taper; ADRENAL and APROCCHSS stopped without one, older trials tapered over about 6 days, and none used 2 weeks.`},
         {t:`Stop norepinephrine, vasopressin, and hydrocortisone all at once.`, v:'wrong', f:`If her pressure drops afterward, you won't know which change caused it. Change one thing at a time.`},
-        {t:`Wean the pressors, but continue hydrocortisone for a full 7 days regardless.`, v:'partial', f:`Acceptable (APROCCHSS gave 7 days), but there's no need to continue once vasopressors are off, and the steroid is keeping her glucose at 170–220.`}
+        {t:`Wean the pressors, but continue hydrocortisone for a full 7 days regardless.`, v:'alt', f:`This is the APROCCHSS protocol. Stopping when vasopressors are off is equally defensible and limits hyperglycemia (her glucose is 170–220). Another option covers this and also the weaning order and fluid plan.`}
       ],
-      key: `Wean vasopressors <b>one at a time</b> with monitoring; the order is uncertain. <b>Stop hydrocortisone when vasopressors are off</b>; no taper is needed after a short course. Then start de-resuscitation.`,
-      refs: [`Hammond et al., Pharmacotherapy 2019 (vasopressor discontinuation order)`, `ADRENAL and APROCCHSS (NEJM 2018)`]
+      key: `Wean vasopressors <b>one at a time</b> with monitoring; the order is uncertain. <b>Stop hydrocortisone without a taper when vasopressors are off or at 7 days</b>; the stopping rule is practice-based. Then start <b>active fluid removal</b>, which the 2026 guideline suggests after the acute resuscitation phase (conditional, very low certainty).`,
+      refs: [`Hammond et al., Pharmacotherapy 2019 (vasopressor discontinuation order)`, `DOVSS (Jeon et al., Crit Care 2018)`, `ADRENAL and APROCCHSS (NEJM 2018)`, `SCCM 2024 corticosteroid guideline focused update (Chaudhuri et al., Crit Care Med)`, `Surviving Sepsis Campaign 2026: corticosteroids and fluid removal`]
     },
     {
       time: `Day 4`, domain: 'transitions',
@@ -967,6 +978,7 @@ const ABG_EXAMPLES = {
 const VERDICT = {
   best:    {label:'Best answer', icon:'✓'},
   partial: {label:'Partly right', icon:'◐'},
+  alt:     {label:'Acceptable alternative', icon:'≈'},
   wrong:   {label:'Not the best choice', icon:'✕'}
 };
 const LETTERS = 'ABCD';
