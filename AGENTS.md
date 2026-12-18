@@ -4,7 +4,7 @@ AI-authored by Claude Code on December 18, 2026. Codex and Claude Code both read
 
 ## What this is
 
-This is a public GitHub Pages site with case-based ICU practice for senior residents. It has four fictional patients, 27 decisions, calculators, and a rounds checklist. The whole site is `index.html`, with no build step and no dependencies. Pushing to `main` publishes it to https://bdfsbrichards.github.io/icu-curriculum/ within a minute or two.
+This is a public GitHub Pages site with case-based ICU practice for senior residents. It has four fictional patients, 29 decisions, calculators, and a rounds checklist. The whole site is `index.html`, with no build step and no dependencies. Pushing to `main` publishes it to https://bdfsbrichards.github.io/icu-curriculum/ within a minute or two.
 
 ## Editing rules
 

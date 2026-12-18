@@ -1,6 +1,6 @@
 # ICU Bedside Practice
 
-Interactive, case-based ICU practice for senior residents. Four fictional patients and 27 decisions, with an explanation for every option, the bedside consequences of wrong choices, sources for each key point, and a debrief at the end of each case.
+Interactive, case-based ICU practice for senior residents. Four fictional patients and 29 decisions, with an explanation for every option, the bedside consequences of wrong choices, sources for each key point, and a debrief at the end of each case.
 
 Also includes a step-by-step blood gas interpreter, ventilator and shock calculators, and a FAST HUGS BID rounds checklist.
 
@@ -8,24 +8,26 @@ Also includes a step-by-step blood gas interpreter, ventilator and shock calcula
 
 ## Cases
 
+The Focus column gives away each case's main teaching point. The site itself keeps it hidden until the end-of-case summary.
+
 | Bed | Patient | Focus |
 |-----|---------|-------|
 | 1 | Flank pain, fever, and a penicillin allergy on the banner | Septic shock from an obstructed, infected kidney |
-| 2 | Influenza ARDS and a ventilator that keeps alarming | Ventilator troubleshooting in severe ARDS |
+| 2 | Flu, falling oxygen, and a ventilator that keeps alarming | Ventilator troubleshooting in severe ARDS |
 | 3 | Two days after surgery, breathing fast with a normal-looking glucose | Euglycemic DKA from an SGLT2 inhibitor |
-| 4 | Cirrhosis, massive hematemesis, and banding that doesn't hold | Refractory variceal bleeding |
+| 4 | Cirrhosis and vomiting blood | Refractory variceal bleeding |
 
 ## Using it
 
-Open the site in any modern browser, on desktop or phone. There's no login and nothing is stored; progress resets when the page is closed. Keys A to D also choose answers.
+Open the site in any modern browser, on desktop or phone. There's no login and nothing is stored; progress resets when the page is closed. Most decisions have one best answer, and keys A to D also choose it. Some are select-all-that-apply; those are scored by how many items you classify correctly.
 
 ## Clinical content
 
-All patients are fictional. This is for education and practice only, not for decisions about real patients. Content reflects guidance current to December 2026, including the Surviving Sepsis Campaign 2026, the IDSA 2025 complicated UTI guideline, the ATS 2024 ARDS update, the 2024 hyperglycemic crises consensus, and Baveno VII and VIII. Before using it for teaching, have the cases reviewed by faculty at your institution, and follow local protocols.
+All patients are fictional. This is for education and practice only, not for decisions about real patients. Content reflects guidance current to December 2026, including the Surviving Sepsis Campaign 2026, the IDSA 2025 complicated UTI guideline, the ATS 2024 ARDS update, the 2024 hyperglycemic crises consensus, the ADA 2027 Standards of Care, and Baveno VII and VIII. Before using it for teaching, have the cases reviewed by faculty at your institution, and follow local protocols.
 
 ## Editing
 
-The whole site is one self-contained file, `index.html`, with no build step or dependencies. Case content lives in the `CASES` array near the top of the script. When you change a case, update its `updated` date (YYYY-MM-DD) so the unit board shows when it was last revised. Edit, commit, and GitHub Pages updates within a minute or two.
+The whole site is one self-contained file, `index.html`, with no build step or dependencies. Case content lives in the `CASES` array near the top of the script. When you change a case, update its `updated` date (YYYY-MM-DD) so the unit board shows when it was last revised. A step is single-best-answer by default (options with `v: 'best' | 'partial' | 'alt' | 'wrong'`). Add `multi: true` for select-all-that-apply (options with `ok: true | false`), `table: [column names]` to lay options out as rows (options with `cells`), or `figure: 'vent2'` to show a generated image from `FIGURES`. Edit, commit, and GitHub Pages updates within a minute or two.
 
 ## Reviews
 

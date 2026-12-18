@@ -2,7 +2,7 @@
 
 This log records outside reviews of the case content and the commits that applied them. Each correction commit's message describes the changes in detail.
 
-The original OpenEvidence review outputs from December 9, 2026 were not saved. This table was rebuilt from the commit history on December 18, 2026. If you find those reviews, add them here as dated files, for example `2026-12-09-openevidence-bed2.md`. This folder is public, so remove anything that should not be published first.
+The December 9, 2026 OpenEvidence review outputs are Word files kept privately by the case author, not in this public repo: `bed1-septic-shock-review-corrections-decisions-1-12.docx`, `bed1-decision13-corrections-addendum.docx`, `bed2-ards-case-review-corrections.docx`, `bed3-euglycemic-dka-case-review-corrections.docx` and `bed-4-case-review-corrections.docx`. (An earlier version of this log said they had not been saved; that was wrong.) The December 18 change files, one per bed, repeat each December 9 review as their body and add the faculty feedback on top. This folder is public, so remove anything that should not be published before adding any of these files here.
 
 | Date | Reviewer | Scope | Commit | Summary |
 |------|----------|-------|--------|---------|

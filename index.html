@@ -167,6 +167,51 @@ main{padding:32px 0 56px}
 .keypoint p{margin:0;font-family:var(--read);font-size:17px;line-height:1.6}
 .next-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
 
+/* Options laid out as a table (one row per option) */
+.options.is-table{gap:8px}
+.opt-table-head,.opt-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.opt-table-head{grid-template-columns:28px repeat(3,minmax(0,1fr));gap:12px 14px;padding:0 16px;font-size:13px;font-weight:650;color:var(--ink-soft)}
+.opt-cells{flex:1;font-family:var(--num);font-size:17px;font-variant-numeric:tabular-nums}
+@media (max-width:560px){
+  .opt-table-head{display:none}
+  .opt-cells{grid-template-columns:1fr;gap:2px;font-family:var(--ui);font-size:15px}
+  .opt-cells .cell .sr-only{position:static;width:auto;height:auto;margin:0;clip:auto;overflow:visible;white-space:normal;color:var(--ink-soft)}
+}
+
+/* Select-all-that-apply */
+.multi-note{margin:-6px 0 10px;font-size:14px;font-weight:600;color:var(--ink-soft)}
+.multi{border:0;margin:0;padding:0;display:grid;gap:8px}
+.mopt{display:flex;gap:14px;align-items:flex-start;padding:13px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);cursor:pointer;line-height:1.45}
+.mopt:hover{background:var(--surface-2)}
+.mopt input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent)}
+.mopt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.multi-result{margin:0 0 12px;padding:12px 16px;border-radius:10px;background:var(--warn-bg);color:var(--ink);font-weight:600}
+.multi-result.is-best{background:var(--good-bg);color:var(--good)}
+.mopt-list{display:grid;gap:8px}
+.mopt-res{border:1px solid var(--rule);border-left-width:5px;border-radius:12px;padding:12px 16px;background:var(--surface);font-family:var(--read);font-size:16px;line-height:1.6}
+.mopt-res p{margin:0}
+.mopt-res.is-right{border-left-color:var(--good)}
+.mopt-res.is-wrong{border-left-color:var(--bad);background:var(--bad-bg)}
+.mopt-head{display:flex;gap:10px;font-family:var(--ui);font-weight:650;line-height:1.45}
+.mopt-mark{flex:none;width:22px;text-align:center}
+.is-yes .mopt-mark{color:var(--good)} .is-no .mopt-mark{color:var(--ink-soft)}
+.mopt-verdict{font-family:var(--ui);font-size:14px;color:var(--ink-soft);margin:2px 0 4px 32px !important}
+.mopt-res.is-wrong .mopt-verdict b{color:var(--bad)} .mopt-res.is-right .mopt-verdict b{color:var(--good)}
+.mopt-res > p:last-child{margin-left:32px}
+
+/* Figures (generated ventilator screens) */
+.fig{margin:0 0 22px}
+.fig-head{display:flex;flex-wrap:wrap;gap:4px 0;align-items:center;background:var(--mon-bg);border:1px solid var(--mon-edge);border-bottom:0;border-radius:12px 12px 0 0;padding:8px 12px;font-family:var(--num);font-size:14px;color:var(--mon-temp)}
+.fig-head span{padding:2px 10px;border-right:1px solid var(--mon-edge)}
+.fig-head span:last-child{border-right:0}
+.fig-head .fig-alarm{background:#B3261E;color:#FFFFFF;border-radius:4px;font-weight:700;margin-left:6px}
+.fig-head + .fig-img{border-radius:0 0 12px 12px}
+.fig-img{background:var(--mon-bg);border:1px solid var(--mon-edge);border-radius:12px;padding:10px;overflow-x:auto}
+.fig-img svg{display:block;width:100%;min-width:560px;height:auto}
+.fig-callouts{margin:12px 0 0;padding-left:22px;font-family:var(--read);font-size:16px;line-height:1.6;max-width:66ch}
+.fig-note{margin:8px 0 0;font-size:13px;color:var(--ink-soft);max-width:70ch}
+.sum-focus{margin:0 0 10px;max-width:64ch}
+
 /* Voices, findings, consequences, sources */
 .worked{margin:18px 0 0;padding:16px 20px;border:1px solid var(--rule);border-radius:12px}
 .worked h4{margin:0 0 4px;font-size:15px}
@@ -382,7 +427,7 @@ footer p{margin:0 0 6px;max-width:84ch}
 
 <footer>
   <div class="wrap">
-    <p>For education and practice only, using fictional patients; not for decisions about real patients. Thresholds and doses follow guidance current to December 2026, including the Surviving Sepsis Campaign 2026, the IDSA 2025 complicated UTI guideline, the ATS 2024 ARDS update, the 2024 hyperglycemic crises consensus, and Baveno VII and VIII. Local protocols take priority.</p>
+    <p>For education and practice only, using fictional patients; not for decisions about real patients. Thresholds and doses follow guidance current to December 2026, including the Surviving Sepsis Campaign 2026, the IDSA 2025 complicated UTI guideline, the ATS 2024 ARDS update, the 2024 hyperglycemic crises consensus, the ADA 2027 Standards of Care, and Baveno VII and VIII. Where no dose is given (for example, lorazepam for alcohol withdrawal or parenteral thiamine), use your local protocol. Local protocols take priority.</p>
     <p>Progress is kept only while this page is open.</p>
   </div>
 </footer>
@@ -658,9 +703,9 @@ const CASES = [
   ]
 },
 {
-  id: 'ards', bed: 2, updated: '2026-12-09',
-  title: `Influenza ARDS and a ventilator that keeps alarming`,
-  oneLiner: `45-year-old man, 178 cm and 95 kg, with influenza A pneumonia and no chronic lung disease. Intubated in the ED for worsening hypoxemia.`,
+  id: 'ards', bed: 2, updated: '2026-12-18',
+  title: `Flu, falling oxygen, and a ventilator that keeps alarming`,
+  oneLiner: `45-year-old man, 178 cm and 95 kg, previously well, with no chronic lung disease and no flu vaccine this season. ED course: five days of fever, cough and muscle aches. He drove himself in this morning, breathless, with an SpO₂ of 84% on room air. His nasal swab was positive for influenza A and his chest X-ray showed opacities in both lungs. He was started on oseltamivir and high-flow nasal oxygen (60 L/min, FiO₂ 0.9), but over 3 hours his respiratory rate rose to 38 and his SpO₂ fell to 86%, and he was intubated.`,
   focus: `Ventilator troubleshooting in severe ARDS`,
   discussion: [
     `When would you choose neuromuscular blockade over deeper sedation for dyssynchrony?`,
@@ -670,6 +715,7 @@ const CASES = [
   ],
   uncertain: [
     `Best method for setting PEEP`,
+    `Where to start PEEP before table titration: no trial tests a starting value`,
     `Neuromuscular blockade versus lighter sedation`,
     `Whether corticosteroid effects differ by ARDS cause, including influenza`,
     `Timing and patient selection for ECMO`,
@@ -678,6 +724,7 @@ const CASES = [
     `How much hypercapnia to accept`,
     `Driving pressure as a treatment target`,
     `How to manage double-triggering`,
+    `How double-triggering is defined on a waveform: an expiratory time under half the inspiratory time, automated rules, or a stacked breath at least 2 mL/kg above the set volume`,
     `When to start proning`,
     `Brief recruitment maneuvers`,
     `The peak-to-plateau cutoff for airway resistance`,
@@ -688,18 +735,19 @@ const CASES = [
       time: `ICU arrival`, domain: 'vent',
       vitals: {hr:104, sbp:128, dbp:76, spo2:88, o2:`Ventilator`, rr:14, temp:38.4},
       vent: [[`Mode`,`Volume control`],[`VT`,`700 mL`],[`Rate`,`14`],[`PEEP`,`5`],[`FiO₂`,`1.0`]],
-      scene: `His chest X-ray shows bilateral opacities, and a bedside echo shows normal function in both ventricles. The ED set the ventilator by his actual weight. Oseltamivir was started in the ED.`,
-      labs: [[`pH`,`7.31`,'low'],[`PaCO₂`,`48 mmHg`,'high'],[`PaO₂`,`58 mmHg`,'low']],
-      question: `What initial settings do you choose?`,
-      hint: `Predicted body weight for men = 50 + 0.91 × (height in cm − 152.4). Then think about minute ventilation and PEEP for severe ARDS.`,
+      scene: `His chest X-ray shows bilateral opacities, and a bedside echo shows normal function in both ventricles. The ventilator settings on the monitor are the ED's. Oseltamivir was started in the ED and continues by gastric tube.`,
+      labs: [[`Arterial blood gas on FiO₂ 1.0`,`pH 7.31; PaCO₂ 48 mmHg; PaO₂ 58 mmHg`,'']],
+      question: `Which initial settings do you choose?`,
+      hint: `Which weight does lung size follow? Then think about minute ventilation and PEEP.`,
+      table: [`Tidal volume`, `Respiratory rate`, `PEEP (cmH₂O)`],
       options: [
-        {t:`VT 440 mL (6 mL/kg of predicted weight, about 73 kg), rate 24–26 to hold or slightly raise minute ventilation, higher PEEP (for example 14–16 to start, raised as far as a plateau pressure of 30 allows; the higher-PEEP table would assign 22–24 at this FiO₂), and FiO₂ titrated to SpO₂ 88–95% (the ARDSNet protocol range).`, v:'best', f:`His P/F is 58: severe ARDS. Tidal volume follows predicted weight, not actual weight: 50 + 0.91 × 25.6 ≈ 73 kg, and 6 × 73 ≈ 440 mL. A rate of 22 would match the current 9.8 L/min; 24–26 gives 10.6–11.4 L/min, a modest increase that suits a pH of 7.31 (the protocol targets 7.30–7.45). The 2024 ATS update suggests higher PEEP, without recruitment maneuvers, in moderate to severe ARDS (conditional, low-to-moderate certainty). It accepts three ways to set it: a PEEP/FiO₂ table, raising PEEP to a maximal safe plateau pressure, or titrating to best compliance.`},
-        {t:`VT 570 mL (6 mL/kg of actual weight), rate 14, PEEP 5.`, v:'wrong', f:`Lung size follows height and sex, not weight. 570 mL is nearly 8 mL/kg of predicted weight, and PEEP 5 is too low for severe ARDS.`},
-        {t:`VT 440 mL and PEEP 14, leaving the rate at 14.`, v:'partial', f:`The volume and PEEP are right, but cutting the tidal volume from 700 to 440 without raising the rate drops minute ventilation by about 40%, and his CO₂ will climb fast.`},
-        {t:`Keep VT at 700 mL and raise PEEP to 15 to improve oxygenation.`, v:'wrong', f:`700 mL is about 9.5 mL/kg of predicted weight. Adding PEEP on top of a large tidal volume drives the plateau pressure up, and that combination injures lungs.`}
+        {cells:[`6 mL/kg of actual weight`, `14`, `5`], v:'wrong', f:`Lung size follows height and sex, not weight. Six mL/kg of his actual 95 kg is 570 mL, nearly 8 mL/kg of predicted weight. At a rate of 14 that gives 8.0 L/min, less than he is getting now, and a PEEP of 5 is too low for a P/F of 58.`},
+        {cells:[`6 mL/kg of predicted weight`, `14`, `10–14`], v:'partial', f:`The tidal volume and PEEP are right. But cutting the volume from 700 to 440 mL at an unchanged rate of 14 drops minute ventilation from 9.8 to 6.2 L/min, and his PaCO₂ of 48 will climb fast.`},
+        {cells:[`6 mL/kg of actual weight`, `24–26`, `5`], v:'wrong', f:`The rate would suit a smaller breath, but 570 mL is nearly 8 mL/kg of predicted weight, and at 24–26 breaths a minute it delivers 13.7–14.8 L/min. A PEEP of 5 is too low for a P/F of 58.`},
+        {cells:[`6 mL/kg of predicted weight`, `24–26`, `10–14`], v:'best', f:`Tidal volume follows predicted weight, which depends on height and sex: 50 + 0.91 × (178 − 152.4) = 73.3 kg, so 6 mL/kg is 440 mL. A rate of 22 would match his current 9.8 L/min; 24–26 gives 10.6–11.4 L/min, a modest increase that suits a pH of 7.31. With a P/F of 58, a PEEP of 5 is too low. Starting at 10–14 is a first step; after that, PEEP and FiO₂ are set together. On the ARDSNet lower-PEEP table, 10–14 pairs with an FiO₂ of 0.7, 14 with 0.8, 14–18 with 0.9 and 18–24 with 1.0, so expect to go higher if he still needs an FiO₂ of 1.0. The 2024 ATS update suggests higher PEEP, without recruitment maneuvers, in moderate to severe ARDS (conditional, low-to-moderate certainty). It accepts three ways to set it: a PEEP/FiO₂ table, raising PEEP to a maximal safe plateau pressure, or titrating to best compliance. Titrate FiO₂ to an SpO₂ of 88–95% (the ARDSNet protocol range).`}
       ],
-      key: `Severe ARDS start: <b>VT 6 mL/kg of predicted body weight</b>, <b>raise the rate</b> to keep minute ventilation, <b>higher PEEP</b> without recruitment maneuvers, and SpO₂ in the low-to-mid 90s; the 88–95% range is protocol convention and the best target is unsettled. Then check the plateau pressure.`,
-      refs: [`ARDSNet (NEJM 2000)`, `ATS ARDS guideline update (Qadir et al., AJRCCM 2024)`, `ALVEOLI (Brower et al., NEJM 2004)`, `See et al., Sci Rep 2021 (PEEP/FiO₂ table adherence)`, `LOCO2 (Barrot et al., NEJM 2020)`, `UK-ROX (Martin et al., JAMA 2025)`, `IDSA influenza guideline (Uyeki et al., Clin Infect Dis 2019)`]
+      key: `Severe ARDS start: a tidal volume of <b>6 mL/kg of predicted body weight</b> (440 mL for him), <b>a higher rate</b> to hold minute ventilation, and <b>more PEEP than 5</b>, then PEEP and FiO₂ titrated together. Keep SpO₂ in the low-to-mid 90s; the 88–95% range is protocol convention and the best target is unsettled. Then check the plateau pressure.`,
+      refs: [`ARDSNet (NEJM 2000)`, `ATS ARDS guideline update (Qadir et al., AJRCCM 2024)`, `ALVEOLI (Brower et al., NEJM 2004)`, `See et al., Sci Rep 2021 (PEEP/FiO₂ table adherence)`, `LOCO2 (Barrot et al., NEJM 2020)`, `UK-ROX (Martin et al., JAMA 2025)`, `IDSA influenza guideline (Uyeki et al., Clin Infect Dis 2019)`, `Tenforde et al., Clin Infect Dis 2025 (antiviral timing in influenza pneumonia)`, `Kumar et al., JAMA 2009 (critically ill adults with 2009 H1N1 in Canada)`, `Rello et al., J Crit Care 2012 (high-flow nasal oxygen in H1N1)`]
     },
     {
       time: `1 hour`, domain: 'vent',
@@ -709,10 +757,10 @@ const CASES = [
       question: `Peak pressure 48, plateau 26. Where's the problem?`,
       hint: `Peak pressure reflects resistance plus compliance; plateau reflects compliance alone. Look at the gap between them.`,
       options: [
-        {t:`Airway resistance. The peak-to-plateau gap is 22. Check for a kinked or bitten tube, pass a suction catheter for secretions or a plug, look for bronchospasm, and add a bite block and analgesia.`, v:'best', f:`With constant (square-wave) flow, a peak-to-plateau gap well above the usual few cmH₂O points to resistance, in the tube or the airways. "Above about 10" is a bedside rule of thumb, not a validated cutoff. The plateau is acceptable (26), so the lungs themselves haven't stiffened. Biting and secretions are the usual culprits in a freshly intubated, coughing patient.`},
-        {t:`Tension pneumothorax: needle decompression now.`, v:'wrong', f:`A pneumothorax stiffens the respiratory system and raises the plateau, usually with unequal breath sounds and falling blood pressure. His plateau is 26, his breath sounds are equal, and his pressure is stable.`},
-        {t:`Worsening ARDS: increase PEEP to 18.`, v:'wrong', f:`Worsening lung compliance raises the plateau. Here the plateau is acceptable and the excess pressure is resistive. More PEEP won't fix a bitten tube.`},
-        {t:`Lower the tidal volume to 300 mL to bring the peak pressure down.`, v:'wrong', f:`Peak pressure isn't the lung-protective target; plateau is. A smaller tidal volume won't relieve the obstruction and will worsen his CO₂.`}
+        {t:`Increased airway resistance: check the tube for kinks or biting, pass a suction catheter, and listen for wheeze.`, v:'best', f:`The peak-to-plateau gap is 22. With constant (square-wave) flow, a gap well above the usual few cmH₂O points to resistance, in the tube or the airways. "Above about 10" is a bedside rule of thumb, not a validated cutoff. The plateau is acceptable (26), so the lungs themselves haven't stiffened. Biting and secretions are the usual culprits in a freshly intubated, coughing patient, so add a bite block and analgesia as well.`},
+        {t:`Tension pneumothorax: perform needle decompression now, and prepare for a chest tube.`, v:'wrong', f:`A pneumothorax stiffens the respiratory system and raises the plateau, usually with unequal breath sounds and falling blood pressure. His plateau is 26, his breath sounds are equal, and his pressure is stable.`},
+        {t:`Worsening lung compliance from ARDS: raise PEEP to 18, and repeat the plateau pressure.`, v:'wrong', f:`Worsening lung compliance raises the plateau. Here the plateau is acceptable and the excess pressure is resistive. More PEEP won't fix a bitten tube.`},
+        {t:`Too large a tidal volume: lower it to 300 mL, and repeat the peak pressure.`, v:'wrong', f:`Peak pressure isn't the lung-protective target; plateau is. A smaller tidal volume won't relieve the obstruction and will worsen his CO₂.`}
       ],
       key: `<b>High peak with a normal plateau means resistance</b> (tube, secretions, bronchospasm). <b>High peak with a high plateau means compliance or gas trapping</b> (pneumothorax, mainstem intubation, worsening lung, high abdominal pressure, auto-PEEP).`,
       refs: [`Tobin, NEJM 2001 (advances in mechanical ventilation)`, `Guérin and Richard, Intensive Care Med 2007 (measuring respiratory system resistance)`, `Maung et al., J Trauma Acute Care Surg 2015 (flow waveform and peak-to-plateau gradient)`]
@@ -721,17 +769,18 @@ const CASES = [
       time: `4 hours`, domain: 'vent',
       vitals: {hr:118, sbp:138, dbp:82, spo2:90, o2:`Ventilator`, rr:34, temp:38.2},
       vent: [[`VT set`,`440 mL`],[`VT measured`,`up to 860 mL`],[`Rate set`,`26`],[`Rate measured`,`34`],[`PEEP`,`14`],[`FiO₂`,`0.7`]],
-      scene: `The tube is clear now and he has a bite block. At RASS −1 on a light propofol infusion, he's breathing hard against the ventilator. The waveform shows two breaths delivered back to back without full exhalation between them; each pair begins with a patient-triggered breath, and the measured tidal volume on those breaths is nearly double the set value.`,
-      question: `What is happening, and what do you do?`,
-      hint: `His own effort is triggering a second breath before the first one has emptied.`,
+      scene: `The tube is clear now and he has a bite block. At RASS −1 on a light propofol infusion, he's breathing hard against the ventilator. The ventilator screen is shown below.`,
+      figure: 'vent2',
+      question: `What is happening on this screen, and what do you do?`,
+      hint: `Follow one breath from the small dip in pressure to the end of exhalation. Do all of them look the same?`,
       options: [
-        {t:`Double-triggering with breath stacking, delivering about 12 mL/kg. Adjust the ventilator first, alongside analgesia: lengthen the inspiratory time or adjust flow to match his effort, and treat pain and breathlessness. If dyssynchrony with clinical deterioration persists in early severe ARDS, give neuromuscular blockade for up to 48 hours.`, v:'best', f:`Stacked breaths defeat lung protection: 860 mL is about 12 mL/kg of predicted weight. Start with ventilator adjustments alongside analgesia; in the one study comparing them, ventilator adjustment cut breath stacking by 99%, versus 41% with more sedation and analgesia. The 2024 ATS update suggests neuromuscular blockers in early (under 48 hours) severe ARDS (conditional, low certainty). Its implementation remarks reserve them for patients already deeply sedated, or for lightly sedated patients with significant dyssynchrony and clinical deterioration despite ventilator and sedation changes, for a maximum of 48 hours whenever possible. The pooled mortality benefit was seen only against deep sedation. Raising the set tidal volume toward 7–8 mL/kg can also stop double-triggering, at the cost of giving up part of the 6 mL/kg target; it is a fallback, not a first step, in severe ARDS.`},
-        {t:`Switch to pressure support so he can breathe comfortably.`, v:'wrong', f:`Pressure support does reduce breath stacking, but with a drive this strong in early severe ARDS it lets him take very large, uncontrolled breaths with wide swings in transpulmonary pressure, which risks self-inflicted lung injury.`},
-        {t:`Raise the set rate to 34 to match his breathing.`, v:'wrong', f:`A higher set rate doesn't stop him from triggering a second breath on top of the first, and it shortens exhalation, which invites auto-PEEP.`},
-        {t:`Deepen sedation to RASS −5 with propofol and a midazolam bolus.`, v:'partial', f:`Deeper sedation may stop the dyssynchrony, but benzodiazepine-heavy deep sedation prolongs ventilation and delirium. Adjust the ventilator and treat pain and breathlessness first. If that fails, brief neuromuscular blockade is the targeted option. If the first breath of each pair were machine-triggered (reverse triggering), deeper sedation could make it worse.`}
+        {t:`Adjust inspiratory time or flow and treat pain first, with neuromuscular blockade for up to 48 hours if it persists.`, v:'best', f:`This is double-triggering with breath stacking. On the screen, each pair starts with a small dip in pressure (he triggered it), the second breath starts before any real exhalation, the volume climbs to 860 mL (about 12 mL/kg of predicted weight), and the second peak pressure is the highest. His effort is outlasting the ventilator's inspiratory time. Ventilator adjustment comes first: in the one study that compared them, it cut breath stacking by 99%, against 41% with more sedation and analgesia. Lengthen the inspiratory time or adjust flow to match his effort, and treat pain and breathlessness at the same time. The 2024 ATS update suggests neuromuscular blockers in early (under 48 hours) severe ARDS (conditional, low certainty). Its implementation remarks reserve them for patients already deeply sedated, or for lightly sedated patients with significant dyssynchrony and clinical deterioration despite ventilator and sedation changes, for a maximum of 48 hours whenever possible. The pooled mortality benefit was seen only against deep sedation. Raising the set tidal volume toward 7–8 mL/kg can also stop double-triggering, at the cost of giving up part of the 6 mL/kg target; it is a fallback, not a first step, in severe ARDS. The volume trace on this screen adds up continuously so the stacking is visible; some ventilators reset it with each breath and would show two 440 mL breaths instead.`},
+        {t:`Switch to pressure support so that he can set his own breath size, and reassess in 30 minutes.`, v:'wrong', f:`Pressure support does reduce breath stacking, but with a drive this strong in early severe ARDS it lets him take very large, uncontrolled breaths with wide swings in transpulmonary pressure, which risks self-inflicted lung injury.`},
+        {t:`Raise the set rate to 34 to match his own breathing, and reassess in 30 minutes.`, v:'wrong', f:`A higher set rate doesn't stop him from triggering a second breath on top of the first, and it shortens exhalation, which invites auto-PEEP.`},
+        {t:`Deepen sedation to RASS −5 with propofol and a midazolam bolus, and reassess in 30 minutes.`, v:'partial', f:`Deeper sedation may stop the dyssynchrony, but benzodiazepine-heavy deep sedation prolongs ventilation and delirium. Adjust the ventilator and treat pain and breathlessness first. If that fails, brief neuromuscular blockade is the targeted option. If the first breath of each pair were machine-triggered (reverse triggering), deeper sedation could make it worse.`}
       ],
       key: `<b>Double-triggering stacks breaths</b> and can nearly double the delivered tidal volume. Fix it with <b>ventilator adjustment and analgesia-first sedation</b>, and reserve <b>neuromuscular blockade (up to 48 hours)</b> for early severe ARDS with persistent dyssynchrony and deterioration.`,
-      refs: [`ATS ARDS guideline update 2024: neuromuscular blockers`, `ROSE (PETAL Network, NEJM 2019)`, `ACURASYS (Papazian et al., NEJM 2010)`, `Chanques et al., Crit Care Med 2013 (ventilator adjustment vs sedation for asynchrony)`, `ESICM 2023 ARDS guideline (Angus et al., JAMA 2023)`, `SCCM 2026 neuromuscular blockade guideline (Erstad et al., Crit Care Med)`]
+      refs: [`ATS ARDS guideline update 2024: neuromuscular blockers`, `ROSE (PETAL Network, NEJM 2019)`, `ACURASYS (Papazian et al., NEJM 2010)`, `Chanques et al., Crit Care Med 2013 (ventilator adjustment vs sedation for asynchrony)`, `ESICM 2023 ARDS guideline (Angus et al., JAMA 2023)`, `SCCM 2026 neuromuscular blockade guideline (Erstad et al., Crit Care Med)`, `Thille et al., Intensive Care Med 2006 (patient-ventilator asynchrony)`, `Pohlman et al., Crit Care Med 2008 (breath stacking during lung-protective ventilation)`, `de Haro et al., Crit Care Med 2018 (double cycling)`, `Beitler et al., Intensive Care Med 2016 (BREATHE criteria for breath stacking)`, `Oto et al., Anaesth Intensive Care 2021 (practical approach to dyssynchrony)`, `Mojoli et al., Crit Care 2022 (reading effort from pressure and flow waveforms)`, `Adams et al., Sci Rep 2017 (detecting off-target ventilation)`]
     },
     {
       time: `8 hours`, domain: 'vent',
@@ -739,14 +788,14 @@ const CASES = [
       vent: [[`VT`,`440 mL`],[`Rate`,`34`],[`PEEP set`,`14`],[`Total PEEP (expiratory hold)`,`21 cmH₂O`],[`Plateau`,`33 cmH₂O`],[`FiO₂`,`0.6`]],
       drips: [[`Fentanyl`,`running`],[`Propofol`,`running`],[`Cisatracurium`,`since 5 h, after ventilator and analgesia changes failed`]],
       scene: `To bring his CO₂ down, the night team raised the set rate to 34. His blood pressure has drifted down over the past hour. The expiratory flow waveform doesn't return to zero before the next breath starts. He is paralyzed, so the expiratory hold is reliable. Bedside ultrasound shows lung sliding on both sides and a right ventricle that is not dilated.`,
-      labs: [[`pH`,`7.22`,'low'],[`PaCO₂`,`64 mmHg`,'high']],
+      labs: [[`Arterial blood gas on FiO₂ 0.6`,`pH 7.22; PaCO₂ 64 mmHg`,'']],
       question: `What's causing the hypotension, and what do you do?`,
       hint: `Compare the set PEEP with the total PEEP on the expiratory hold.`,
       options: [
-        {t:`Auto-PEEP of 7 from too little expiratory time. Lower the rate (toward 26–28), which is the step that matters; shortening the inspiratory time adds only a little. Accept the hypercapnia, and if he crashes, briefly disconnect the circuit to let him exhale as a last resort; expect desaturation from lost PEEP and reconnect promptly.`, v:'best', f:`Total PEEP of 21 minus set PEEP of 14 leaves 7 cmH₂O of intrinsic PEEP. Trapped gas raises intrathoracic pressure, cuts venous return, raises right ventricular afterload, and drops blood pressure, and it pushed his plateau to 33. Giving the lung time to empty fixes both problems. With auto-PEEP, driving pressure is plateau minus total PEEP: 33 − 21 = 12 cmH₂O, not 33 − 14 = 19. Permissive hypercapnia is the price. The ARDSNet protocol raises the rate, up to 35, when the pH is 7.15–7.30, which is what the night team did; but that ceiling assumes the lung empties between breaths. Once expiratory flow fails to reach zero, lower the rate and accept a pH of 7.15–7.30. Below 7.15 the protocol allows a larger tidal volume and bicarbonate. How low a pH to accept is not settled.`},
-        {t:`Give a 1 L fluid bolus for the hypotension.`, v:'wrong', f:`Fluid may briefly raise preload, but it doesn't address the cause and it adds lung water in ARDS. The fix is ventilatory.`},
-        {t:`Raise the rate to 38 to bring the CO₂ down.`, v:'wrong', f:`That shortens exhalation further and worsens the trapping. CO₂ and blood pressure will likely both get worse.`},
-        {t:`Increase the tidal volume to 8 mL/kg and lower the rate to 20.`, v:'wrong', f:`Trading rate for volume pushes the plateau pressure further above 30. Keep the tidal volume at 6 mL/kg or lower and accept the CO₂.`}
+        {t:`Lower the rate toward 26–28 to lengthen exhalation, and accept the higher CO₂.`, v:'best', f:`This is auto-PEEP: total PEEP of 21 minus set PEEP of 14 leaves 7 cmH₂O of trapped pressure. Trapped gas raises intrathoracic pressure, cuts venous return, raises right ventricular afterload, and drops blood pressure, and it pushed his plateau to 33. Giving the lung time to empty fixes both problems. Lowering the rate is the step that matters; shortening the inspiratory time adds only a little. If he crashes, briefly disconnect the circuit to let him exhale as a last resort; expect desaturation from lost PEEP and reconnect promptly. With auto-PEEP, driving pressure is plateau minus total PEEP: 33 − 21 = 12 cmH₂O, not 33 − 14 = 19. Permissive hypercapnia is the price. The ARDSNet protocol raises the rate, up to 35, when the pH is 7.15–7.30, which is what the night team did; but that ceiling assumes the lung empties between breaths. Once expiratory flow fails to reach zero, lower the rate and accept a pH of 7.15–7.30. Below 7.15 the protocol allows a larger tidal volume and bicarbonate. How low a pH to accept is not settled.`},
+        {t:`Give a 1 L fluid bolus for the hypotension, and keep the rate at 34.`, v:'wrong', f:`Fluid may briefly raise preload, but it doesn't address the cause and it adds lung water in ARDS. The fix is ventilatory.`},
+        {t:`Raise the rate to 38 to bring the CO₂ down, and recheck the blood gas.`, v:'wrong', f:`That shortens exhalation further and worsens the trapping. CO₂ and blood pressure will likely both get worse.`},
+        {t:`Raise the tidal volume to 8 mL/kg, and lower the rate to 20.`, v:'wrong', f:`Trading rate for volume pushes the plateau pressure further above 30. Keep the tidal volume at 6 mL/kg or lower and accept the CO₂.`}
       ],
       key: `<b>Auto-PEEP = total PEEP on an expiratory hold − set PEEP.</b> It causes hypotension and high plateau pressures. Fix it with <b>more expiratory time</b> (lower the rate first; a shorter inspiration adds little), and disconnect briefly as a last resort if he's crashing.`,
       refs: [`ARDSNet protocol: pH management`, `Berlin, J Intensive Care Med 2012 (hemodynamics of auto-PEEP)`, `Coppola et al., Crit Care 2019 (intrinsic PEEP in ARDS)`, `Zakynthinos et al., Eur Respir J 1997 (measuring intrinsic PEEP)`, `Mekontso Dessap et al., Intensive Care Med 2016 (acute cor pulmonale in ARDS)`]
@@ -757,24 +806,24 @@ const CASES = [
       vent: [[`VT`,`440 mL`],[`Rate`,`28`],[`PEEP`,`16`],[`FiO₂`,`0.8`],[`Plateau`,`29 cmH₂O`]],
       drips: [[`Fentanyl`,`running`],[`Propofol`,`running`],[`Cisatracurium`,`hour 11 of a planned maximum 48`]],
       scene: `The dyssynchrony and auto-PEEP are fixed, and he's no longer hypotensive. Proning was deferred during the first hours while the tube, the dyssynchrony, and the hypotension were dealt with. With the gas trapping relieved, his PaCO₂ came down despite the lower rate. After more than 12 hours of lung-protective ventilation, with PEEP raised as far as a plateau pressure of 30 allows, his oxygenation is still poor. A colleague suggests a recruitment maneuver.`,
-      labs: [[`pH`,`7.26`,'low'],[`PaCO₂`,`58 mmHg`,'high'],[`PaO₂`,`76 mmHg (on FiO₂ 0.8; P/F 95)`,'']],
+      labs: [[`Arterial blood gas on FiO₂ 0.8`,`pH 7.26; PaCO₂ 58 mmHg; PaO₂ 76 mmHg`,'']],
       question: `His P/F is about 95. What's your next step?`,
       hint: `One option here has a mortality benefit; another has a strong recommendation against it.`,
       options: [
-        {t:`Prone positioning for at least 16 hours a day, and call the regional ECMO center now in case proning fails.`, v:'best', f:`In PROSEVA, proning patients with a P/F under 150 on FiO₂ of 0.6 or more for about 16 hours a day lowered 28-day mortality (16.0% vs 32.8%). Guidelines recommend it strongly: the 2017 ATS/ESICM/SCCM guideline for more than 12 hours a day in severe ARDS, and the 2023 European guideline for moderate to severe ARDS. VV-ECMO is suggested for selected patients with severe ARDS once less invasive measures, including proning, have been used; an early call keeps that option open.`},
-        {t:`A stepwise recruitment maneuver to a PEEP of 45 cmH₂O over several minutes, then a decremental PEEP trial.`, v:'wrong', f:`The ART trial found higher mortality with this strategy (28-day mortality 55.3% vs 49.3%), and the 2024 ATS update strongly recommends against prolonged recruitment maneuvers (PEEP of 35 cmH₂O or more for over 60 seconds). The ATS panel reached no consensus on brief maneuvers; the 2023 European guideline advises against those too.`},
-        {t:`Start inhaled nitric oxide as the main rescue strategy.`, v:'wrong', f:`Nitric oxide can briefly improve oxygenation but hasn't improved survival and is associated with more kidney injury, and it doesn't replace proning.`},
-        {t:`Go straight to VV-ECMO.`, v:'partial', f:`ECMO is suggested for selected patients with severe ARDS (conditional, low certainty), after lung-protective ventilation, higher PEEP, neuromuscular blockade, and proning. Selection thresholds are a P/F under 80, or a pH under 7.25 with a PaCO₂ of 60 or more, despite optimal management. At a P/F of 95, pH 7.26, and PaCO₂ 58 he is close to both but has met neither. Call the center now, and prone first.`}
+        {t:`Prone him for at least 16 hours a day, and call the regional ECMO center now.`, v:'best', f:`In PROSEVA, proning patients with a P/F under 150 on FiO₂ of 0.6 or more for about 16 hours a day lowered 28-day mortality (16.0% vs 32.8%). Guidelines recommend it strongly: the 2017 ATS/ESICM/SCCM guideline for more than 12 hours a day in severe ARDS, and the 2023 European guideline for moderate to severe ARDS. VV-ECMO is suggested for selected patients with severe ARDS once less invasive measures, including proning, have been used; an early call keeps that option open.`},
+        {t:`Perform a stepwise recruitment maneuver to a PEEP of 45 cmH₂O, then a decremental PEEP trial.`, v:'wrong', f:`The ART trial found higher mortality with this strategy (28-day mortality 55.3% vs 49.3%), and the 2024 ATS update strongly recommends against prolonged recruitment maneuvers (PEEP of 35 cmH₂O or more for over 60 seconds). The ATS panel reached no consensus on brief maneuvers; the 2023 European guideline advises against those too.`},
+        {t:`Start inhaled nitric oxide as the main rescue strategy, and repeat the blood gas in an hour.`, v:'wrong', f:`Nitric oxide can briefly improve oxygenation but hasn't improved survival and is associated with more kidney injury, and it doesn't replace proning.`},
+        {t:`Refer him for VV-ECMO cannulation now, without a trial of prone positioning first.`, v:'partial', f:`ECMO is suggested for selected patients with severe ARDS (conditional, low certainty), after lung-protective ventilation, higher PEEP, neuromuscular blockade, and proning. Selection thresholds are a P/F under 80, or a pH under 7.25 with a PaCO₂ of 60 or more, despite optimal management and within the first 7 days; the EOLIA trial required these to persist for more than 6 hours (or a P/F under 50 for more than 3 hours). At a P/F of 95, pH 7.26 and PaCO₂ 58 he is close to both but has met neither. Call the center now, and prone first.`}
       ],
       key: `Severe ARDS escalation: <b>low tidal volume with plateau ≤ 30</b>, <b>higher PEEP without recruitment maneuvers</b>, <b>proning at least 16 hours a day</b> for P/F under 150, short-course neuromuscular blockade, then <b>VV-ECMO</b> in selected patients.`,
-      refs: [`PROSEVA (Guérin et al., NEJM 2013)`, `ART (JAMA 2017)`, `EOLIA (NEJM 2018)`, `ATS ARDS guideline update 2024`, `ATS/ESICM/SCCM ventilation guideline (Fan et al., AJRCCM 2017)`, `ESICM 2023 ARDS guideline (Angus et al., JAMA 2023)`]
+      refs: [`PROSEVA (Guérin et al., NEJM 2013)`, `ART (JAMA 2017)`, `EOLIA (NEJM 2018)`, `ATS ARDS guideline update 2024`, `ATS/ESICM/SCCM ventilation guideline (Fan et al., AJRCCM 2017)`, `ESICM 2023 ARDS guideline (Angus et al., JAMA 2023)`, `Brodie et al., JAMA 2019 (ECLS review)`, `Gorman et al., Lancet 2022 (ARDS review)`, `Munshi et al., NEJM Evidence 2022 (ECMO for ARDS)`]
     }
   ]
 },
 {
-  id: 'dka', bed: 3, updated: '2026-12-09',
+  id: 'dka', bed: 3, updated: '2026-12-18',
   title: `Two days after surgery, breathing fast with a normal-looking glucose`,
-  oneLiner: `54-year-old man, 88 kg, with type 2 diabetes on empagliflozin and metformin. Laparoscopic cholecystectomy 2 days ago; he kept taking empagliflozin through surgery. Nausea, poor intake, and fast breathing since this morning.`,
+  oneLiner: `54-year-old man, 88 kg, with type 2 diabetes. Laparoscopic cholecystectomy 2 days ago. Nausea, poor intake, and fast breathing since this morning.`,
   focus: `Euglycemic DKA from an SGLT2 inhibitor`,
   discussion: [
     `Who should have caught the empagliflozin before surgery, and what system fix would prevent this?`,
@@ -784,6 +833,7 @@ const CASES = [
   ],
   uncertain: [
     `Best insulin infusion rate in euglycemic DKA`,
+    `How often to check each lab in DKA: the intervals are consensus-based, and no trial compares monitoring schedules`,
     `Whether and when to rechallenge an SGLT2 inhibitor after DKA`,
     `Exact phosphate threshold for replacement`,
     `Balanced crystalloid versus saline, and switching mid-course`,
@@ -799,17 +849,18 @@ const CASES = [
   ],
   steps: [
     {
-      time: `Rapid response`, domain: 'metabolic',
+      time: `Medicine consult`, domain: 'metabolic',
       vitals: {hr:118, sbp:118, dbp:72, spo2:97, o2:`Room air`, rr:30, temp:37.1},
-      scene: `He's breathing deeply and quickly. His abdomen is soft with healing port sites. The surgical team checked a fingerstick glucose of 188 and thought his diabetes was "under control."`,
-      labs: [[`Glucose`,`188 mg/dL (10.4 mmol/L)`,''],[`Sodium`,`136 mmol/L`,''],[`Chloride`,`102 mmol/L`,''],[`Bicarbonate`,`8 mmol/L`,'low'],[`Anion gap`,`26`,'high'],[`Venous pH`,`7.20`,'low'],[`β-hydroxybutyrate`,`6.2 mmol/L (laboratory)`,'high'],[`Lactate`,`1.3 mmol/L`,''],[`Potassium`,`4.8 mmol/L`,''],[`Lipase`,`normal`,''],[`Urine ketones`,`1+`,'']],
-      question: `What's the diagnosis?`,
-      hint: `The glucose is the distraction. Look at the anion gap and the β-hydroxybutyrate.`,
+      scene: `You are the medicine consult physician. The surgical team has consulted you about this patient's fast breathing. He's breathing deeply and quickly. His abdomen is soft with healing port sites. The surgical team checked a fingerstick glucose of 188 and thought his diabetes was "under control."`,
+      findings: [[`Home diabetes medicines`, `Empagliflozin, which he kept taking through surgery, and metformin`]],
+      labs: [[`Glucose`,`188 mg/dL (10.4 mmol/L)`,''],[`Sodium`,`136 mmol/L`,''],[`Chloride`,`102 mmol/L`,''],[`Bicarbonate`,`8 mmol/L`,''],[`Venous blood gas`,`pH 7.20, PCO₂ 21 mmHg`,''],[`β-hydroxybutyrate`,`6.2 mmol/L (laboratory)`,''],[`Lactate`,`1.3 mmol/L`,''],[`Potassium`,`4.8 mmol/L`,''],[`Lipase`,`normal`,''],[`Urine ketones`,`1+`,'']],
+      question: `What is the diagnosis?`,
+      hint: `Start with the blood gas and the gap. Then ask what could be filling it.`,
       options: [
-        {t:`Euglycemic DKA from the SGLT2 inhibitor, triggered by surgery and poor intake.`, v:'best', f:`A high anion gap (26), β-hydroxybutyrate 6.2, pH 7.20, and a glucose under 200 make this euglycemic DKA. SGLT2 inhibitors lower glucose through the urine while insulin deficiency and fasting drive ketone production, so the usual glucose alarm never sounds. The 2024 consensus accepts either a glucose of 200 mg/dL or higher or a history of diabetes at any glucose, provided ketosis and metabolic acidosis are both present; all three components are required. A bicarbonate of 8 and a β-hydroxybutyrate above 6 are in the consensus severe range; a pH of 7.20 is in the moderate range. Treat this as severe.`},
-        {t:`Starvation ketosis from postoperative fasting.`, v:'wrong', f:`Starvation ketosis rarely drops the bicarbonate below about 18, because the kidney compensates over days (a rule of thumb from expert reviews, not a validated cutoff). Ketones alone do not separate the two: β-hydroxybutyrate can reach 4–6 mmol/L after many days of starvation. It is the bicarbonate and pH that mark this as ketoacidosis.`},
-        {t:`Lactic acidosis from metformin.`, v:'wrong', f:`His lactate is 1.3, which rules out metformin-associated lactic acidosis. Ketones account for most of the gap: β-hydroxybutyrate 6.2 plus acetoacetate, which is not measured.`},
-        {t:`Not DKA, because glucose is under 250 and urine ketones are only 1+.`, v:'wrong', f:`Two traps. DKA doesn't require a high glucose, and urine nitroprusside strips detect acetoacetate, not β-hydroxybutyrate (the main ketone), so they underestimate ketosis. Measure blood β-hydroxybutyrate.`}
+        {t:`Lactic acidosis`, v:'wrong', f:`The cause you might be thinking of is metformin-associated lactic acidosis after surgery. His lactate is 1.3, which rules it out. Ketones account for most of the gap: β-hydroxybutyrate 6.2 plus acetoacetate, which is not measured.`},
+        {t:`Starvation ketosis`, v:'wrong', f:`Starvation ketosis rarely drops the bicarbonate below about 18, because the kidney compensates over days (a rule of thumb from expert reviews, not a validated cutoff). Ketones alone do not separate the two: β-hydroxybutyrate can reach 4–6 mmol/L after many days of starvation. It is the bicarbonate and pH that mark this as ketoacidosis.`},
+        {t:`Diabetic ketoacidosis`, v:'best', f:`The anion gap is 136 − 102 − 8 = 26. With a β-hydroxybutyrate of 6.2, a pH of 7.20 and a glucose under 200, this is euglycemic DKA. The cause is the empagliflozin he kept taking through surgery, plus postoperative fasting: SGLT2 inhibitors lower glucose through the urine while insulin deficiency and fasting drive ketone production, so the usual glucose alarm never sounds. The 2024 consensus accepts either a glucose of 200 mg/dL or higher or a history of diabetes at any glucose, provided ketosis and metabolic acidosis are both present; all three components are required. A bicarbonate of 8 and a β-hydroxybutyrate above 6 are in the consensus severe range; a pH of 7.20 is in the moderate range. Treat this as severe. Two traps: DKA does not need a high glucose, and urine strips detect acetoacetate, not β-hydroxybutyrate (the main ketone), so 1+ underestimates his ketosis.`},
+        {t:`No acidosis`, v:'wrong', f:`A bicarbonate of 8 with a venous pH of 7.20 is a metabolic acidosis, and the gap is 26. His fast, deep breathing is the compensation for it: the low PCO₂ is what a bicarbonate of 8 should produce. It is not anxiety, pain or a lung problem; his oxygen saturation is 97% on room air.`}
       ],
       key: `<b>Euglycemic DKA</b> is ketoacidosis with a glucose under 200 mg/dL, classically on an SGLT2 inhibitor around surgery, illness, or fasting. <b>Measure blood β-hydroxybutyrate</b>; urine strips underestimate ketosis early and overestimate it during recovery.`,
       refs: [`Hyperglycemic crises consensus report (Umpierrez et al., Diabetes Care 2024)`, `Palmer and Clegg, NEJM 2015 (electrolyte and acid-base disturbances in diabetes)`, `Dhatariya et al., Nat Rev Dis Primers 2020 (diabetic ketoacidosis)`]
@@ -818,30 +869,54 @@ const CASES = [
       time: `20 minutes`, domain: 'metabolic',
       vitals: {hr:112, sbp:120, dbp:72, spo2:97, o2:`Room air`, rr:28, temp:37.1},
       scene: `He's had 1 L of lactated Ringer's, and his potassium is 4.8. The surgical intern asks whether he really needs insulin "with a sugar under 200."`,
-      question: `How do you treat the ketoacidosis?`,
-      hint: `Insulin is what turns off ketone production. What do you need alongside it to keep the glucose safe?`,
+      question: `Which orders do you write now?`,
+      hint: `Insulin is what turns off ketone production. What has to run with it, and what does not belong?`,
+      multi: true,
       options: [
-        {t:`Start an IV insulin infusion at 0.05–0.1 units/kg/h (4.4–8.8 units/h at 88 kg) with dextrose (D5 or D10) running alongside it from the start, 20–30 mmol of potassium per liter of fluid, hourly glucose checks, and electrolytes, phosphate, creatinine, β-hydroxybutyrate, and venous pH every 4 hours. Stop the empagliflozin.`, v:'best', f:`Insulin stops ketone production whatever the glucose. In euglycemic DKA, the 2024 consensus says 5–10% dextrose should be added to the intravenous fluid, or started alongside the initial crystalloid, rather than waiting for the glucose to fall below 250 mg/dL. With potassium at 4.8, insulin can start now. Because it is already below 5.0, potassium goes into the fluids from the start (20–30 mmol per liter, aiming for 4–5 mmol/L); insulin is delayed only when potassium is below 3.5. Recheck potassium 2 hours after starting insulin, then every 4 hours.`},
-        {t:`Hold insulin until his glucose rises above 250, and give fluids only.`, v:'wrong', f:`Fluids alone won't clear the ketoacidosis, and waiting for a glucose that may never come leaves him acidotic.`},
-        {t:`Give 10 units of subcutaneous rapid-acting insulin and recheck in 4 hours.`, v:'wrong', f:`Subcutaneous rapid-acting insulin every 1–2 hours is an accepted option for uncomplicated mild or moderate DKA. His bicarbonate of 8 and β-hydroxybutyrate above 6 are severe-range, a single dose with a 4-hour recheck is not that regimen, and without dextrose he risks hypoglycemia. He needs a titratable IV infusion.`},
-        {t:`Give sodium bicarbonate for the bicarbonate of 8.`, v:'wrong', f:`Bicarbonate is reserved for a pH below 7.0. Insulin and fluids will correct this acidosis, and bicarbonate can worsen hypokalemia.`}
+        {t:`A continuous IV insulin infusion`, ok:true, f:`Insulin stops ketone production whatever the glucose. Run it at 0.05–0.1 units/kg/h (4.4–8.8 units/h at 88 kg); the consensus gives no separate rate for euglycemic DKA. IV, not subcutaneous, because his bicarbonate of 8 and β-hydroxybutyrate above 6 are in the severe range.`},
+        {t:`A single 10-unit dose of subcutaneous rapid-acting insulin, rechecked in 4 hours`, ok:false, f:`Subcutaneous rapid-acting insulin every 1–2 hours is an accepted option for uncomplicated mild or moderate DKA. His bicarbonate of 8 and β-hydroxybutyrate above 6 are severe-range, a single dose with a 4-hour recheck is not that regimen, and without dextrose he risks hypoglycemia. He needs a titratable IV infusion.`},
+        {t:`5% or 10% dextrose running alongside the insulin from the start`, ok:true, f:`In euglycemic DKA, the 2024 consensus says 5–10% dextrose should be added to the intravenous fluid, or started alongside the initial crystalloid, rather than waiting for the glucose to fall below 250 mg/dL.`},
+        {t:`Potassium added to the IV fluids now`, ok:true, f:`With potassium at 4.8, insulin can start now. Because it is already below 5.0, potassium goes into the fluids from the start (20–30 mmol per liter, aiming for 4–5 mmol/L); insulin is delayed only when potassium is below 3.5. Recheck potassium 2 hours after starting insulin, then every 4 hours.`},
+        {t:`Insulin held until his glucose rises above 250 mg/dL`, ok:false, f:`Fluids alone won't clear the ketoacidosis, and waiting for a glucose that may never come leaves him acidotic.`},
+        {t:`IV sodium bicarbonate for the bicarbonate of 8`, ok:false, f:`Bicarbonate is considered only below a pH of 7.0. Insulin and fluids will correct this acidosis, and bicarbonate can worsen hypokalemia.`},
+        {t:`Empagliflozin stopped`, ok:true, f:`The consensus says to stop the SGLT2 inhibitor on admission. Its effect outlasts its half-life, so ketosis can persist for days.`}
       ],
-      key: `In euglycemic DKA, run <b>an insulin infusion with dextrose from the start</b>. The usual potassium rules still apply. Stop the SGLT2 inhibitor.`,
-      refs: [`Hyperglycemic crises consensus report 2024`, `Simic et al., NEJM 2025 (Case 8-2025: euglycemic DKA)`, `Umapathysivam et al., JAMA Netw Open 2024 (SGLT2 inhibitor vs type 1 ketoacidosis)`, `ADA Standards of Care 2026, section 16 (diabetes care in the hospital)`]
+      key: `In euglycemic DKA: <b>an IV insulin infusion, dextrose from the start</b>, and <b>potassium in the fluids</b> once it is below 5.0. <b>Stop the SGLT2 inhibitor.</b> No bicarbonate above a pH of 7.0.`,
+      refs: [`Hyperglycemic crises consensus report 2024`, `Simic et al., NEJM 2025 (Case 8-2025: euglycemic DKA)`, `Umapathysivam et al., JAMA Netw Open 2024 (SGLT2 inhibitor vs type 1 ketoacidosis)`, `ADA Standards of Care 2027, section 16 (diabetes care in the hospital)`]
+    },
+    {
+      time: `30 minutes`, domain: 'metabolic',
+      vitals: {hr:112, sbp:120, dbp:72, spo2:97, o2:`Room air`, rr:28, temp:37.1},
+      drips: [[`Insulin`,`0.05 units/kg/h`],[`Dextrose 10%`,`running`],[`Lactated Ringer's with potassium`,`running`]],
+      scene: `The insulin, dextrose and potassium are running. There is no ICU bed yet. The ward nurse asks what to check and how often.`,
+      question: `What do you ask the nurse to check?`,
+      hint: `Two things can hurt him in the next few hours. Three things tell you when he is better.`,
+      multi: true,
+      options: [
+        {t:`Capillary glucose every hour`, ok:true, f:`The consensus asks for glucose every 1–2 hours. Hypoglycemia is reported in 16–28% of treated patients, and he starts with a glucose of 188.`},
+        {t:`Potassium 2 hours after insulin starts, then electrolytes every 4 hours`, ok:true, f:`Insulin drives potassium into cells. Potassium below 3.5 occurs in about half of treated patients, and severe hypokalemia is linked to higher mortality.`},
+        {t:`Blood β-hydroxybutyrate every 4 hours`, ok:true, f:`Ketones are how you judge response and resolution (below 0.6 mmol/L).`},
+        {t:`Venous blood gas every 4 hours`, ok:true, f:`Resolution also needs a venous pH of 7.3 or higher, or a bicarbonate of 18 or higher.`},
+        {t:`Phosphate and creatinine every 4 hours`, ok:true, f:`Both are on the consensus list. Phosphate falls on insulin, and kidney function decides how potassium and phosphate are replaced.`},
+        {t:`Urine ketones every 4 hours`, ok:false, f:`Urine strips detect acetoacetate, not β-hydroxybutyrate. They underestimate ketosis early and can stay positive after blood ketones clear. The consensus says not to use them to judge resolution.`},
+        {t:`Arterial blood gas every 2 hours`, ok:false, f:`The consensus follows venous pH every 4 hours. Repeated arterial punctures add pain without changing a decision here; his oxygen saturation is 97% on room air. (That second sentence reflects usual practice, not a consensus statement.)`}
+      ],
+      key: `<b>Glucose every 1–2 hours</b>; <b>potassium at 2 hours</b>; then electrolytes, phosphate, creatinine, <b>blood ketones and a venous gas every 4 hours</b> until DKA resolves. <b>Not urine ketones.</b>`,
+      refs: [`Hyperglycemic crises consensus report (Umpierrez et al., Diabetes Care 2024)`]
     },
     {
       time: `8 hours`, domain: 'metabolic',
       vitals: {hr:96, sbp:124, dbp:74, spo2:98, o2:`Room air`, rr:22, temp:36.9},
       drips: [[`Insulin`,`0.05 units/kg/h`],[`Dextrose 10%`,`running`],[`0.9% saline`,`150 mL/h`]],
       scene: `No ICU bed was free for several hours. After the first liter of lactated Ringer's, the ward DKA order set ran 0.9% saline, about 4 L in all, before he came to the ICU. He feels better but is still breathing a little fast.`,
-      labs: [[`Sodium`,`140 mmol/L`,''],[`Potassium`,`4.0 mmol/L`,''],[`Chloride`,`117 mmol/L`,'high'],[`Bicarbonate`,`13 mmol/L`,'low'],[`Anion gap`,`10`,''],[`Venous pH`,`7.27`,'low'],[`β-hydroxybutyrate`,`0.9 mmol/L`,'high'],[`Glucose`,`176 mg/dL`,''],[`Phosphate`,`1.8 mg/dL`,'low']],
+      labs: [[`Sodium`,`140 mmol/L`,''],[`Potassium`,`4.0 mmol/L`,''],[`Chloride`,`117 mmol/L`,'high'],[`Bicarbonate`,`13 mmol/L`,'low'],[`Anion gap`,`10`,''],[`Venous blood gas`,`pH 7.27, PCO₂ 29 mmHg`,''],[`β-hydroxybutyrate`,`0.9 mmol/L`,'high'],[`Glucose`,`176 mg/dL`,''],[`Phosphate`,`1.8 mg/dL`,'low']],
       question: `The gap has closed, but the bicarbonate is only 13. How do you read this?`,
       hint: `Look at the chloride, and at what the 2024 consensus uses to define resolution.`,
       options: [
-        {t:`The ketosis is nearly cleared; the remaining acidosis is mostly hyperchloremic. Switch to a balanced crystalloid, and keep the insulin and dextrose going until β-hydroxybutyrate is below 0.6 and the pH is 7.3 or higher or the bicarbonate is 18 or higher.`, v:'best', f:`A chloride of 117 with a closed gap is a normal-gap acidosis. Two things produce it: ketoanions lost in the urine are bicarbonate that the kidney has to regenerate, and the saline supplies the chloride that takes their place. It is self-limiting with few clinical consequences, but large volumes of saline make it worse. The 2024 consensus defines resolution as ketones below 0.6 mmol/L with a pH of 7.3 or more or a bicarbonate of 18 or more, and it specifically says not to use the anion gap. His β-hydroxybutyrate of 0.9 says he isn't quite there. Balanced crystalloids lower chloride by about 3–4 mmol/L and probably shorten time to resolution: 13.0 vs 16.9 hours in a subgroup analysis of two cluster-randomized trials, with pooled estimates ranging from no significant difference to about 4–5 hours. The consensus accepts either fluid. Switching mid-course is reasonable but has not been tested.`},
-        {t:`The DKA has resolved because the gap is closed; stop the insulin infusion.`, v:'wrong', f:`The 2024 consensus advises against using the gap to define resolution, and his β-hydroxybutyrate is still 0.9. Stopping now risks rebound ketoacidosis. This is a consensus definition; outcome data comparing endpoints are limited.`},
-        {t:`The ketoacidosis is getting worse; increase the insulin rate.`, v:'wrong', f:`The gap has closed and β-hydroxybutyrate has fallen from 6.2 to 0.9. The low bicarbonate comes from chloride, not ketones.`},
-        {t:`Continue insulin until the bicarbonate reaches 18, whatever the ketones show.`, v:'partial', f:`Bicarbonate is part of the definition, but in a hyperchloremic acidosis it can lag a day or more behind the ketones, because the kidney regenerates it over days. Chasing it alone means unnecessary hours on an infusion; follow the ketones together with the pH.`}
+        {t:`DKA is not resolved: continue insulin and dextrose, and change the saline to a balanced crystalloid.`, v:'best', f:`DKA is not resolved. The 2024 consensus continues insulin until β-hydroxybutyrate is below 0.6 mmol/L and the pH is 7.3 or higher or the bicarbonate is 18 or higher; at 8 hours he meets none of these (0.9, 7.27 and 13). The ketosis is nearly cleared, and the remaining acidosis is mostly hyperchloremic. A chloride of 117 with a closed gap is a normal-gap acidosis. Two things produce it: ketoanions lost in the urine are bicarbonate that the kidney has to regenerate, and the saline supplies the chloride that takes their place. It is self-limiting with few clinical consequences, but large volumes of saline make it worse. The consensus specifically says not to use the anion gap to judge resolution. Balanced crystalloids lower chloride by about 3–4 mmol/L and probably shorten time to resolution: 13.0 vs 16.9 hours in a subgroup analysis of two cluster-randomized trials, with pooled estimates ranging from no significant difference to about 4–5 hours. The consensus accepts either fluid. Switching mid-course is reasonable but has not been tested.`},
+        {t:`DKA is resolved: stop the insulin infusion and dextrose, because the anion gap has closed.`, v:'wrong', f:`The 2024 consensus advises against using the gap to define resolution, and his β-hydroxybutyrate is still 0.9. Stopping now risks rebound ketoacidosis. This is a consensus definition; outcome data comparing endpoints are limited.`},
+        {t:`DKA is worsening: increase the insulin infusion rate, because the bicarbonate is still only 13.`, v:'wrong', f:`The gap has closed and β-hydroxybutyrate has fallen from 6.2 to 0.9. The low bicarbonate comes from chloride, not ketones.`},
+        {t:`DKA is not resolved: continue insulin until the bicarbonate reaches 18, whatever the ketones and pH show.`, v:'partial', f:`Bicarbonate is part of the definition, but in a hyperchloremic acidosis it can lag a day or more behind the ketones, because the kidney regenerates it over days. Chasing it alone means unnecessary hours on an infusion; follow the ketones together with the pH.`}
       ],
       key: `<b>Judge resolution by β-hydroxybutyrate below 0.6 mmol/L together with a pH of 7.3 or higher or a bicarbonate of 18 or higher, not by the anion gap.</b> A closed gap with a low bicarbonate and a high chloride is <b>hyperchloremic acidosis</b>; switch to a balanced crystalloid. If chloride is still holding the bicarbonate down after ketones have cleared, when to stop the infusion is a judgment call.`,
       refs: [`Hyperglycemic crises consensus report 2024`, `Self et al., JAMA Netw Open 2020 (subgroup analysis of the SMART and SALT-ED cluster-randomized trials)`, `Palmer and Clegg, NEJM 2015`, `Liu et al., Front Endocrinol 2024 (meta-analysis)`, `Szabo et al., Diabetes Metab Res Rev 2024 (meta-analysis)`, `Lote et al., Diabetes Res Clin Pract 2026 (meta-analysis)`, `Cyr et al., Am J Crit Care 2026 (β-hydroxybutyrate vs anion gap endpoints)`]
@@ -851,14 +926,14 @@ const CASES = [
       vitals: {hr:92, sbp:122, dbp:72, spo2:96, o2:`Room air`, rr:24, temp:36.8},
       drips: [[`Insulin`,`0.05 units/kg/h`],[`Dextrose 10%`,`running`],[`Lactated Ringer's`,`125 mL/h`]],
       scene: `He's now complaining of weakness and says he "can't get a full breath." Proximal strength is 4/5.`,
-      labs: [[`Phosphate`,`0.8 mg/dL (0.26 mmol/L)`,'low'],[`Potassium`,`3.6 mmol/L`,''],[`Magnesium`,`1.7 mg/dL`,''],[`Ionized calcium`,`1.14 mmol/L`,''],[`Creatinine`,`1.0 mg/dL`,''],[`Sodium`,`139 mmol/L`,''],[`Chloride`,`113 mmol/L`,'high'],[`Bicarbonate`,`15 mmol/L`,'low'],[`Venous pH`,`7.29`,'low'],[`β-hydroxybutyrate`,`0.5 mmol/L`,''],[`Glucose`,`168 mg/dL`,'']],
+      labs: [[`Phosphate`,`0.8 mg/dL (0.26 mmol/L)`,'low'],[`Potassium`,`3.6 mmol/L`,''],[`Magnesium`,`1.7 mg/dL`,''],[`Ionized calcium`,`1.14 mmol/L`,''],[`Creatinine`,`1.0 mg/dL`,''],[`Sodium`,`139 mmol/L`,''],[`Chloride`,`113 mmol/L`,'high'],[`Bicarbonate`,`15 mmol/L`,'low'],[`Venous blood gas`,`pH 7.29, PCO₂ 32 mmHg`,''],[`β-hydroxybutyrate`,`0.5 mmol/L`,''],[`Glucose`,`168 mg/dL`,'']],
       question: `What do you do about the phosphate?`,
       hint: `Routine replacement isn't recommended in DKA, but a threshold and symptoms change that.`,
       options: [
-        {t:`Replace it IV with potassium phosphate (his potassium is 3.6): for example 30–45 mmol, diluted, through its own line and not with the lactated Ringer's, at no more than 6.8 mmol/hour peripherally (about 4.5–7 hours). Pause or reduce the potassium in his maintenance fluid while it runs, and recheck phosphate, calcium, potassium, and magnesium.`, v:'best', f:`Phosphate falls as insulin drives it into cells. Routine replacement isn't recommended. The 2024 consensus treats a phosphate below 1.0 mmol/L (as printed) with muscle weakness such as respiratory or cardiac compromise; older guidance and most reviews use about 1.0 mg/dL (0.32 mmol/L). At 0.8 mg/dL with weakness and breathlessness he qualifies on either. Give it slowly, because rapid phosphate can cause hypocalcemia, and keep it off the lactated Ringer's line: the potassium phosphate label says not to infuse it with calcium-containing fluids.`},
-        {t:`Give oral phosphate supplements.`, v:'partial', f:`Reasonable for milder deficits, but at 0.8 with breathing symptoms, oral replacement is too slow and often causes diarrhea. Use IV.`},
-        {t:`Don't replace it; routine phosphate replacement doesn't help in DKA.`, v:'wrong', f:`That's true of routine replacement, but this isn't routine. A level of 0.8 mg/dL with weakness and breathlessness is the indication to treat; the indication rests on physiology and expert consensus.`},
-        {t:`Give 30 mmol of sodium phosphate IV over 30 minutes.`, v:'wrong', f:`Right idea, unsafe rate. Thirty mmol over 30 minutes is 60 mmol/hour, four times the 15 mmol/hour central-line ceiling on the potassium phosphate label; infusions given over 1–3 hours and single doses of 50 mmol or more have caused cardiac arrest and death. Rapid phosphate also causes hypocalcemia and calcium-phosphate precipitation. Sodium phosphate is the salt to choose only when the potassium is 4 or higher; his is 3.6.`}
+        {t:`Replace phosphate intravenously over several hours, and recheck phosphate, calcium, potassium and magnesium.`, v:'best', f:`Use potassium phosphate, since his potassium is 3.6: for example 30–45 mmol, diluted, through its own line and not with the lactated Ringer's, at no more than 6.8 mmol/hour peripherally (about 4.5–7 hours). Pause or reduce the potassium in his maintenance fluid while it runs. Phosphate falls as insulin drives it into cells. Routine replacement isn't recommended. The 2024 consensus treats a phosphate below 1.0 mmol/L (as printed) with muscle weakness such as respiratory or cardiac compromise; older guidance and most reviews use about 1.0 mg/dL (0.32 mmol/L). At 0.8 mg/dL with weakness and breathlessness he qualifies on either. Give it slowly, because rapid phosphate can cause hypocalcemia, and keep it off the lactated Ringer's line: the potassium phosphate label says not to infuse it with calcium-containing fluids.`},
+        {t:`Replace phosphate with oral supplements over the next day, and recheck phosphate, calcium, potassium and magnesium.`, v:'partial', f:`Reasonable for milder deficits, but at 0.8 with breathing symptoms, oral replacement is too slow and often causes diarrhea. Use IV.`},
+        {t:`Do not replace phosphate, because routine replacement has not improved outcomes in DKA; recheck it in 4 hours.`, v:'wrong', f:`That's true of routine replacement, but this isn't routine. A level of 0.8 mg/dL with weakness and breathlessness is the indication to treat; the indication rests on physiology and expert consensus.`},
+        {t:`Replace phosphate intravenously as 30 mmol over 30 minutes, and recheck phosphate, calcium, potassium and magnesium.`, v:'wrong', f:`Right idea, unsafe rate. Thirty mmol over 30 minutes is 60 mmol/hour, four times the 15 mmol/hour central-line ceiling on the potassium phosphate label; infusions given over 1–3 hours and single doses of 50 mmol or more have caused cardiac arrest and death. Rapid phosphate also causes hypocalcemia and calcium-phosphate precipitation. Potassium phosphate also suits his potassium of 3.6; sodium phosphate is the salt to choose only when the potassium is 4 or higher.`}
       ],
       key: `<b>No routine phosphate</b> in DKA. <b>Replace it when it is severely low</b> with weakness or respiratory or cardiac compromise; the published threshold differs between sources (1.0 mmol/L in the 2024 consensus, about 1.0 mg/dL elsewhere). <b>Infuse slowly</b>, keep it away from calcium-containing fluids, and watch calcium, potassium, and magnesium.`,
       refs: [`Hyperglycemic crises consensus report 2024`, `Potassium phosphates injection prescribing information (FDA)`, `Sodium phosphates injection prescribing information (FDA)`, `Lactated Ringer's injection prescribing information (FDA)`, `Veauthier and Levy-Grau, Am Fam Physician 2024`, `Fisher and Kitabchi, J Clin Endocrinol Metab 1983 (randomized study of phosphate in DKA)`]
@@ -866,33 +941,42 @@ const CASES = [
     {
       time: `ICU day 2 (about 30 hours)`, domain: 'transitions',
       vitals: {hr:84, sbp:128, dbp:76, spo2:98, o2:`Room air`, rr:16, temp:36.8},
-      scene: `β-hydroxybutyrate is 0.3, pH 7.34, bicarbonate 20, glucose 158 mg/dL. The insulin infusion and dextrose are still running. He's eating and wants to know what happens with his diabetes medicines. His HbA1c is 8.4%.`,
-      question: `What's the discharge plan?`,
-      hint: `Think about coming off the infusion, whether the SGLT2 inhibitor comes back, and what he needs to know before any future surgery.`,
+      scene: `The insulin infusion and dextrose are still running. He's eating and wants to know what happens with his diabetes medicines.`,
+      labs: [[`β-hydroxybutyrate`,`0.3 mmol/L`,''],[`Venous blood gas`,`pH 7.34, PCO₂ 38 mmHg`,''],[`Bicarbonate`,`20 mmol/L`,''],[`Glucose`,`158 mg/dL`,''],[`HbA1c`,`8.4%`,'']],
+      question: `Which of these belong in his plan for leaving the ICU and going home?`,
+      hint: `Think about coming off the infusion, each of his home diabetes medicines, and what he needs to know before any future surgery.`,
+      multi: true,
       options: [
-        {t:`Give basal insulin about 2 hours before stopping the infusion. Don't restart empagliflozin; discharge on basal-bolus insulin and check ketones for several days after the switch to subcutaneous insulin. Restart metformin once he is eating normally and his kidney function is confirmed stable. Send islet autoantibodies (GAD first) now, and check a C-peptide with a paired glucose no sooner than 2 weeks after the DKA and before any insulin is tapered, to look for unrecognized insulin deficiency. If an SGLT2 inhibitor is ever resumed, teach sick-day rules and the 3-day hold before surgery.`, v:'best', f:`The 2024 consensus does not routinely recommend starting or continuing an SGLT2 inhibitor after DKA. The ADA 2026 Standards go further: people who have had DKA should not be treated with SGLT inhibition. The label is more permissive (monitor for resolution of ketoacidosis before restarting). Any rechallenge is a specialist decision for a compelling heart or kidney indication, with ketone monitoring and sick-day rules. Ketoacidosis and glucosuria can last more than 6 days, and up to 2 weeks, after the last dose of an SGLT2 inhibitor. In an FDA review of 29 prolonged or relapsed cases, 7 relapsed when insulin was reduced or switched to the subcutaneous route. DKA on an SGLT2 inhibitor can unmask insulin deficiency, including latent autoimmune diabetes, but it also occurs in people without diabetes, so insulin deficiency is possible, not presumed. C-peptide isn't interpretable within 2 weeks of a hyperglycemic emergency, which is why it waits. Metformin did not cause this (lactate 1.3). It is held while food and fluid intake are restricted and can come back around discharge when kidney function is normal. FDA labeling advises withholding empagliflozin for at least 3 days, if possible, before surgery or procedures associated with prolonged fasting (4 days for ertugliflozin); ADA 2026 and the 2026 AHA/ACC perioperative guideline say 3–4 days.`},
-        {t:`Restart empagliflozin at discharge, since the DKA was triggered by surgery.`, v:'wrong', f:`Surgery was the trigger, but the drug made the DKA possible, and he's still recovering. Routine restart isn't recommended.`},
-        {t:`Stop the infusion now and start basal insulin at bedtime.`, v:'wrong', f:`IV insulin stops working within minutes, while basal insulin takes hours to start. Without overlap, ketoacidosis can recur. Give basal insulin about 2 hours before stopping the infusion (the 2024 consensus says at least 1–2 hours; ADA 2026 says 2–4 hours after DKA).`},
-        {t:`Never use any SGLT2 inhibitor again, and look no further.`, v:'partial', f:`Avoiding the class matches the ADA 2026 Standards; other guidance allows a specialist-led risk discussion when a clear trigger existed and there is a strong heart or kidney indication. The miss here is not checking for insulin deficiency, which would change his whole regimen.`}
+        {t:`Basal insulin given about 2 hours before the infusion stops`, ok:true, f:`IV insulin stops working within minutes, while basal insulin takes hours to start, so the two have to overlap. Give basal insulin about 2 hours before stopping the infusion (at least 1–2 hours in the 2024 consensus; 2 hours in the ADA 2027 Standards).`},
+        {t:`Infusion stopped now, with the first basal insulin dose at bedtime`, ok:false, f:`Without overlap, ketoacidosis can recur in the hours before the basal insulin starts working. Give basal insulin about 2 hours before stopping the infusion.`},
+        {t:`Empagliflozin not restarted; discharge on basal-bolus insulin`, ok:true, f:`The 2024 consensus does not routinely recommend starting or continuing an SGLT2 inhibitor after DKA. The ADA 2027 Standards go further: SGLT2 inhibitors should not be initiated in people with a history of DKA. The label is more permissive (monitor for resolution of ketoacidosis before restarting). Other guidance allows a specialist-led risk discussion when a clear trigger existed and there is a strong heart or kidney indication, with ketone monitoring and sick-day rules. Ketoacidosis and glucosuria can last more than 6 days, and up to 2 weeks, after the last dose of an SGLT2 inhibitor. In an FDA review of 29 prolonged or relapsed cases, 7 relapsed when insulin was reduced or switched to the subcutaneous route, so check ketones for several days after the switch.`},
+        {t:`Empagliflozin restarted at discharge, since surgery was the trigger`, ok:false, f:`Surgery was the trigger, but the drug made the DKA possible, and he's still recovering. Routine restart isn't recommended.`},
+        {t:`Islet autoantibodies sent now, with a C-peptide planned for 2 weeks or later`, ok:true, f:`DKA on an SGLT2 inhibitor can unmask insulin deficiency, including latent autoimmune diabetes, but it also occurs in people without diabetes, so insulin deficiency is possible, not presumed. Send islet autoantibodies (GAD first) now. Check a C-peptide with a paired glucose no sooner than 2 weeks after the DKA and before any insulin is tapered; it isn't interpretable within 2 weeks of a hyperglycemic emergency.`},
+        {t:`Sick-day rules taught and ketone-testing supplies sent home with him`, ok:true, f:`The consensus asks for structured education before discharge: insulin technique, glucose and ketone testing, sick-day advice and when to call. After an SGLT2 inhibitor, ketoacidosis can relapse for days, so he needs a way to check.`},
+        {t:`Metformin restarted once he is eating and his kidney function is stable`, ok:true, f:`Metformin did not cause this (lactate 1.3). It is held while food and fluid intake are restricted and can come back around discharge when kidney function is normal.`},
+        {t:`Advice that an SGLT2 inhibitor only needs to be skipped on the morning of surgery`, ok:false, f:`FDA labeling advises withholding empagliflozin for at least 3 days, if possible, before surgery or procedures associated with prolonged fasting (4 days for ertugliflozin). The ADA 2027 Standards keep the 3-day hold (4 days for ertugliflozin) while noting a move toward individualizing it, and the 2026 AHA/ACC perioperative guideline says 3–4 days.`}
       ],
-      key: `<b>Overlap basal insulin by about 2 hours</b> before stopping the infusion (at least 1–2 hours in the 2024 consensus; 2–4 hours after DKA in ADA 2026). <b>Don't routinely restart the SGLT2 inhibitor</b> after DKA, and look for insulin deficiency. If an SGLT2 inhibitor is used again: <b>sick-day rules and a 3-day hold before surgery</b>.`,
-      refs: [`Hyperglycemic crises consensus report 2024`, `ADA Standards of Care 2026, section 9 (pharmacologic treatment)`, `ADA Standards of Care 2026, section 16 (diabetes care in the hospital)`, `ADA/EASD type 1 diabetes consensus report 2026 (Holt et al., Diabetes Care)`, `Woronow et al., Endocr Pract 2024 (prolonged SGLT2 inhibitor ketoacidosis)`, `Jardiance (empagliflozin) prescribing information: temporary interruption for surgery`]
+      key: `<b>Overlap basal insulin with the infusion by about 2 hours.</b> <b>Do not restart the SGLT2 inhibitor</b> after DKA; send him home on insulin with <b>ketone testing and sick-day rules</b>. Look for insulin deficiency with antibodies now and a C-peptide later. Metformin can come back once he is eating and his kidneys are stable.`,
+      refs: [`Hyperglycemic crises consensus report 2024`, `ADA Standards of Care 2027, section 6 (glycemic goals, hypoglycemia, and hyperglycemic crises)`, `ADA Standards of Care 2027, section 16 (diabetes care in the hospital)`, `ADA/EASD type 1 diabetes consensus report 2026 (Holt et al., Diabetes Care)`, `Woronow et al., Endocr Pract 2024 (prolonged SGLT2 inhibitor ketoacidosis)`, `Jardiance (empagliflozin) prescribing information: temporary interruption for surgery`]
     }
   ]
 },
 {
-  id: 'gib', bed: 4, updated: '2026-12-09',
-  title: `Cirrhosis, massive hematemesis, and banding that doesn't hold`,
-  oneLiner: `58-year-old man, 80 kg, with alcohol-related cirrhosis (Child-Pugh C, 10 points at his last clinic visit) and diuretic-controlled ascites, with no prior bleeding. Vomiting large volumes of bright red blood for the past hour.`,
+  id: 'gib', bed: 4, updated: '2026-12-18',
+  title: `Cirrhosis and vomiting blood`,
+  oneLiner: `58-year-old man, 80 kg, with alcohol-related cirrhosis (Child-Pugh C, 10 points at his last clinic visit) and diuretic-controlled ascites, with no prior bleeding. Vomiting large volumes of bright red blood for the past hour. His last drink was the evening before admission.`,
   focus: `Refractory variceal bleeding`,
   discussion: [
     `When does the restrictive transfusion threshold not apply?`,
     `He is Child-Pugh C with 10 points. If banding had worked, would he have qualified for pre-emptive TIPS, and what would that have changed?`,
     `Stent or balloon: which does your hospital have, and who places it at 2 a.m.?`,
-    `How do you talk with him about transplant and alcohol on day 4?`
+    `How do you talk with him about transplant and alcohol on day 4?`,
+    `When should withdrawal monitoring have started for him, and what would you have used instead of CIWA-Ar while he was intubated?`
   ],
   uncertain: [
     `Hemoglobin targets during active, massive bleeding`,
+    `Massive transfusion protocols in variceal bleeding: the only direct data are one confounded retrospective study, and plasma may raise portal pressure`,
+    `Withdrawal scales and benzodiazepine strategy in cirrhosis: CIWA-Ar is not validated in severe liver disease or critical illness, and guidelines differ on preventive dosing`,
     `Stent versus balloon tamponade where both are available`,
     `Timing of TIPS beyond the 72-hour window`,
     `Strength of evidence for alcohol-use medications in cirrhosis`,
@@ -908,7 +992,7 @@ const CASES = [
     `Rifaximin during an acute episode and after emergency TIPS`,
     `When to stop vasoactive drugs after TIPS`,
     `Baclofen versus acamprosate in cirrhosis`,
-    `Naltrexone in decompensated cirrhosis`,
+    `Naltrexone across stages of cirrhosis: no randomized trial in decompensated disease`,
     `Doppler surveillance schedule after TIPS`
   ],
   steps: [
@@ -920,13 +1004,13 @@ const CASES = [
       question: `What's your resuscitation plan?`,
       hint: `He's actively hemorrhaging. What does an early hemoglobin tell you during acute blood loss?`,
       options: [
-        {t:`Intubate for airway protection, transfuse red cells now guided by his hemodynamics and ongoing loss rather than the hemoglobin, and aim for about 7–8 g/dL once bleeding is controlled. Don't give FFP to correct the INR. If bleeding continues, recheck platelets and fibrinogen and replace them with low-volume products rather than plasma.`, v:'best', f:`Hemoglobin lags behind acute blood loss, so 8.6 doesn't mean he's safe. The restrictive threshold is for stable patients: the trial behind it excluded massive exsanguinating bleeding, and its survival benefit was in Child-Pugh A and B (hazard ratio 0.30), not Child-Pugh C (1.04). Massive ongoing bleeding with shock is the exception. Ongoing hematemesis plus encephalopathy means a high aspiration risk, so secure the airway before endoscopy (guideline advice on observational evidence; extubate as soon as it is safe). In cirrhosis, the INR doesn't measure bleeding risk well, and FFP volume raises portal pressure. His platelets (54) and fibrinogen (140) are just above the expert thresholds used during active bleeding (platelets above 50, fibrinogen above 100–120 mg/dL), so nothing is replaced yet.`},
-        {t:`Hold transfusion, because his hemoglobin is above 7.`, v:'wrong', f:`The restrictive threshold applies once bleeding is controlled and the patient is stable. With a MAP of 55, a lactate of 4.1, and ongoing hematemesis, he needs blood now.`, c:`His MAP falls to 48 and he becomes unresponsive while you wait for the next hemoglobin.`},
-        {t:`Give 4 units of FFP and a platelet transfusion to correct the INR and platelets before endoscopy.`, v:'wrong', f:`Correcting the INR with FFP doesn't reduce bleeding in cirrhosis and adds volume that raises portal pressure. Routine platelet correction isn't recommended either.`},
-        {t:`Activate the massive transfusion protocol and target a hemoglobin of 10 to stay ahead.`, v:'partial', f:`Activating the protocol is reasonable at this rate of loss, but tell the blood bank what you want from it: red cells for volume and oxygen delivery, with platelets and fibrinogen replaced by measured levels or viscoelastic testing. Fixed plasma ratios come from trauma, are untested in variceal bleeding, and add portal pressure. And don't overshoot: in the transfusion trial the liberal arm (transfuse below 9, target 9–11 g/dL) had higher portal pressure and more rebleeding than the restrictive arm (transfuse below 7, target 7–9).`}
+        {t:`Intubate him, and transfuse 4 units of FFP and a unit of platelets before endoscopy.`, v:'wrong', f:`Correcting the INR with FFP doesn't reduce bleeding in cirrhosis and adds volume that raises portal pressure. Routine platelet correction isn't recommended either.`},
+        {t:`Intubate him, and activate the massive transfusion protocol.`, v:'partial', f:`Activating the protocol is reasonable at this rate of loss, but tell the blood bank what you want from it: red cells for volume and oxygen delivery, with platelets and fibrinogen replaced by measured levels or viscoelastic testing. Fixed plasma ratios come from trauma, are untested in variceal bleeding, and add portal pressure. Once bleeding is controlled, don't overshoot: in the transfusion trial the liberal arm (transfuse below 9, target 9–11 g/dL) had higher portal pressure and more rebleeding than the restrictive arm (transfuse below 7, target 7–9).`},
+        {t:`Intubate him, and transfuse packed red cells now.`, v:'best', f:`Transfuse red cells now, guided by his hemodynamics and ongoing loss rather than the hemoglobin, and aim for about 7–8 g/dL once bleeding is controlled. Hemoglobin lags behind acute blood loss, so 8.6 doesn't mean he's safe. The restrictive threshold is for stable patients: the trial behind it excluded massive exsanguinating bleeding, and its survival benefit was in Child-Pugh A and B (hazard ratio 0.30), not Child-Pugh C (1.04). Massive ongoing bleeding with shock is the exception. Ongoing hematemesis plus encephalopathy means a high aspiration risk, so secure the airway before endoscopy (guideline advice on observational evidence; extubate as soon as it is safe). In cirrhosis, the INR doesn't measure bleeding risk well, and FFP volume raises portal pressure, so don't give FFP to correct it. His platelets (54) and fibrinogen (140) are just above the expert thresholds used during active bleeding (platelets above 50, fibrinogen above 100–120 mg/dL), so nothing is replaced yet. If bleeding continues, recheck them and replace them with low-volume products rather than plasma.`},
+        {t:`Intubate him, and hold transfusion because his hemoglobin is above 7.`, v:'wrong', f:`The restrictive threshold applies once bleeding is controlled and the patient is stable. With a MAP of 55, a lactate of 4.1, and ongoing hematemesis, he needs blood now.`, c:`His MAP falls to 48 and he becomes unresponsive while you wait for the next hemoglobin.`},
       ],
       key: `In <b>active variceal hemorrhage</b>, transfuse by hemodynamics and ongoing loss, then switch to a <b>restrictive target of about 7–8 g/dL</b>. <b>Intubate</b> for ongoing hematemesis or encephalopathy. <b>No FFP</b> to chase the INR. Replace <b>platelets and fibrinogen</b> by measured levels during uncontrolled bleeding; the thresholds are expert opinion.`,
-      refs: [`Baveno VII (de Franchis et al., J Hepatol 2022) and Baveno VIII (Baveno VIII Faculty, J Hepatol 2026;85(5):993–1018)`, `Villanueva et al., NEJM 2013`, `ESGE variceal hemorrhage guideline 2022`, `AASLD portal hypertension and varices guidance (Kaplan et al., Hepatology 2024)`, `AASLD guidance on ACLF and critically ill patients with cirrhosis (Karvellas et al., Hepatology 2024)`]
+      refs: [`Baveno VII (de Franchis et al., J Hepatol 2022) and Baveno VIII (Baveno VIII Faculty, J Hepatol 2026;85(5):993–1018)`, `Villanueva et al., NEJM 2013`, `ESGE variceal hemorrhage guideline 2022`, `AASLD portal hypertension and varices guidance (Kaplan et al., Hepatology 2024)`, `AASLD guidance on ACLF and critically ill patients with cirrhosis (Karvellas et al., Hepatology 2024)`, `Kim et al., J Clin Med 2024 (massive transfusion protocol in variceal bleeding)`, `Rautou et al., Clin Gastroenterol Hepatol 2023 (bleeding and thrombosis in cirrhosis)`]
     },
     {
       time: `30 minutes`, domain: 'hepatology',
@@ -935,13 +1019,13 @@ const CASES = [
       question: `Which medications should be running before endoscopy?`,
       hint: `Lower the portal pressure, prevent infection, and help the endoscopist see.`,
       options: [
-        {t:`Octreotide (50 mcg bolus, then 50 mcg/h), ceftriaxone 1 g IV, erythromycin 250 mg IV 30–120 minutes before endoscopy if the QTc allows, a PPI until the source is known, and lactulose for his grade 2 encephalopathy (by enema now, or by nasogastric tube once the endoscopy is done).`, v:'best', f:`A vasoactive drug and the antibiotic are ordered on arrival, in parallel with resuscitation; they don't wait for the airway, the blood, or the endoscopist. The vasoactive drug continues for 2–5 days if he doesn't get a TIPS. Antibiotic prophylaxis is recommended by every major guideline: pooled trials, mostly small and old, show fewer infections, less rebleeding, and lower mortality (relative risk 0.79). Give ceftriaxone 1 g every 24 hours and keep it short: AASLD says up to 5 days and allows stopping once bleeding is controlled with no infection, and ACG 2026 suggests 2–3 days. Erythromycin before endoscopy clears blood from the stomach and improves the view. ESGE gives it a strong recommendation; Baveno VII says it should be considered, ACG makes a conditional recommendation, and the Cochrane review rates the evidence low certainty. Lactulose treats the encephalopathy he already has (ACG 2026, strong recommendation); this is treatment of an existing episode, not prophylaxis.`},
-        {t:`Tranexamic acid 1 g IV plus octreotide.`, v:'wrong', f:`HALT-IT tested a high-dose 24-hour regimen (1 g, then 3 g over 24 hours): it didn't reduce death from GI bleeding (4% vs 4%) and it increased venous thromboembolism (0.8% vs 0.4%). The excess looked larger with liver disease, but that was an exploratory subgroup of 16 events. A 2024 trial in Child-Pugh B and C cirrhosis found less treatment failure at 5 days (6.3% vs 13.3%) with no survival difference. It isn't recommended.`},
-        {t:`Octreotide and a PPI; hold antibiotics, since he has no fever.`, v:'partial', f:`Antibiotic prophylaxis is recommended for everyone with cirrhosis and GI bleeding, fever or not. Erythromycin would also help the endoscopist.`},
-        {t:`Propranolol to lower portal pressure, plus a PPI.`, v:'wrong', f:`Nonselective beta-blockers prevent future bleeds in stable patients. In acute hemorrhage with shock, they blunt the heart-rate response and lower blood pressure, so hold them.`}
+        {t:`Octreotide, ceftriaxone, and erythromycin before endoscopy.`, v:'best', f:`Octreotide 50 mcg bolus, then 50 mcg/h; ceftriaxone 1 g IV; erythromycin 250 mg IV 30–120 minutes before endoscopy if the QTc allows (his is 440 ms). Also a PPI until the source is known, and lactulose for his grade 2 encephalopathy, by enema now or by nasogastric tube once the endoscopy is done. A vasoactive drug and the antibiotic are ordered on arrival, in parallel with resuscitation; they don't wait for the airway, the blood, or the endoscopist. The vasoactive drug continues for 2–5 days if he doesn't get a TIPS. Antibiotic prophylaxis is recommended by every major guideline: pooled trials, mostly small and old, show fewer infections, less rebleeding, and lower mortality (relative risk 0.79). Give ceftriaxone 1 g every 24 hours and keep it short: AASLD says up to 5 days and allows stopping once bleeding is controlled with no infection, and ACG 2026 suggests 2–3 days. Erythromycin before endoscopy clears blood from the stomach and improves the view. ESGE gives it a strong recommendation; Baveno VII says it should be considered, ACG makes a conditional recommendation, and the Cochrane review rates the evidence low certainty. Lactulose treats the encephalopathy he already has (ACG 2026, strong recommendation); this is treatment of an existing episode, not prophylaxis. One more order belongs here: his last drink was the evening before admission, so start alcohol withdrawal monitoring now and give IV thiamine (dose per local protocol). A CIWA-Ar score depends on his answers, so while he is intubated go by objective signs: heart rate, blood pressure, tremor, sweating and agitation.`},
+        {t:`Octreotide, ceftriaxone, and tranexamic acid before endoscopy.`, v:'wrong', f:`The octreotide and ceftriaxone are right; the fault is tranexamic acid in place of erythromycin. HALT-IT tested a high-dose 24-hour regimen (1 g, then 3 g over 24 hours): it didn't reduce death from GI bleeding (4% vs 4%) and it increased venous thromboembolism (0.8% vs 0.4%). The excess looked larger with liver disease, but that was an exploratory subgroup of 16 events. A 2024 trial in Child-Pugh B and C cirrhosis found less treatment failure at 5 days (6.3% vs 13.3%) with no survival difference. It isn't recommended.`},
+        {t:`Octreotide and erythromycin before endoscopy, with antibiotics only if he becomes febrile.`, v:'partial', f:`Antibiotic prophylaxis is recommended for everyone with cirrhosis and GI bleeding, fever or not.`},
+        {t:`Propranolol, ceftriaxone, and erythromycin before endoscopy.`, v:'wrong', f:`The fault is the beta-blocker in place of a vasoactive drug. Nonselective beta-blockers prevent future bleeds in stable patients. In acute hemorrhage with shock, they blunt the heart-rate response and lower blood pressure, so hold them. He still needs octreotide to lower the portal pressure.`},
       ],
-      key: `Order on arrival, before endoscopy: a <b>vasoactive drug</b>, <b>ceftriaxone</b> (a short course), <b>erythromycin 250 mg IV</b> (check the QTc), a PPI until the source is known, and <b>lactulose</b> for encephalopathy already present. <b>No tranexamic acid.</b>`,
-      refs: [`Baveno VII (de Franchis et al., J Hepatol 2022)`, `ESGE variceal hemorrhage guideline 2022: erythromycin`, `HALT-IT (Lancet 2020)`, `AASLD portal hypertension and varices guidance (Kaplan et al., Hepatology 2024)`, `Prosty et al., JAMA Intern Med 2025 (antibiotic prophylaxis meta-analysis)`, `ACG guideline: preventive care in cirrhosis (Tapper et al., 2026)`, `Kumar et al., Hepatology 2024 (tranexamic acid in cirrhosis)`, `ACG guideline: hepatic encephalopathy (Bajaj et al., 2026)`]
+      key: `Order on arrival, before endoscopy: a <b>vasoactive drug</b>, <b>ceftriaxone</b> (a short course), <b>erythromycin 250 mg IV</b> (check the QTc), a PPI until the source is known, and <b>lactulose</b> for encephalopathy already present. <b>No tranexamic acid.</b> His last drink was yesterday evening: start <b>withdrawal monitoring by objective signs</b> and give <b>IV thiamine</b>.`,
+      refs: [`Baveno VII (de Franchis et al., J Hepatol 2022)`, `ESGE variceal hemorrhage guideline 2022: erythromycin`, `HALT-IT (Lancet 2020)`, `AASLD portal hypertension and varices guidance (Kaplan et al., Hepatology 2024)`, `Prosty et al., JAMA Intern Med 2025 (antibiotic prophylaxis meta-analysis)`, `ACG guideline: preventive care in cirrhosis (Tapper et al., 2026)`, `Kumar et al., Hepatology 2024 (tranexamic acid in cirrhosis)`, `ACG guideline: hepatic encephalopathy (Bajaj et al., 2026)`, `ASAM alcohol withdrawal management guideline (Alvanzo et al., 2020)`, `Ratner et al., Hepatol Commun 2024 (alcohol withdrawal in alcohol-associated liver disease)`]
     },
     {
       time: `2 hours`, domain: 'hepatology',
@@ -953,10 +1037,10 @@ const CASES = [
       question: `Endoscopic therapy has failed. What next?`,
       hint: `You need something to stop the bleeding now, and a definitive treatment within hours.`,
       options: [
-        {t:`Bridge with balloon tamponade, or a covered esophageal stent where one is available and someone can place it, and call IR for TIPS now.`, v:'best', f:`Baveno VII recommends balloon tamponade or a self-expanding metal stent as a bridge to covered TIPS and prefers the stent; AASLD says covered stents where available, or balloon tamponade. The stent built for varices isn't sold in the United States and other esophageal stents are off-label there, so in most US hospitals the bridge is a balloon. The preference for stents rests on one 28-patient trial: better bleeding control (85% vs 47%), fewer serious adverse events (15% vs 47%, not statistically significant), and no difference in 6-week survival. Balloon tamponade should be limited to about 24 hours because of pressure necrosis, perforation, and aspiration, and it needs a secured airway, which he has. Check futility before you call: a MELD above 30, a lactate above 12 mmol/L, or a Child-Pugh score above 13 predicts death in almost everyone, and AASLD advises against TIPS there unless it bridges to transplant. His MELD is about 20, his lactate 5.2, and his Child-Pugh score 11, so he qualifies. Even so, 6-week mortality after TIPS for uncontrolled bleeding is 27–55%. The bridge is not the treatment: in a 2025 randomized trial, TIPS gave better 6-week survival than a stent alone (90% vs 47.6%). While the bridge goes in, replace what he has lost: platelets for a count of 41, and cryoprecipitate or fibrinogen concentrate for a fibrinogen of 96 (expert thresholds: platelets above 50, fibrinogen above 100–120 mg/dL; none is validated). Still no plasma to chase the INR.`},
-        {t:`Repeat endoscopy and banding tomorrow morning.`, v:'wrong', f:`He's bleeding now, on a vasopressor, with 6 units in. Bleeding that persists despite drugs and endoscopy needs rescue therapy tonight.`},
-        {t:`Double the octreotide and add a vasopressin infusion.`, v:'wrong', f:`More vasoactive drug won't control a spurting varix that has failed banding, and high-dose vasopressin carries ischemic risk. Mechanical control and TIPS are the answer.`},
-        {t:`Emergency surgical portosystemic shunt.`, v:'wrong', f:`Emergency surgical shunts carry very high mortality in Child-Pugh C cirrhosis and have been replaced by TIPS.`}
+        {t:`Place a tamponade balloon as a bridge, and call interventional radiology now for TIPS.`, v:'best', f:`Endoscopy has failed, so the next call is to interventional radiology. The balloon only buys the hours it takes to get the shunt in. Baveno VII recommends balloon tamponade or a self-expanding metal stent as a bridge to covered TIPS and prefers the stent; AASLD says covered stents where available, or balloon tamponade. The stent built for varices isn't sold in the United States and other esophageal stents are off-label there, so in most US hospitals the bridge is a balloon. The preference for stents rests on one 28-patient trial: better bleeding control (85% vs 47%), fewer serious adverse events (15% vs 47%, not statistically significant), and no difference in 6-week survival. Balloon tamponade should be limited to about 24 hours because of pressure necrosis, perforation, and aspiration, and it needs a secured airway, which he has. Check futility before you call: a MELD above 30, a lactate above 12 mmol/L, or a Child-Pugh score above 13 predicts death in almost everyone, and AASLD advises against TIPS there unless it bridges to transplant. His MELD is about 20, his lactate 5.2, and his Child-Pugh score 11, so he qualifies. Even so, 6-week mortality after TIPS for uncontrolled bleeding is 27–55%. The bridge is not the treatment: in a 2025 randomized trial, TIPS gave better 6-week survival than a stent alone (90% vs 47.6%). While the bridge goes in, replace what he has lost: platelets for a count of 41, and cryoprecipitate or fibrinogen concentrate for a fibrinogen of 96 (expert thresholds: platelets above 50, fibrinogen above 100–120 mg/dL; none is validated). Still no plasma to chase the INR.`},
+        {t:`Continue octreotide and transfusion overnight, and repeat endoscopy with banding in the morning.`, v:'wrong', f:`He's bleeding now, on a vasopressor, with 6 units in. Bleeding that persists despite drugs and endoscopy needs rescue therapy tonight.`},
+        {t:`Double the octreotide and add a vasopressin infusion, and repeat endoscopy if bleeding continues.`, v:'wrong', f:`More vasoactive drug won't control a spurting varix that has failed banding, and high-dose vasopressin carries ischemic risk. Mechanical control and TIPS are the answer.`},
+        {t:`Place a tamponade balloon as a bridge, and call surgery now for an emergency portosystemic shunt.`, v:'wrong', f:`The bridge is right; the destination is not. Emergency surgical shunts carry very high mortality in Child-Pugh C cirrhosis and have been replaced by TIPS.`},
       ],
       key: `<b>Refractory variceal bleeding</b>: bridge with <b>balloon tamponade (about 24 hours at most) or a covered esophageal stent</b> where available, <b>check futility</b> (MELD above 30, lactate above 12, Child-Pugh above 13), then <b>TIPS</b>, which AASLD calls “salvage” for uncontrolled bleeding and “rescue” for early rebleeding. In patients whose bleeding is controlled endoscopically and who are Child-Pugh C 10–13, or Child-Pugh B above 7 with active bleeding at endoscopy, <b>pre-emptive TIPS within 72 hours</b> (ideally within 24) is recommended.`,
       refs: [`Baveno VII (de Franchis et al., J Hepatol 2022) and Baveno VIII (Baveno VIII Faculty, J Hepatol 2026;85(5):993–1018)`, `Escorsell et al., Hepatology 2016 (stent vs balloon)`, `García-Pagán et al., NEJM 2010 (early TIPS)`, `AASLD portal hypertension and varices guidance (Kaplan et al., Hepatology 2024)`, `AASLD guidance on TIPS for variceal hemorrhage (Lee et al., Hepatology 2024)`, `Singh et al., Liver Int 2025 (TIPSEMS-VB: TIPS vs stent)`, `Al-Obaid et al., Dig Dis Sci 2022 (variceal bleeding beyond banding)`]
@@ -964,34 +1048,60 @@ const CASES = [
     {
       time: `Day 2 (about 12 hours after TIPS)`, domain: 'hepatology',
       vitals: {hr:92, sbp:108, dbp:62, spo2:97, o2:`2 L nasal cannula`, rr:18, temp:37.0},
-      scene: `A covered TIPS went in overnight, bringing the portosystemic gradient from 22 to 10 mmHg, and the bleeding stopped. The tamponade balloon was deflated and removed once the shunt was open, octreotide was stopped, and he was extubated this morning. Now he's confused and drowsy again, with asterixis. There's no new bleeding.`,
+      scene: `A covered TIPS went in overnight, bringing the portosystemic gradient from 22 to 10 mmHg, and the bleeding stopped. The tamponade balloon was deflated and removed once the shunt was open, octreotide was stopped, and he was extubated this morning. Now he's confused and drowsy again. He has asterixis but no tremor, sweating or hallucinations. There's no new bleeding.`,
       labs: [[`Hemoglobin`,`8.0 g/dL`,'low'],[`Sodium`,`133 mmol/L`,'low'],[`Potassium`,`3.2 mmol/L`,'low'],[`Glucose`,`112 mg/dL`,''],[`WBC`,`9.8 ×10⁹/L`,''],[`Bilirubin`,`3.6 mg/dL (was 2.8)`,'high'],[`INR`,`2.4`,'high'],[`AST`,`142 U/L`,'high'],[`ALT`,`88 U/L`,'high'],[`Creatinine`,`1.0 mg/dL`,''],[`Ammonia`,`98 µmol/L`,'high']],
-      question: `How do you manage his encephalopathy?`,
-      hint: `The TIPS diverts portal blood around the liver. Treat the encephalopathy and look for other precipitants.`,
+      question: `What do you do now?`,
+      hint: `The shunt sends portal blood past the liver. Treat that, and look for everything else that could be clouding him.`,
+      multi: true,
       options: [
-        {t:`Lactulose titrated to 2–3 soft stools a day plus rifaximin, correct the potassium, look for precipitants (infection, including a diagnostic tap of his ascites; residual sedation; constipation; hypoglycemia; hyponatremia; alcohol withdrawal), trend bilirubin, INR, and liver enzymes for post-TIPS liver failure, and give IV thiamine. Keep protein intake normal.`, v:'best', f:`Encephalopathy is common after TIPS because the shunt bypasses the liver. Lactulose is first-line (ACG 2026, strong recommendation). This is his second episode this admission, which is the point at which rifaximin 550 mg twice daily is added to prevent recurrence (hazard ratio 0.42 in the pivotal trial, where 91% were also on lactulose). Adding it during the acute episode is a conditional, low-certainty suggestion in ACG 2026, and AASLD's critical-care guidance calls its acute role unclear. Low potassium increases ammonia production in the kidney. Confusion after TIPS is not always shunt encephalopathy. Post-TIPS liver failure shows up as a bilirubin and INR that keep rising, and it carries new encephalopathy in about half and death within 90 days in about 60%. His bilirubin has risen from 2.8 to 3.6; a modest early rise is common after TIPS, so trend it rather than act on one value. He was drinking until admission, so withdrawal and Wernicke encephalopathy are on the list too; thiamine is safe and should not wait for a diagnosis. Don't restrict protein: malnutrition worsens outcomes in cirrhosis.`},
-        {t:`Restrict dietary protein to 0.5 g/kg/day.`, v:'wrong', f:`Protein restriction is outdated and harmful in cirrhosis, where muscle wasting is common. Aim for about 1.2–1.5 g/kg/day (96–120 g/day at 80 kg).`},
-        {t:`Trend ammonia every 6 hours to guide the lactulose dose.`, v:'wrong', f:`Don't use serial ammonia levels to guide treatment (ACG 2026 suggests against it, on very low-certainty evidence). A normal level should make you question the diagnosis, but a high one doesn't set the dose. Titrate lactulose to stool output and mental status.`},
-        {t:`Lactulose alone, and order an urgent TIPS revision to narrow the shunt.`, v:'partial', f:`Lactulose is right. Narrowing the shunt is reserved for encephalopathy that persists despite lactulose plus rifaximin, which happens in about 3–7% of patients after TIPS; it isn't the first move on day 2.`}
+        {t:`Lactulose, titrated to 2–3 soft stools a day`, ok:true, f:`Encephalopathy is common after TIPS because the shunt bypasses the liver. Lactulose is first-line (ACG 2026, strong recommendation); titrate it to stool output and mental status.`},
+        {t:`Rifaximin added to the lactulose`, ok:true, f:`This is his second episode this admission, which is the point at which rifaximin 550 mg twice daily is added to prevent recurrence (hazard ratio 0.42 in the pivotal trial, where 91% were also on lactulose). Adding it during the acute episode is a conditional, low-certainty suggestion in ACG 2026, and AASLD's critical-care guidance calls its acute role unclear.`},
+        {t:`Potassium replaced`, ok:true, f:`His potassium is 3.2. Low potassium increases ammonia production in the kidney.`},
+        {t:`A search for precipitants, including a diagnostic tap of his ascites`, ok:true, f:`Confusion after TIPS is not always shunt encephalopathy. Look for infection (tap the ascites), residual sedation, constipation, hypoglycemia and hyponatremia.`},
+        {t:`Bilirubin and INR rechecked for liver failure after TIPS`, ok:true, f:`Post-TIPS liver failure shows up as a bilirubin and INR that keep rising, and it carries new encephalopathy in about half and death within 90 days in about 60%. His bilirubin has risen from 2.8 to 3.6; a modest early rise is common after TIPS, so trend it with the INR and liver enzymes rather than act on one value.`},
+        {t:`IV thiamine, and an assessment for alcohol withdrawal`, ok:true, f:`His last drink was the evening before admission. Withdrawal symptoms begin 6–24 hours after the last drink and delirium appears at about 72–96 hours, so on Day 2 he is inside the window, and sedation on Day 1 may have hidden the early signs. Encephalopathy tends to be quiet, with asterixis; withdrawal brings tremor, sweating, a fast pulse and hallucinations. He has the first pattern, but the two can coexist. A CIWA-Ar score depends on his answers and is unreliable while he is confused, so go by objective signs. Thiamine is safe and should not wait for a diagnosis.`},
+        {t:`Dietary protein restricted to 0.5 g/kg/day`, ok:false, f:`Protein restriction is outdated and harmful in cirrhosis, where muscle wasting is common. Aim for about 1.2–1.5 g/kg/day (96–120 g/day at 80 kg).`},
+        {t:`Ammonia trended every 6 hours to set the lactulose dose`, ok:false, f:`Don't use serial ammonia levels to guide treatment (ACG 2026 suggests against it, on very low-certainty evidence). A normal level should make you question the diagnosis, but a high one doesn't set the dose. Titrate lactulose to stool output and mental status.`},
+        {t:`An urgent TIPS revision today to narrow the shunt`, ok:false, f:`Narrowing the shunt is reserved for encephalopathy that persists despite lactulose plus rifaximin, which happens in about 3–7% of patients after TIPS; it isn't the first move on day 2.`}
       ],
-      key: `<b>Encephalopathy after TIPS</b>: lactulose to 2–3 stools a day, add rifaximin, correct low potassium, and look for precipitants, including <b>post-TIPS liver failure</b> and <b>alcohol withdrawal</b>; give <b>thiamine</b>. <b>Don't restrict protein</b>, and don't chase ammonia levels.`,
-      refs: [`AASLD/EASL hepatic encephalopathy guideline (Vilstrup et al., Hepatology 2014)`, `ACG Clinical Guideline: Hepatic Encephalopathy (Bajaj et al., 2026)`, `Bass et al., NEJM 2010 (rifaximin to prevent recurrence)`, `Bureau et al., Ann Intern Med 2021 (rifaximin started before elective TIPS; background only)`, `AASLD guidance on TIPS for variceal hemorrhage (Lee et al., Hepatology 2024)`, `Mukund et al., Dig Dis Sci 2024 (post-TIPS liver failure)`, `ASAM alcohol withdrawal management guideline 2020`]
+      key: `<b>Confusion after TIPS</b>: lactulose to 2–3 stools a day, rifaximin, potassium, and <b>a search for other causes</b> (infection, sedatives, <b>liver failure after TIPS</b>, <b>alcohol withdrawal</b>, thiamine deficiency). <b>Don't restrict protein</b>, chase ammonia levels or rush to narrow the shunt.`,
+      refs: [`AASLD/EASL hepatic encephalopathy guideline (Vilstrup et al., Hepatology 2014)`, `ACG Clinical Guideline: Hepatic Encephalopathy (Bajaj et al., 2026)`, `Bass et al., NEJM 2010 (rifaximin to prevent recurrence)`, `Bureau et al., Ann Intern Med 2021 (rifaximin started before elective TIPS; background only)`, `AASLD guidance on TIPS for variceal hemorrhage (Lee et al., Hepatology 2024)`, `Mukund et al., Dig Dis Sci 2024 (post-TIPS liver failure)`, `ASAM alcohol withdrawal management guideline (Alvanzo et al., 2020)`, `Ratner et al., Hepatol Commun 2024 (alcohol withdrawal in alcohol-associated liver disease)`, `Brothers and Bach, JAMA Intern Med 2020 (alcohol withdrawal in medically ill inpatients)`]
     },
     {
-      time: `Day 4`, domain: 'transitions',
+      time: `Day 4`, domain: 'hepatology',
       vitals: {hr:84, sbp:112, dbp:66, spo2:97, o2:`Room air`, rr:16, temp:36.8},
-      scene: `He's oriented, eating, and taking lactulose and rifaximin. His MELD-Na is 24 (MELD 3.0 23). His last drink was the day before admission. He says he wants to stop drinking.`,
+      scene: `He's oriented, eating, and taking lactulose and rifaximin. His MELD-Na is 24 (MELD 3.0 23).`,
       labs: [[`Bilirubin`,`4.2 mg/dL`,'high'],[`INR`,`2.2`,'high'],[`Creatinine`,`1.0 mg/dL`,''],[`Sodium`,`133 mmol/L`,'low'],[`Albumin`,`2.6 g/dL`,'low']],
-      question: `What's the plan for preventing rebleeding and for the longer term?`,
-      hint: `Think about what the TIPS already does, and which alcohol-use medications are safe in decompensated cirrhosis.`,
+      question: `What is the plan for preventing rebleeding and for the longer term of his liver disease?`,
+      hint: `Think about what the TIPS already does, and what a MELD-Na of 24 means.`,
       options: [
-        {t:`With a covered TIPS that brought the portosystemic gradient below 12 mmHg (his is 10), he doesn't need a beta-blocker or a banding program to prevent rebleeding. Schedule Doppler ultrasound of the shunt at about 1 week, then at 3 and 6 months and every 6 months after that, refer for transplant evaluation, and treat the alcohol use disorder with counseling plus acamprosate, dosed by kidney function (baclofen is the alternative once his encephalopathy has stayed controlled).`, v:'best', f:`Once a covered TIPS has lowered the gradient below 12 mmHg, beta-blockers and banding aren't needed to prevent rebleeding; keeping the gradient there is the priority. If it stays at 12 or above, add a beta-blocker. With decompensated cirrhosis and a MELD-Na of 24 (MELD 3.0 of 23, the score US allocation now uses), he needs transplant referral. Acamprosate isn't metabolized by the liver. Its label covers Child-Pugh A and B and has no Child-Pugh C data, and it needs a creatinine clearance above 30 mL/min: 666 mg three times daily, or 333 mg three times daily at 30–50. Baclofen is the only one tested in a cirrhosis trial, but that trial excluded encephalopathy and baclofen can cloud mentation, so it is a poor fit days after an overt episode. Naltrexone is avoided in decompensated cirrhosis and disulfiram is contraindicated in cirrhosis.`},
-        {t:`Start carvedilol and schedule repeat banding every 2–4 weeks, as for any variceal bleed.`, v:'wrong', f:`That's standard rebleeding prevention without a TIPS. With a gradient under 12 mmHg after TIPS it isn't needed, and the beta-blocker adds hypotension risk.`},
-        {t:`Start naltrexone for the alcohol use disorder.`, v:'wrong', f:`Naltrexone is avoided in decompensated cirrhosis (ACG 2024). The reason is not proven liver toxicity at 50 mg: the boxed warning was removed, and the enzyme rises behind it occurred at about 300 mg/day. It is that exposure rises about 5-fold in compensated and 10-fold in decompensated cirrhosis and that almost no safety data exist in decompensated disease. Acamprosate is the safer choice for him.`},
-        {t:`Refer for transplant only after 6 months of documented abstinence.`, v:'partial', f:`A fixed 6-month rule is no longer a universal requirement, and referral itself starts the assessment, support, and planning. Refer now and treat the alcohol use disorder in parallel.`}
+        {t:`No beta-blocker or banding; Doppler ultrasound of the shunt at about 1 week; refer for transplant evaluation now.`, v:'best', f:`Once a covered TIPS has lowered the portosystemic gradient below 12 mmHg (his is 10), beta-blockers and banding aren't needed to prevent rebleeding; keeping the gradient there is the priority. Schedule Doppler ultrasound of the shunt at about 1 week, then at 3 and 6 months and every 6 months after that. If the gradient stays at 12 or above, add a beta-blocker. With decompensated cirrhosis and a MELD-Na of 24 (MELD 3.0 of 23, the score US allocation now uses), he needs transplant referral.`},
+        {t:`Carvedilol and banding every 2–4 weeks; no shunt imaging unless he rebleeds; refer for transplant evaluation now.`, v:'wrong', f:`That's standard rebleeding prevention without a TIPS. With a gradient under 12 mmHg after TIPS it isn't needed, and the beta-blocker adds hypotension risk. Without shunt imaging, a narrowing shunt would only be found when he rebleeds.`},
+        {t:`Carvedilol without banding; Doppler ultrasound of the shunt at about 1 week; refer for transplant evaluation now.`, v:'wrong', f:`A beta-blocker is not required once a covered TIPS has brought the gradient below 12 mmHg, and his is 10. It would add a risk of low blood pressure without a benefit. If the gradient had stayed at 12 or above, adding one would be reasonable.`},
+        {t:`No beta-blocker or banding; Doppler ultrasound of the shunt at about 1 week; refer for transplant after 6 months of abstinence.`, v:'partial', f:`A fixed 6-month rule is no longer a universal requirement, and referral itself starts the assessment, support, and planning. Refer now and treat the alcohol use disorder in parallel.`}
       ],
-      key: `After TIPS for variceal bleeding: if the gradient is <b>under 12 mmHg</b>, <b>Doppler surveillance</b> (first study at about 1 week) replaces beta-blockers and banding; refer for <b>transplant evaluation</b>; treat alcohol use disorder with counseling plus <b>acamprosate dosed by kidney function</b>, keep baclofen for patients whose encephalopathy is controlled, and avoid naltrexone and disulfiram in decompensated disease.`,
-      refs: [`Baveno VII (de Franchis et al., J Hepatol 2022) and Baveno VIII (Baveno VIII Faculty, J Hepatol 2026;85(5):993–1018)`, `AASLD practice guidance on alcohol-associated liver diseases (Crabb et al., Hepatology 2020)`, `ACG Clinical Guideline: Alcohol-Associated Liver Disease (Jophlin et al., 2024)`, `AASLD/AST guideline on liver transplant candidate evaluation (Dove et al., Hepatology 2026)`, `AASLD guidance on TIPS for variceal hemorrhage (Lee et al., Hepatology 2024)`, `Yeo et al., Aliment Pharmacol Ther 2026 (baclofen vs acamprosate in cirrhosis)`, `Acamprosate prescribing information: renal dosing`]
+      key: `After TIPS for variceal bleeding: if the gradient is <b>under 12 mmHg</b>, <b>Doppler surveillance</b> (first study at about 1 week) replaces beta-blockers and banding. <b>Refer for transplant evaluation now</b>; a fixed 6 months of abstinence is not required before referral.`,
+      refs: [`Baveno VII (de Franchis et al., J Hepatol 2022) and Baveno VIII (Baveno VIII Faculty, J Hepatol 2026;85(5):993–1018)`, `AASLD/AST guideline on liver transplant candidate evaluation (Dove et al., Hepatology 2026)`, `AASLD guidance on TIPS for variceal hemorrhage (Lee et al., Hepatology 2024)`]
+    },
+    {
+      time: `Day 4, later`, domain: 'transitions',
+      vitals: {hr:84, sbp:112, dbp:66, spo2:97, o2:`Room air`, rr:16, temp:36.8},
+      scene: `He says he wants to stop drinking. His last drink was the evening before admission, about 4 days ago. He is oriented, with no tremor, sweating or hallucinations. He last had fentanyl while intubated, about 3 days ago. Creatinine is 1.0 mg/dL.`,
+      question: `How do you manage his alcohol use, in hospital and at discharge?`,
+      hint: `Two questions: is he past the risk of withdrawal, and which medicines suit a liver this sick?`,
+      multi: true,
+      options: [
+        {t:`Symptom-triggered withdrawal monitoring continued through about day 5`, ok:true, f:`Withdrawal starts 6–24 hours after the last drink, seizures peak at about 24 hours, and delirium appears at about 72–96 hours and lasts 2–3 days. Monitoring should have started on arrival; he is now near the end of the window with no signs, and severe withdrawal starting more than a week after the last drink would be highly unusual. CIWA-Ar needs the patient's own answers, is not validated in severe liver disease, and cannot be scored in an intubated or encephalopathic patient, so on Days 1 and 2 objective signs were the only guide.`},
+        {t:`Lorazepam in small doses only if objective withdrawal signs appear`, ok:true, f:`Benzodiazepines remain the treatment for withdrawal, used cautiously in liver disease because they can bring on encephalopathy (ACG 2024, strong recommendation). Lorazepam and oxazepam do not depend on oxidative liver metabolism and are preferred when liver function is poor. Treat withdrawal and encephalopathy together if both are present. Dose per local protocol.`},
+        {t:`Scheduled chlordiazepoxide as prophylaxis until discharge`, ok:false, f:`He has no withdrawal signs four days after his last drink and had overt encephalopathy two days ago. Chlordiazepoxide is long-acting, is cleared by the liver and accumulates. Liver guidance favors symptom-triggered dosing with a short-acting agent over scheduled dosing. (General withdrawal guidance does allow preventive benzodiazepines for patients at high risk; in significant liver disease it prefers agents with less hepatic metabolism.)`},
+        {t:`Acamprosate, dosed by kidney function, with counseling and addiction follow-up`, ok:true, f:`Acamprosate isn't metabolized by the liver. Its label covers Child-Pugh A and B and has no Child-Pugh C data, and it needs a creatinine clearance above 30 mL/min: 666 mg three times daily, or 333 mg three times daily at 30–50. With a creatinine of 1.0 his estimated clearance is above 50, so the full dose applies. Baclofen is the only one tested in a cirrhosis trial, but that trial excluded encephalopathy and baclofen can cloud mentation, so it is a poor fit days after an overt episode; it is the alternative once his encephalopathy has stayed controlled.`},
+        {t:`Naltrexone 50 mg daily, started today`, ok:false, f:`How much to hesitate depends on how sick the liver is. In compensated cirrhosis naltrexone is a reasonable choice (ACG 2024, conditional), and observational cohorts are reassuring. In decompensated cirrhosis no society guideline recommends it: drug exposure rises about 5-fold in compensated and 10-fold in decompensated cirrhosis, and safety data are sparse. He is Child-Pugh C with encephalopathy this week. It is not proven liver toxicity at 50 mg that holds you back: the boxed warning was removed, and the enzyme rises behind it came at about 300 mg/day. There is a second reason today: the label asks for 7–10 opioid-free days, and he had fentanyl 3 days ago.`},
+        {t:`Disulfiram, started today`, ok:false, f:`Disulfiram is hepatotoxic and should not be used at any stage of alcohol-associated liver disease.`},
+        {t:`Alcohol treatment deferred until his hepatology follow-up visit`, ok:false, f:`Treatment starts now and runs alongside the transplant referral; transplant guidance asks for addiction treatment in parallel, not first. He is asking for help today.`},
+        {t:`Thiamine continued`, ok:true, f:`Withdrawal guidance gives thiamine for 3–5 days, and decompensated liver disease is a reason to give it parenterally at first. Dose per local protocol.`}
+      ],
+      key: `<b>Alcohol withdrawal monitoring starts on arrival</b> and runs about 5 days; <b>CIWA-Ar is unreliable</b> in intubated or encephalopathic patients, and lorazepam is for objective signs only. Before discharge: <b>counseling plus acamprosate</b>. Hesitation about naltrexone should <b>scale with the liver disease</b>: reasonable when compensated, avoided when decompensated. <b>No disulfiram.</b>`,
+      refs: [`ASAM alcohol withdrawal management guideline (Alvanzo et al., 2020)`, `ACG Clinical Guideline: Alcohol-Associated Liver Disease (Jophlin et al., 2024)`, `AASLD practice guidance on alcohol-associated liver diseases (Crabb et al., Hepatology 2020)`, `Ratner et al., Hepatol Commun 2024 (alcohol withdrawal in alcohol-associated liver disease)`, `Brothers and Bach, JAMA Intern Med 2020 (alcohol withdrawal in medically ill inpatients)`, `Louvet et al., Liver Int 2022 (French liver and alcohol society guidelines)`, `Naltrexone prescribing information (FDA)`, `Acamprosate prescribing information: renal dosing`, `Ayyala et al., Hepatol Commun 2022 (hepatic safety of naltrexone)`, `Yeo et al., Aliment Pharmacol Ther 2026 (baclofen vs acamprosate in cirrhosis)`, `AASLD/AST guideline on liver transplant candidate evaluation (Dove et al., Hepatology 2026)`, `British Association for Psychopharmacology guidelines (Sinclair et al., J Psychopharmacol 2026)`]
     }
   ]
 }
@@ -1031,7 +1141,8 @@ const state = {view:'board', caseId:null, progress:{}};
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function getCase(id){ return CASES.find(c => c.id === id); }
 function newProgress(c){
-  return {at:0, solved:{}, tried:{}, first:{}, revealed:{}, hint:{}, explainAll:{}, done:false,
+  // sel/score are for select-all-that-apply steps: the ticked items, and how many were classified correctly.
+  return {at:0, solved:{}, tried:{}, first:{}, revealed:{}, hint:{}, explainAll:{}, sel:{}, score:{}, done:false,
           order: c.steps.map(s => shuffle(s.options.map((_, i) => i)))};
 }
 function mapOf(v){ return Math.round((v.sbp + 2 * v.dbp) / 3); }
@@ -1103,7 +1214,6 @@ function boardHTML(){
       <div class="bed-body">
         <h3><span class="sr-only">Bed ${c.bed}: </span>${c.title}</h3>
         <p class="bed-line">${c.oneLiner}</p>
-        <p class="bed-focus">${c.focus}</p>
         ${c.updated ? `<p class="bed-updated">Last updated <time datetime="${c.updated}">${fmtDate(c.updated)}</time></p>` : ''}
       </div>
       <div class="mini-mon" role="img" aria-label="Arrival vitals: heart rate ${v.hr}, blood pressure ${v.sbp} over ${v.dbp}, oxygen saturation ${v.spo2} percent">
@@ -1172,7 +1282,7 @@ function timelineHTML(c, p){
     const unlocked = i === 0 || !!p.solved[i - 1];
     const cur = p.at === i;
     const cls = [p.solved[i] ? 'is-solved' : '', cur ? 'is-current' : '', unlocked ? '' : 'is-locked'].join(' ').trim();
-    const sub = p.solved[i] ? (p.first[i] ? 'Right first time' : 'Solved') : (cur ? 'Now' : '');
+    const sub = p.solved[i] ? (p.first[i] ? 'Right first time' : s.multi ? `${p.score[i]} of ${s.options.length} items` : 'Solved') : (cur ? 'Now' : '');
     return `<li class="${cls}"><button data-goto="${i}" ${unlocked ? '' : 'disabled'} ${cur ? 'aria-current="step"' : ''}><span class="dot"></span><span class="tl-time">${s.time}</span><span class="tl-sub">${sub}</span></button></li>`;
   });
   if (p.done){
@@ -1182,27 +1292,181 @@ function timelineHTML(c, p){
   return `<nav class="timeline" aria-label="Case timeline"><ol>${items.join('')}</ol></nav>`;
 }
 
-function stepHTML(c, p, si){
-  const s = c.steps[si], solved = !!p.solved[si], tried = p.tried[si] || [], order = p.order[si];
-  const opts = order.map((oi, di) => {
-    const o = s.options[oi], t = tried.includes(oi), show = t || (solved && p.explainAll[si]);
-    const V = VERDICT[o.v];
-    return `<div class="opt ${show ? 'v-' + o.v : ''}">
-      <button class="opt-btn" data-oi="${oi}" ${solved || t ? 'disabled' : ''}><span class="opt-letter" aria-hidden="true">${LETTERS[di]}</span><span class="opt-text"><span class="sr-only">Option ${LETTERS[di]}: </span>${o.t}</span></button>
-      ${show ? `<div class="opt-fb" id="fb-${si}-${oi}" tabindex="-1"><p class="verdict"><span aria-hidden="true">${V.icon}</span> ${V.label}</p><p>${o.f}</p>${o.c ? `<p class="conseq"><b>At the bedside:</b> ${o.c}</p>` : ''}</div>` : ''}
+// Generated figures. vent2 is a schematic ventilator screen drawn from the Bed 2 faculty
+// drawing specification (December 2026); it is not a recorded tracing.
+function vent2Series(){
+  const Ti = 0.44, GAP = 0.15;
+  const breaths = [{t:0.4, k:'single'}, {t:2.2, k:'first'}, {t:2.79, k:'second'}, {t:4.8, k:'single'}, {t:6.6, k:'first'}, {t:7.19, k:'second'}];
+  const ramp = x => Math.min(1, Math.max(0, x));
+  const pts = [];
+  for (let i = 0; i <= 2500; i++){
+    const t = i * 0.004;
+    let P = 14, F = 0, V = 0;
+    let b = -1; breaths.forEach((x, j) => { if (x.t <= t) b = j; });
+    const nextB = breaths.find(x => x.t > t);
+    if (b >= 0){
+      const B = breaths[b], ti = t - B.t;
+      const V0 = B.k === 'second' ? 420 : 0;
+      if (ti < Ti){                                  // inspiration: square flow of 60 L/min (1 mL per ms)
+        const u = ti / Ti;
+        F = 60; V = V0 + 1000 * ti;
+        P = B.k === 'second' ? 11 + 10 * ramp(ti / 0.04) + 26 * Math.pow(u, 1.5)
+                             : 12 + 8 * ramp(ti / 0.04) + 12 * Math.pow(u, 1.8);
+      } else if (B.k === 'first' && ti < Ti + GAP){  // too-short gap: he is still inhaling
+        const g = ti - Ti;
+        F = -12.57 * Math.sin(Math.PI * g / GAP);
+        V = 440 - 10 * (1 - Math.cos(Math.PI * g / GAP));
+        P = 11 + 21 * Math.exp(-g / 0.02);
+      } else {                                       // exhalation, reaching zero before the next trigger
+        const stacked = B.k === 'second', Vend = stacked ? 860 : 440, T = stacked ? 1.4 : 1.2, Ppk = stacked ? 47 : 32;
+        const te = ti - Ti, x = Math.min(1, te / T);
+        V = Vend * Math.pow(1 - x, 2.5);
+        F = -(2.5 * Vend / T) * Math.pow(1 - x, 1.5) * 0.06;
+        P = 14 + (Ppk - 14) * Math.exp(-te / 0.06);
+      }
+    }
+    if (nextB && nextB.k !== 'second' && nextB.t - t <= 0.1){ // trigger dip to 12
+      P = 14 - 2 * Math.sin(Math.PI / 2 * (1 - (nextB.t - t) / 0.1));
+    }
+    pts.push([t, P, F, V]);
+  }
+  return pts;
+}
+
+const FIGURES = {
+  vent2: {
+    alt: `Ventilator screen showing pressure, flow and volume waveforms over 10 seconds.`,
+    altAnswer: `Ventilator screen showing pressure, flow and volume waveforms over 10 seconds, with five numbered callouts on the first stacked pair of breaths.`,
+    head: [`VC-AC`, `VT set 440 mL`, `Rate set 26`, `PEEP 14`, `FiO₂ 0.7`, `Flow 60 L/min, square`, `Rate measured 34`, [`Exhaled VT 860 mL`, 'alarm']],
+    callouts: [
+      `Trigger dip: pressure falls below PEEP just before the breath, so he started this breath.`,
+      `The second breath starts 0.15 s after the first ends, with almost no exhalation in between.`,
+      `Volume climbs to 860 mL, about 12 mL/kg of predicted weight.`,
+      `The highest peak pressure is on the stacked breath.`,
+      `A large exhalation follows the stacked pair.`
+    ],
+    note: `This is a schematic drawn for this case, not a recorded tracing. The volume trace is drawn as continuously integrated flow so that the stacking is visible; some ventilators reset the volume trace with each breath and would show two 440 mL breaths instead.`,
+    draw(answer){
+      const W = 1000, L = 112, R = 18, X = t => L + (W - L - R) * t / 10;
+      const panels = [
+        {key:1, name:'Pressure', unit:'cmH₂O', lo:0, hi:60, ticks:[0, 20, 40, 60], top:12, h:150, color:'#FFD54A'},
+        {key:2, name:'Flow', unit:'L/min', lo:-100, hi:80, ticks:[-100, -50, 0, 50], top:182, h:150, color:'#4FD1C5'},
+        {key:3, name:'Volume', unit:'mL', lo:0, hi:1000, ticks:[0, 500, 1000], top:352, h:130, color:'#B79CFF'}
+      ];
+      const Y = (pn, v) => pn.top + pn.h * (1 - (v - pn.lo) / (pn.hi - pn.lo));
+      const pts = vent2Series();
+      let svg = `<svg viewBox="0 0 ${W} 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="system-ui,sans-serif">`;
+      if (answer) [[2.1, 3.28], [6.5, 7.68]].forEach(([a, b]) => {
+        svg += `<rect x="${X(a)}" y="8" width="${X(b) - X(a)}" height="478" fill="#ffffff" fill-opacity="0.06" rx="4"/>`;
+      });
+      panels.forEach(pn => {
+        for (let s = 0; s <= 10; s++) svg += `<line x1="${X(s)}" x2="${X(s)}" y1="${pn.top}" y2="${pn.top + pn.h}" stroke="#1C3136" stroke-width="1"/>`;
+        pn.ticks.forEach(v => {
+          svg += `<line x1="${L}" x2="${W - R}" y1="${Y(pn, v)}" y2="${Y(pn, v)}" stroke="#1C3136" stroke-width="1"/>`;
+          svg += `<text x="${L - 8}" y="${Y(pn, v) + 4}" text-anchor="end" font-size="12" fill="#8399A0">${v}</text>`;
+        });
+        svg += `<text x="4" y="${pn.top + 14}" font-size="13" font-weight="600" fill="${pn.color}">${pn.name}</text>`;
+        svg += `<text x="4" y="${pn.top + 30}" font-size="11.5" fill="#8399A0">${pn.unit}</text>`;
+        if (pn.key === 2) svg += `<line x1="${L}" x2="${W - R}" y1="${Y(pn, 0)}" y2="${Y(pn, 0)}" stroke="#8399A0" stroke-width="1"/>`;
+        if (pn.key === 1){
+          svg += `<line x1="${L}" x2="${W - R}" y1="${Y(pn, 14)}" y2="${Y(pn, 14)}" stroke="#DCE5E7" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="5 4"/>`;
+          svg += `<text x="${W - R - 4}" y="${Y(pn, 14) - 5}" text-anchor="end" font-size="11.5" fill="#8399A0">PEEP 14</text>`;
+        }
+        const d = pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)} ${Y(pn, p[pn.key]).toFixed(1)}`).join('');
+        svg += `<path d="${d}" fill="none" stroke="${pn.color}" stroke-width="2" stroke-linejoin="round"/>`;
+      });
+      for (let s = 0; s <= 10; s += 1) svg += `<text x="${X(s)}" y="502" text-anchor="middle" font-size="12" fill="#8399A0">${s}${s === 10 ? ' s' : ''}</text>`;
+      if (answer){
+        const [P, F, V] = panels;
+        const marks = [
+          [1, X(2.2), Y(P, 12), X(1.78), Y(P, 30)],
+          [2, X(2.71), Y(F, -12), X(2.71), Y(F, -55)],
+          [3, X(3.23), Y(V, 860), X(3.75), Y(V, 900)],
+          [4, X(3.23), Y(P, 47), X(3.72), Y(P, 54)],
+          [5, X(3.24), Y(F, -92), X(3.8), Y(F, -78)]
+        ];
+        marks.forEach(([n, x1, y1, x2, y2]) => {
+          svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#FFFFFF" stroke-width="1.5"/>`;
+          svg += `<circle cx="${x1}" cy="${y1}" r="3.5" fill="#FFFFFF"/>`;
+          svg += `<circle cx="${x2}" cy="${y2}" r="12" fill="#FFFFFF"/><text x="${x2}" y="${y2 + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#061012">${n}</text>`;
+        });
+      }
+      return svg + `</svg>`;
+    }
+  }
+};
+
+function figureHTML(s, solved){
+  if (!s.figure) return '';
+  const F = FIGURES[s.figure], ans = solved && F.callouts;
+  const legend = ans ? `<ol class="fig-callouts">${F.callouts.map(t => `<li>${t}</li>`).join('')}</ol>` : '';
+  const note = ans && F.note ? `<p class="fig-note">${F.note}</p>` : '';
+  return `<figure class="fig">
+      ${F.head ? `<div class="fig-head">${F.head.map(h => Array.isArray(h) ? `<span class="fig-alarm">${h[0]}</span>` : `<span>${h}</span>`).join('')}</div>` : ''}
+      <div class="fig-img" role="img" aria-label="${ans ? F.altAnswer : F.alt}">${F.draw(!!ans)}</div>
+      ${legend}${note}
+    </figure>`;
+}
+
+// Options laid out as a table: a header row of column names, then one button per row.
+function optInner(s, o, letter){
+  if (!s.table) return `<span class="opt-text"><span class="sr-only">Option ${letter}: </span>${o.t}</span>`;
+  return `<span class="opt-cells"><span class="sr-only">Option ${letter}: </span>${o.cells.map((c, i) =>
+    `<span class="cell"><span class="sr-only">${s.table[i]}: </span>${c}</span>`).join('')}</span>`;
+}
+
+function multiHTML(c, p, si){
+  const s = c.steps[si], solved = !!p.solved[si], order = p.order[si], sel = p.sel[si] || [];
+  if (!solved){
+    const items = order.map(oi => `<label class="mopt"><input type="checkbox" data-mi="${oi}" ${sel.includes(oi) ? 'checked' : ''}><span class="opt-text">${s.options[oi].t}</span></label>`).join('');
+    return `<p class="multi-note">Select all that apply.</p>
+      <fieldset class="multi"><legend class="sr-only">${s.question}</legend>${items}</fieldset>
+      <div class="next-row"><button class="btn" data-act="submit">Check my answers</button></div>`;
+  }
+  const n = s.options.length, k = p.score[si];
+  const banner = k === n
+    ? `<p class="multi-result is-best" id="mres-${si}" tabindex="-1"><span aria-hidden="true">✓</span> Best answer: you classified every item correctly.</p>`
+    : `<p class="multi-result" id="mres-${si}" tabindex="-1">You classified <b>${k} of ${n}</b> items correctly. Each item is marked below.</p>`;
+  const items = order.map(oi => {
+    const o = s.options[oi], picked = sel.includes(oi), right = picked === o.ok;
+    return `<div class="mopt-res ${o.ok ? 'is-yes' : 'is-no'} ${right ? 'is-right' : 'is-wrong'}">
+      <p class="mopt-head"><span class="mopt-mark" aria-hidden="true">${o.ok ? '✓' : '✕'}</span><span class="opt-text">${o.t}</span></p>
+      <p class="mopt-verdict">${o.ok ? 'Belongs' : "Doesn't belong"}. ${picked ? 'You selected it' : 'You left it out'}: <b>${right ? 'right' : 'wrong'}</b>.</p>
+      <p>${o.f}</p>
     </div>`;
   }).join('');
-  const wrongTries = tried.filter(oi => s.options[oi].v !== 'best').length;
-  const aux = solved ? '' : `<div class="step-aux">
-      ${p.hint[si] ? '' : `<button class="btn-quiet" data-act="hint">Show a hint</button>`}
-      ${wrongTries > 0 ? `<button class="link-btn" data-act="reveal">Show me the answer</button>` : ''}
-      <span class="answer-tip">Keys A to D also choose an answer.</span>
-    </div>`;
-  const hint = p.hint[si] ? `<p class="hint"><b>Hint.</b> ${s.hint}</p>` : '';
+  return banner + `<div class="mopt-list">${items}</div>`;
+}
+
+function stepHTML(c, p, si){
+  const s = c.steps[si], solved = !!p.solved[si], tried = p.tried[si] || [], order = p.order[si];
   const isLast = si === c.steps.length - 1;
-  const untried = s.options.some((o, oi) => !tried.includes(oi));
   const refs = s.refs && s.refs.length ? `<p class="refs">Sources: ${s.refs.join('; ')}</p>` : '';
+  const hint = p.hint[si] ? `<p class="hint"><b>Hint.</b> ${s.hint}</p>` : '';
   const ex = s.example ? `<div class="worked"><h4>${s.example.title}</h4>${s.example.intro ? `<p class="worked-intro">${s.example.intro}</p>` : ''}${findingsHTML(s.example.rows)}</div>` : '';
+  let body, aux, untried = false;
+  if (s.multi){
+    body = multiHTML(c, p, si);
+    aux = solved || p.hint[si] ? '' : `<div class="step-aux"><button class="btn-quiet" data-act="hint">Show a hint</button></div>`;
+  } else {
+    const opts = order.map((oi, di) => {
+      const o = s.options[oi], t = tried.includes(oi), show = t || (solved && p.explainAll[si]);
+      const V = VERDICT[o.v];
+      return `<div class="opt ${show ? 'v-' + o.v : ''}">
+        <button class="opt-btn" data-oi="${oi}" ${solved || t ? 'disabled' : ''}><span class="opt-letter" aria-hidden="true">${LETTERS[di]}</span>${optInner(s, o, LETTERS[di])}</button>
+        ${show ? `<div class="opt-fb" id="fb-${si}-${oi}" tabindex="-1"><p class="verdict"><span aria-hidden="true">${V.icon}</span> ${V.label}</p><p>${o.f}</p>${o.c ? `<p class="conseq"><b>At the bedside:</b> ${o.c}</p>` : ''}</div>` : ''}
+      </div>`;
+    }).join('');
+    const head = s.table ? `<div class="opt-table-head" aria-hidden="true"><span></span>${s.table.map(h => `<span>${h}</span>`).join('')}</div>` : '';
+    body = `<div class="options ${s.table ? 'is-table' : ''}" role="group" aria-labelledby="q-${si}">${head}${opts}</div>`;
+    const wrongTries = tried.filter(oi => s.options[oi].v !== 'best').length;
+    aux = solved ? '' : `<div class="step-aux">
+        ${p.hint[si] ? '' : `<button class="btn-quiet" data-act="hint">Show a hint</button>`}
+        ${wrongTries > 0 ? `<button class="link-btn" data-act="reveal">Show me the answer</button>` : ''}
+        <span class="answer-tip">Keys A to D also choose an answer.</span>
+      </div>`;
+    untried = s.options.some((o, oi) => !tried.includes(oi));
+  }
   const after = solved ? `<div class="keypoint"><h4>Key point</h4><p>${s.key}</p>${refs}</div>${ex}
       <div class="next-row">
         <button class="btn" data-act="next">${isLast ? 'Finish the case' : 'Next decision'}</button>
@@ -1214,8 +1478,9 @@ function stepHTML(c, p, si){
     ${s.labs ? labsHTML(s.labs) : ''}
     ${s.findings ? findingsHTML(s.findings) : ''}
     ${s.voice ? voiceHTML(s.voice) : ''}
+    ${figureHTML(s, solved)}
     <h3 class="question" id="q-${si}" tabindex="-1">${s.question}</h3>
-    <div class="options" role="group" aria-labelledby="q-${si}">${opts}</div>
+    ${body}
     ${aux}${hint}
     <div class="after">${after}</div>
   </article>`;
@@ -1248,6 +1513,7 @@ function summaryHTML(c, p){
   return `<section class="summary" aria-labelledby="sum-h">
     <h3 id="sum-h" tabindex="-1">Case complete</h3>
     <p class="score"><b>${f} of ${n}</b> decisions right on the first try.</p>
+    <p class="sum-focus"><b>What this case was about:</b> ${c.focus}</p>
     <p class="sum-msg">${msg}</p>
     ${domHTML}
     <h4>Key points from this patient</h4>
@@ -1525,8 +1791,22 @@ function init(){
     const fb = document.getElementById(`fb-${si}-${oi}`);
     if (fb){ fb.focus({preventScroll: true}); fb.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest'}); }
   }
+  // Select-all steps: score how many items were classified correctly (ticked if they belong, left blank if not).
+  function submitMulti(){
+    const c = getCase(state.caseId), p = state.progress[c.id], si = p.at, s = c.steps[si];
+    if (si === 'summary' || p.solved[si] || !s.multi) return;
+    const sel = p.sel[si] || (p.sel[si] = []);
+    const k = s.options.filter((o, oi) => sel.includes(oi) === o.ok).length;
+    p.score[si] = k;
+    p.solved[si] = true;
+    p.first[si] = k === s.options.length;
+    renderCase();
+    const r = document.getElementById(`mres-${si}`);
+    if (r){ r.focus({preventScroll: true}); r.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest'}); }
+  }
   function reveal(){
     const c = getCase(state.caseId), p = state.progress[c.id], si = p.at;
+    if (c.steps[si].multi) return;
     const best = c.steps[si].options.findIndex(o => o.v === 'best');
     p.revealed[si] = true;
     choose(best);
@@ -1555,17 +1835,27 @@ function init(){
     switch (b.dataset.act){
       case 'hint': p.hint[p.at] = true; renderCase(); break;
       case 'reveal': reveal(); break;
+      case 'submit': submitMulti(); break;
       case 'explain': p.explainAll[p.at] = true; renderCase(); break;
       case 'next': next(); break;
       case 'replay': state.progress[c.id] = newProgress(c); renderCase(); toCaseTop('#q-0'); break;
       case 'board': go('board'); window.scrollTo(0, 0); break;
     }
   });
+  // Ticking a box only records it; nothing is re-rendered, so focus stays put.
+  $('#view-case').addEventListener('change', e => {
+    const box = e.target.closest('input[data-mi]'); if (!box) return;
+    const p = state.progress[state.caseId], oi = +box.dataset.mi;
+    const sel = p.sel[p.at] || (p.sel[p.at] = []);
+    const i = sel.indexOf(oi);
+    if (box.checked && i < 0) sel.push(oi);
+    if (!box.checked && i >= 0) sel.splice(i, 1);
+  });
   document.addEventListener('keydown', e => {
     if (state.view !== 'case' || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest && e.target.closest('input, select, textarea')) return;
     const c = getCase(state.caseId), p = state.progress[c.id];
-    if (p.at === 'summary' || p.solved[p.at]) return;
+    if (p.at === 'summary' || p.solved[p.at] || c.steps[p.at].multi) return;
     const k = e.key.toLowerCase();
     let idx = 'abcd'.indexOf(k); if (idx < 0) idx = '1234'.indexOf(k);
     if (idx < 0 || k.length !== 1) return;
