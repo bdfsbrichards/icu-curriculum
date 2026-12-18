@@ -1,6 +1,6 @@
 # ICU Bedside Practice
 
-Interactive, case-based ICU practice for senior residents. Four fictional patients and 28 decisions, with an explanation for every option, the bedside consequences of wrong choices, sources for each key point, and a debrief at the end of each case.
+Interactive, case-based ICU practice for senior residents. Four fictional patients and 27 decisions, with an explanation for every option, the bedside consequences of wrong choices, sources for each key point, and a debrief at the end of each case.
 
 Also includes a step-by-step blood gas interpreter, ventilator and shock calculators, and a FAST HUGS BID rounds checklist.
 

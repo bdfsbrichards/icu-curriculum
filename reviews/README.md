@@ -11,5 +11,13 @@ The original OpenEvidence review outputs from December 9, 2026 were not saved. T
 | 2026-12-09 | OpenEvidence | Bed 3 (euglycemic DKA) | 4a8b139 | Restored the full resolution rule; fixed phosphate units and fluid line; added insulin/potassium plan, C-peptide timing, ADA 2026 SGLT2 position, metformin |
 | 2026-12-09 | OpenEvidence | Bed 4 (variceal bleed) | 9df58e2 | Added data needed to recompute Child-Pugh and MELD; made balloon tamponade the US bridge; added TIPS futility thresholds, lactulose and thiamine; corrected trial and medication wording |
 | 2026-12-09 | OpenEvidence (addendum) | Bed 1, decision 13 | 1abb2a1 | Rewrote the discharge medication restart plan with criteria, dates and owners; updated distractors, key point and sources |
+| 2026-12-18 | Faculty feedback, consolidated with the earlier OpenEvidence corrections | Bed 1, whole case (now 12 decisions) | see git log | Followed faculty direction: MAP target of at least 65; removed passive leg raise, VTI, CO₂ gap and troponin; deleted the 15-hour decision; rebuilt 14 hours around a diuretic challenge (dobutamine now a distractor); rebuilt Day 4 around an ICU-PAUSE handoff with a worked example; AF shown on the monitor at 8–14 hours; removed dobutamine from later infusions; labeled the isolate ESBL; balanced option lengths across all 12 decisions; updated the evidence-uncertain list |
 
-No faculty review has been recorded yet.
+The December 18 change file (`bed1-consolidated-corrections.docx`) holds the faculty feedback and the author's choices. It is kept privately, not in this public repo. Choices made by the case author when applying it:
+
+- 14 hours: the faculty's diuretic-first best answer was kept as built, even though it differs from the 2026 Surviving Sepsis guideline's suggestion of dobutamine. The guideline point appears only in the evidence-uncertain list.
+- All nine of the file's stated assumptions (A1–A9), including its scripted values, were accepted as written.
+- Day 4: the ICU-PAUSE note for this patient is shown to learners as a worked example.
+- Options for six decisions (15 min, 20 min, 3 h, 8 h, 10 h, 40 h) were rewritten for length by Claude Code under rule G1 and still need the author's review.
+
+Bed 1 has not yet had a full faculty review of the final text.
