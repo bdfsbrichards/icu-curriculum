@@ -26,3 +26,11 @@ All patients are fictional. This is for education and practice only, not for dec
 ## Editing
 
 The whole site is one self-contained file, `index.html`, with no build step or dependencies. Case content lives in the `CASES` array near the top of the script. When you change a case, update its `updated` date (YYYY-MM-DD) so the unit board shows when it was last revised. Edit, commit, and GitHub Pages updates within a minute or two.
+
+## Reviews
+
+Outside clinical reviews and the commits that applied them are logged in [`reviews/`](reviews/README.md).
+
+## License
+
+[CC BY-NC 4.0](LICENSE). You may share and adapt it with credit, for non-commercial use.
