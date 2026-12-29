@@ -15,6 +15,7 @@ The December 9, 2026 OpenEvidence review outputs are Word files kept privately b
 | 2026-12-18 | Faculty feedback, on top of the December 9 OpenEvidence corrections | Bed 2 (ARDS), 5 decisions | 042a8d2 | New title and ED course; blood gases unflagged with FiO2 shown; ICU arrival options as a table; generated ventilator screen at 4 hours with answer callouts; options shortened to a shared pattern; ECMO selection criteria added |
 | 2026-12-18 | Faculty feedback, on top of the December 9 OpenEvidence corrections | Bed 3 (euglycemic DKA), now 6 decisions | 042a8d2 | Medicine consult framing with bare diagnosis options; venous blood gases with PCO2; 20 minutes and ICU day 2 as select-all; new 30-minute select-all on lab monitoring; ADA 2027 citations |
 | 2026-12-18 | Faculty feedback, on top of the December 9 OpenEvidence corrections | Bed 4 (variceal bleed), now 6 decisions | 042a8d2 | New title; last drink in the patient line; parallel option sets; withdrawal monitoring and thiamine from 30 minutes; Day 2 as select-all; Day 4 split into rebleeding/transplant and a new select-all on alcohol withdrawal and alcohol use disorder |
+| 2026-12-28 | OpenEvidence | Bed 5 (fluids and access), 7 decisions | 57cfa5a | Applied a full revised case: uses the existing 22-gauge first; narrowed the catheter, connector and sheath flow claims; new 9-hour blood gas with an albumin-corrected gap; vasopressin, hydrocortisone and central access added at 9.5 hours; bicarbonate outcome no longer shows the blood pressure improving, and SODa-BIC and the pH-trigger bias are described; maintenance fluid moved to Day 4 with saline-free diluents, 20–25 mL/kg/day and a diuresis start rule; mesenteric ischemia considered; evidence-uncertain list grown from 6 to 13 items; facilitator notes on two discussion questions |
 
 The December 18 change file (`bed1-consolidated-corrections.docx`) holds the faculty feedback and the author's choices. It is kept privately, not in this public repo. Choices made by the case author when applying it:
 
@@ -42,3 +43,26 @@ Small changes made by Claude Code while applying the files, for the author to ch
 - High and low flags were removed only where the faculty asked: all Bed 2 blood gases, and the Bed 3 venous gases and presentation labs. Other lab flags remain.
 
 Beds 2–4 have not yet had a faculty review of the final text.
+
+Bed 5 and the Fluids and access learning module (added December 28, 2026) were built from a December 2026 revision of a fluids and access teaching chapter, kept privately by the case author. Neither has yet had a faculty review. The module has not yet had an OpenEvidence review.
+
+The December 28 Bed 5 review output (`icu-case-bed-5-revised (1).docx`) is a complete revised case with a change log, kept privately. Claude Code applied it as written, restored bold emphasis in the key points, and made two related changes outside the case: the calculator's "Bed 5's bicarbonate" example now uses the revised gas (HCO₃⁻ 7 rising to 10), and the maintenance calculator notes NICE's lower range of 20–25 mL/kg/day for older or frail patients and kidney or heart failure. Two discussion questions now carry facilitator notes, which the debrief shows on request.
+
+Items the review left for the case author to decide, with the author's choices (December 28):
+
+- The author accepted as written: vasopressin, hydrocortisone and central and arterial lines at 9.5 hours; every value the review invented or chose for illustration (listed below); and furosemide 40 mg IV.
+- Day 4 diuresis start rule: kept, but presented as "one practical approach", with a line telling learners to follow their own unit's criteria where they exist (explanation and key point).
+- Day 4 contrast CT: starting furosemide that evening stays the best answer. The explanation now adds that waiting for the morning creatinine is also reasonable.
+- NICE CG174 figures: still unverified. The NICE website refused automated access.
+
+The items as the review listed them:
+
+- Decision 1: Option B's consequence now has about 1 L, not 300 mL, given through the 22-gauge.
+- Decision 4: new gas values (pH 7.02, PaCO₂ 28, HCO₃⁻ 7, chloride 114, PaO₂ 95) and an added albumin of 2.8 g/dL.
+- Decision 5: vasopressin 0.03 units/min and hydrocortisone 50 mg every 6 hours added; the question and hint now cover blood pressure.
+- Decision 6: the ventilator rate example (30 to 34) and the post-dose gas (pH 7.21, PaCO₂ 26, HCO₃⁻ 10) are illustrative, not trial data.
+- Decision 7: invented values (CT angiogram result, lactate 1.2, bicarbonate 21, magnesium 1.6, no dialysis, 24 hours off vasopressors, capillary refill 2 seconds, no prior diuretic, urine output 130 mL/h after furosemide, Day 6 values).
+- Decision 7: the diuresis start rule combines criteria from several studies and hasn't been tested as a set; the stop rules and the 1 L per day target are teaching judgments.
+- Decision 7: furosemide 40 mg IV for fluid overload after septic shock is outside the label's named indications.
+- Decision 7: he has a contrast CT on the day furosemide starts. Some faculty would wait for the morning creatinine; decide whether to accept that answer.
+- Decision 7: the NICE CG174 figures, especially glucose 50–100 g/day, still need checking against the guideline itself.
