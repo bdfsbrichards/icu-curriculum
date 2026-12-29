@@ -125,7 +125,7 @@ main{padding:32px 0 56px}
 .timeline .is-current .dot{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 4px var(--accent-soft)}
 .timeline .is-locked button{opacity:.55}
 @media (max-width:860px){
-  .case-grid{grid-template-columns:1fr;gap:18px}
+  .case-grid{grid-template-columns:minmax(0,1fr);gap:18px}
   .timeline ol{display:flex;gap:20px;overflow-x:auto;padding-bottom:4px}
   .timeline ol::before{display:none}
   .timeline button{white-space:nowrap}
@@ -248,6 +248,9 @@ main{padding:32px 0 56px}
 .dom-num{text-align:right;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 .discuss{margin:10px 0 0;padding-left:20px;max-width:68ch}
 .discuss li{padding:4px 0;font-family:var(--read);font-size:16px;line-height:1.55}
+.fac{margin:4px 0 2px;font-family:var(--ui);font-size:14px;color:var(--ink-soft)}
+.fac summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.fac p{margin:4px 0 0;font-family:var(--read);font-size:15px;line-height:1.55}
 @media (max-width:560px){.takeaways li{grid-template-columns:1fr;gap:4px}}
 
 /* Calculators */
@@ -307,6 +310,61 @@ main{padding:32px 0 56px}
 .systems dd i{display:block;margin-top:3px;font-family:var(--read);color:var(--ink-soft)}
 @media (max-width:900px){.rounds{grid-template-columns:1fr}.systems div{grid-template-columns:1fr;gap:2px}}
 
+/* Learning modules */
+.mod-list{display:grid;gap:16px}
+.mod-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 28px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:22px 24px}
+.mod-card h3{margin:0 0 4px;font-size:19px;font-weight:650}
+.mod-card p{margin:0;color:var(--ink-soft);font-size:15px;max-width:70ch}
+.mod-card .mod-meta{margin-top:6px;font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--rule);margin-left:8px;vertical-align:2px;white-space:nowrap}
+.mod-goals{margin:10px 0 0;padding-left:20px;max-width:72ch;color:var(--ink-soft);font-size:15px}
+.mod-goals li{padding:2px 0}
+.lesson{max-width:720px}
+.lesson > h3{font-size:24px;line-height:1.25;font-weight:650;margin:0 0 12px}
+.lesson-body{font-family:var(--read);font-size:17px;line-height:1.65;max-width:68ch}
+.lesson-body p{margin:0 0 12px}
+.lesson-body h4{font-family:var(--ui);font-size:16px;font-weight:650;margin:24px 0 6px}
+.lesson-body ul,.lesson-body ol{margin:0 0 12px;padding-left:22px}
+.lesson-body li{margin:5px 0}
+.lesson-body .example{padding:12px 16px;border-radius:10px;background:var(--surface-2);font-size:16.5px}
+.check-q{margin-top:30px;padding-top:20px;border-top:1px solid var(--rule)}
+.check-label{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.03em}
+.check-q .question{margin-top:0}
+.calc-link{margin:4px 0 14px}
+.widget{margin:16px 0 20px;padding:16px 18px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);font-family:var(--ui);font-size:15px;line-height:1.5}
+.widget h5{margin:0 0 2px;font-size:15px;font-weight:650}
+.widget .w-note{margin:10px 0 0;font-size:13px;color:var(--ink-soft)}
+.flow{margin-top:12px}
+.flow-row{display:grid;grid-template-columns:84px minmax(0,1fr) 150px;gap:0 12px;align-items:center}
+.flow-row .f-name{font-weight:600;font-size:14px}
+.flow-track{position:relative;height:34px;display:flex;align-items:center}
+.flow-track::after{content:"";position:absolute;top:0;bottom:0;left:var(--ref);border-left:2px dashed var(--ink-soft);opacity:.7}
+.flow-bar{height:14px;border-radius:0 4px 4px 0;background:var(--accent)}
+.flow-row:hover .flow-bar{filter:brightness(1.15)}
+.flow-row .f-val{font-family:var(--num);font-size:16px;font-variant-numeric:tabular-nums}
+.flow-row .f-val small{display:block;font-family:var(--ui);font-size:12px;color:var(--ink-soft)}
+.flow-ref{display:grid;grid-template-columns:84px minmax(0,1fr) 150px;gap:0 12px;font-size:12.5px;color:var(--ink-soft)}
+.flow-ref span{grid-column:2;padding-left:var(--ref)}
+.comp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.comp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.comp > div{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--ground)}
+.comp .c-name{font-weight:650;font-size:14px}
+.comp .c-size{font-size:12.5px;color:var(--ink-soft)}
+.comp .c-ml{display:block;font-family:var(--num);font-size:26px;line-height:1.2;margin-top:6px;font-variant-numeric:tabular-nums}
+.comp .c-bar{display:block;height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden;margin-top:4px}
+.comp .c-bar span{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0}
+@media (max-width:560px){.comp{grid-template-columns:1fr}.flow-row,.flow-ref{grid-template-columns:64px minmax(0,1fr) 108px}}
+.table-wrap{overflow-x:auto;margin:12px 0 16px}
+.data-table{border-collapse:collapse;width:100%;font-family:var(--ui);font-size:14.5px;line-height:1.4}
+.data-table th,.data-table td{padding:7px 10px;border-top:1px solid var(--rule);text-align:left;vertical-align:top}
+.data-table thead th{border-top:0;font-size:13px;color:var(--ink-soft);font-weight:650}
+.data-table td.n{font-family:var(--num);font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-table .grp th{font-size:12.5px;color:var(--ink-soft);background:var(--surface-2)}
+.data-table .hl{background:var(--accent-soft)}
+.data-table .bad-row td{color:var(--bad)}
+@media (max-width:860px){.mod-card{grid-template-columns:1fr}}
+
 footer{border-top:1px solid var(--rule);padding:20px 0 32px;color:var(--ink-soft);font-size:13.5px}
 footer p{margin:0 0 6px;max-width:84ch}
 </style>
@@ -323,6 +381,7 @@ footer p{margin:0 0 6px;max-width:84ch}
     </div>
     <nav class="nav" aria-label="Sections">
       <button data-view="board" aria-current="page">Patients</button>
+      <button data-view="learn">Learn</button>
       <button data-view="tools">Calculators</button>
       <button data-view="rounds">Rounds checklist</button>
     </nav>
@@ -340,6 +399,8 @@ footer p{margin:0 0 6px;max-width:84ch}
   </section>
 
   <section id="view-case" hidden></section>
+
+  <section id="view-learn" hidden></section>
 
   <section id="view-tools" hidden>
     <div class="tools">
@@ -392,6 +453,29 @@ footer p{margin:0 0 6px;max-width:84ch}
         </div>
         <div id="hemo-out" aria-live="polite"></div>
       </section>
+
+      <section class="tool wide" id="tool-fluid" aria-labelledby="fluid-h">
+        <h2 id="fluid-h">Sodium, water, and bicarbonate</h2>
+        <p class="tool-intro">Total body water, maintenance fluid, the expected sodium change from 1 L of a fluid (Adrogué–Madias), the free-water deficit, and a bicarbonate deficit range. Every formula here is a starting estimate. Recheck the sodium or the gas, and adjust.</p>
+        <div class="examples"><span>Load an example:</span>
+          <button class="chip" data-calc="hypo">Seizing with SIADH</button>
+          <button class="chip" data-calc="hyper">Hypernatremia</button>
+          <button class="chip" data-calc="bicarb">Bed 5's bicarbonate</button>
+          <button class="chip" data-calc="maint">Bed 5's maintenance fluid</button>
+        </div>
+        <div class="fields">
+          <div class="field"><label for="fl-sex">Sex</label><select id="fl-sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+          <div class="field"><label for="fl-age">Age</label><select id="fl-age"><option value="young">Under 65</option><option value="old">65 or older</option></select></div>
+          <div class="field"><label for="fl-wt">Weight (kg)</label><input id="fl-wt" type="number" inputmode="decimal" placeholder="70"></div>
+          <div class="field"><label for="fl-na">Sodium now (mmol/L)</label><input id="fl-na" type="number" inputmode="decimal" placeholder="140"></div>
+          <div class="field"><label for="fl-target">Target sodium</label><input id="fl-target" type="number" inputmode="decimal" placeholder="—"></div>
+          <div class="field"><label for="fl-inf">Fluid to give</label><select id="fl-inf"><option value="513">3% saline</option><option value="154">0.9% saline</option><option value="130">Lactated Ringer's</option><option value="77">0.45% saline</option><option value="0">D5W or water</option></select></div>
+          <div class="field"><label for="fl-k">Added K (mEq/L)</label><input id="fl-k" type="number" inputmode="decimal" placeholder="0"></div>
+          <div class="field"><label for="fl-hco3">HCO₃⁻ now</label><input id="fl-hco3" type="number" inputmode="decimal" placeholder="—"></div>
+          <div class="field"><label for="fl-thco3">Target HCO₃⁻</label><input id="fl-thco3" type="number" inputmode="decimal" placeholder="—"></div>
+        </div>
+        <div id="fluid-out" aria-live="polite"></div>
+      </section>
     </div>
   </section>
 
@@ -441,7 +525,9 @@ const DOMAINS = {
   metabolic: 'Metabolic management',
   airway: 'Airway and hemorrhage',
   hepatology: 'Portal hypertension',
-  transitions: 'Transitions of care'
+  transitions: 'Transitions of care',
+  access: 'Vascular access',
+  fluids: 'Fluid therapy'
 };
 
 const CASES = [
@@ -1104,6 +1190,164 @@ const CASES = [
       refs: [`ASAM alcohol withdrawal management guideline (Alvanzo et al., 2020)`, `ACG Clinical Guideline: Alcohol-Associated Liver Disease (Jophlin et al., 2024)`, `AASLD practice guidance on alcohol-associated liver diseases (Crabb et al., Hepatology 2020)`, `Ratner et al., Hepatol Commun 2024 (alcohol withdrawal in alcohol-associated liver disease)`, `Brothers and Bach, JAMA Intern Med 2020 (alcohol withdrawal in medically ill inpatients)`, `Louvet et al., Liver Int 2022 (French liver and alcohol society guidelines)`, `Naltrexone prescribing information (FDA)`, `Acamprosate prescribing information: renal dosing`, `Ayyala et al., Hepatol Commun 2022 (hepatic safety of naltrexone)`, `Yeo et al., Aliment Pharmacol Ther 2026 (baclofen vs acamprosate in cirrhosis)`, `AASLD/AST guideline on liver transplant candidate evaluation (Dove et al., Hepatology 2026)`, `British Association for Psychopharmacology guidelines (Sinclair et al., J Psychopharmacol 2026)`]
     }
   ]
+},
+{
+  id: 'fluids', bed: 5, updated: '2026-12-28',
+  title: `Pneumonia, low pressure, and a 22-gauge in the hand`,
+  oneLiner: `36-year-old man, 70 kg, previously well, with three days of fever and a productive cough. In the ED he is breathing fast and hypotensive, with multilobar consolidation on his chest X-ray. You're the ICU senior called to see him.`,
+  focus: `Fluids and access: a fast line, the right fluid, when to stop, what bicarbonate can and can't do, and maintenance fluid prescribed like a drug`,
+  discussion: [
+    `Your first fluid plan was sound, and he still got about 4 L of saline while he boarded. What would have stopped that: an order, a handoff, or a conversation?`,
+    `He ran on peripheral norepinephrine for about 9 hours. At what dose or duration would you have placed a central line, and which site would you choose?`,
+    {q:`His pH was 7.0. Would you have given bicarbonate if his kidneys had been working normally? Why or why not?`, note:`There is no clean answer. The 2026 guideline's suggestion covers patients with AKI. The pooled BICAR-ICU and BICARICU-2 analysis found no significant interaction by severe AKI status (p = 0.11) and a possible mortality benefit at a pH of 7.10 or below.`},
+    `How would you choose between isotonic and hypotonic maintenance fluid for a patient with pneumonia?`,
+    {q:`Suppose he were still on norepinephrine 4 mcg/min on Day 3, with a normal lactate and 7 L positive. Would you start furosemide then, or wait? What would change your mind?`, note:`Practice varies. FACTT and the sepsis pilot trial that used its approach withheld diuretics until 12 hours after vasopressors stopped. The Zhuang cohort counted patients as stable on less than 0.2 mcg/kg/min of norepinephrine if their lactate was below 2 mmol/L and MAP 65 or higher; 4 mcg/min is about 0.06 mcg/kg/min for him. No randomized trial has compared the two approaches.`},
+    `Which decisions in this case rest on randomized trials, and which on physiology or expert opinion?`
+  ],
+  uncertain: [
+    `How much of the small benefit of balanced crystalloid over saline applies at moderate volumes`,
+    `The initial 30 mL/kg volume, which rests on observational data`,
+    `Liberal versus restrictive fluid after the first 30 mL/kg (primary outcomes so far are similar, though ARISE FLUIDS found less pulmonary edema with early vasopressors)`,
+    `Whether guiding fluid by dynamic measures lowers mortality (they predict the response to fluid, but a survival benefit is unproven)`,
+    `Whether albumin lowers mortality in septic shock (a 2026 meta-analysis suggests a possible benefit, low certainty)`,
+    `Complication rates of peripheral vasopressors (very low certainty evidence)`,
+    `The dialysis benefit of bicarbonate, because dialysis decisions were unblinded, a low pH was itself a dialysis trigger, and the blinded SODa-BIC trial did not confirm it`,
+    `Whether bicarbonate lowers mortality at a pH of 7.1 or lower (a subgroup finding that needs confirmation)`,
+    `Whether active fluid removal after shock improves survival (the 2026 guideline's sepsis-subgroup estimate is imprecise: relative risk 1.33, 95% CI 0.75–2.34)`,
+    `When to start fluid removal and how fast to go (no randomized trial of timing; cohort studies conflict; the trigger taught here is assembled from several studies and has not been tested as a set)`,
+    `Diuretic response targets after sepsis, which are borrowed from heart failure`,
+    `Adult maintenance fluid targets, which are largely opinion-based`,
+    `Isotonic versus hypotonic maintenance fluid in adults`
+  ],
+  steps: [
+    {
+      time: `ED arrival`, domain: 'access',
+      vitals: {hr:120, sbp:80, dbp:50, spo2:91, o2:`4 L nasal cannula`, rr:35, temp:39.3},
+      scene: `He's speaking in short phrases. His hands are cool and capillary refill is 4 seconds. The only access is a 22-gauge IV that EMS placed in the back of his hand. His forearm and antecubital veins look usable.`,
+      labs: [[`Lactate`,`4.2 mmol/L`,'high'],[`WBC`,`14 ×10⁹/L`,'high'],[`Creatinine`,`1.3 mg/dL`,'high'],[`Bicarbonate`,`18 mmol/L`,'low'],[`Sodium`,`139 mmol/L`,''],[`Chloride`,`104 mmol/L`,'']],
+      findings: [[`Chest X-ray`,`Consolidation in the right middle and lower lobes and the left lower lobe.`]],
+      voice: {who:`ED nurse`, line:`That 22 in his hand is all I've got. Do you want me to page for a central line, or try for something better?`},
+      question: `What access do you ask for?`,
+      hint: `What sets the flow rate: the catheter's width, its length, or both? And does norepinephrine have to wait for a central line?`,
+      options: [
+        {t:`Start fluid through the 22-gauge now, and place two short 18-gauge or larger IVs in his forearms or antecubital fossae, using ultrasound if the first attempt fails. Run fluids, and norepinephrine if needed, through them.`, v:'best', f:`Flow rises steeply with a catheter's width and falls with its length, so short, wide peripheral IVs are the resuscitation line. Bench studies confirm the direction of the effect, though the gains are smaller than the Hagen–Poiseuille equation predicts. Manufacturer-rated maximum flows are about 193 mL/min for 16 gauge, 95 for 18 gauge and 61 for 20 gauge; bedside flows will differ. Long central catheters pay a length penalty: in bench testing, a 16-gauge single-lumen central catheter flowed slower than a 20-gauge peripheral IV. The 2026 sepsis guideline suggests starting vasopressors peripherally rather than waiting for central access; use a protocol with frequent site checks. Ultrasound may improve first-pass success when access is difficult (low-certainty evidence), but it doesn't help when veins are easy.`},
+        {t:`Page for a triple-lumen central line now, and start fluids and norepinephrine once it's in, since that's the most reliable line for both.`, v:'wrong', f:`This delays everything and gives a slower fluid line, because central lumens are long. Norepinephrine can start peripherally. A central line becomes reasonable later, for prolonged or high-dose vasopressors.`, c:`The line takes 50 minutes to set up and place. By then his MAP is 54 and his lactate is 5.1, and he has had about 1 L of fluid through the 22-gauge.`},
+        {t:`Place an intraosseous needle in his proximal tibia now, since it will be quicker than another IV attempt.`, v:'partial', f:`Intraosseous access is reasonable when IV attempts fail, but his forearm veins look usable and no one has tried yet. Intraosseous flow can reach about 150 mL/min with a pressure bag but varies widely by site and patient, and infusing into the bone is painful in an awake patient. Keep it as the fallback after peripheral and ultrasound-guided attempts.`},
+        {t:`Ask for an 8.5 French introducer sheath (a “Cordis”) in his femoral vein, since it gives the highest possible flow rate.`, v:'wrong', f:`Introducer sheaths can reach a rapid infuser's limit, but that's for hemorrhage, when liters are needed in minutes. He needs about 2 L over the next hour or two. It's also a central procedure that delays treatment. And its flow depends on what is attached: in bench testing, an 8.5 French sheath fell from 1,000 mL/min to about 300 with a 7 French catheter inside, 74 with an 8 French catheter, and 64 with a needleless connector.`}
+      ],
+      key: `<b>Use the IV you have while you get better ones.</b> <b>Two short, large-bore peripheral IVs</b> (16–18 gauge) outperform a standard central line for volume. <b>Start norepinephrine peripherally</b> rather than waiting for a central line. If IV attempts fail, use ultrasound next, then intraosseous access. For rapid flow, use a pressure bag and <b>remove needle-free connectors</b>, which can cut flow substantially (about 30–85% for crystalloid in bench testing of larger catheters).`,
+      refs: [`Berman et al., Transfusion 2020 (flow through intravascular catheters)`, `McPherson et al., Anesth Analg 2009`, `Petitpas et al., Crit Care 2016 (intraosseous access in adults; rated catheter flows)`, `Khoyratty et al., J Clin Anesth 2016`, `Lehn et al., Anesth Analg 2015 (needleless connectors)`, `Smeltz et al., Anaesth Intensive Care 2024 (introducer sheaths)`, `Tada et al., Cochrane 2022 (ultrasound-guided peripheral cannulation)`, `Surviving Sepsis Campaign 2026 (Prescott et al., Crit Care Med)`, `Yerke et al., Chest 2024 (peripheral norepinephrine)`]
+    },
+    {
+      time: `20 minutes`, domain: 'fluids', table: [`Fluid`, `Amount`, `Then`],
+      vitals: {hr:118, sbp:82, dbp:50, spo2:92, o2:`4 L nasal cannula`, rr:34, temp:39.1},
+      scene: `Two 18-gauge IVs are in his forearms. Blood cultures and a sputum sample have been sent, and antibiotics for severe community-acquired pneumonia are running. The ED order set lists several fluids.`,
+      voice: {who:`ED resident`, line:`The order set has saline, lactated Ringer's and albumin, and pharmacy still stocks hetastarch. What do you want, and how much?`},
+      question: `What's your fluid order?`,
+      hint: `He weighs 70 kg. Which of these fluids has trial evidence of harm? And how will you know when he's had enough?`,
+      options: [
+        {cells:[`Lactated Ringer's`, `About 2 L (30 mL/kg) as 500 mL boluses`, `Reassess after each; norepinephrine if MAP stays under 65`], v:'best', f:`The 2026 guideline recommends crystalloid first (strong) and suggests a balanced crystalloid over saline (conditional, moderate certainty). It suggests at least 30 mL/kg within 3 hours for sepsis with hypoperfusion (conditional, low certainty), which is about 2.1 L for him, given as boluses with reassessment. The benefit of balanced fluid is small: in SMART, major adverse kidney events were 14.3% versus 15.4%. BaSICS and PLUS showed no mortality difference, and the pooled relative risk of death is 0.96 (95% CI 0.91–1.01). The benefit appears largest when large volumes are given. Traumatic brain injury is the exception, where saline is preferred.`},
+        {cells:[`6% hetastarch`, `1 L`, `Colloid stays in the vessels, so 1 L does the work of 3`], v:'wrong', f:`Starches are contraindicated: the FDA label for hetastarch lists critically ill adults, including those with sepsis, under contraindications. In 6S, a related starch (HES 130/0.42) raised 90-day mortality (51% vs 43%) and dialysis use. The 3-to-1 ratio is also a myth: in blinded trials, about 1.3–1.4 L of crystalloid did the work of 1 L of colloid.`},
+        {cells:[`5% albumin`, `2 L`, `Reassess after each liter; norepinephrine if MAP stays under 65`], v:'partial', f:`Albumin is safe outside traumatic brain injury, but no single large trial has shown lower mortality. In SAFE, 4% albumin and saline gave the same 28-day mortality, and in ALBIOS, 20% albumin didn't lower mortality. A 2026 pooled analysis suggests a possible benefit in septic shock (relative risk 0.90, 95% CI 0.83–0.99, low certainty). Albumin costs far more, and the 2026 guideline suggests crystalloid alone over adding albumin. It may have a place after large crystalloid volumes or in cirrhosis.`},
+        {cells:[`0.9% saline`, `30 mL/kg, then more until the CVP is 8–12`, `Place a central line to follow the CVP`], v:'wrong', f:`That's the CVP target from early goal-directed therapy. ProCESS, ARISE and ProMISe, and their patient-level meta-analysis, found that the protocol didn't lower mortality and cost more. The CVP predicts fluid response close to chance (area under the curve 0.56), and a balanced crystalloid is suggested over saline.`}
+      ],
+      key: `<b>Balanced crystalloid, about 30 mL/kg</b> (2.1 L for him), given in <b>500 mL boluses with reassessment</b>, with early norepinephrine if the MAP stays under 65. <b>Starches are contraindicated.</b> Albumin isn't first-line, and should be avoided in traumatic brain injury, where saline is preferred.`,
+      refs: [`Surviving Sepsis Campaign 2026 (Prescott et al., Crit Care Med)`, `SMART (Semler et al., NEJM 2018)`, `BaSICS (Zampieri et al., JAMA 2021)`, `PLUS (Finfer et al., NEJM 2022)`, `Hammond et al., NEJM Evidence 2022 (meta-analysis)`, `6S (Perner et al., NEJM 2012)`, `Hetastarch prescribing information (FDA)`, `SAFE (Finfer et al., NEJM 2004)`, `ALBIOS (Caironi et al., NEJM 2014)`, `Mendes et al., Crit Care 2026 (albumin in septic shock, meta-analysis)`, `PRISM Investigators, NEJM 2017`, `Marik and Cavallazzi, Crit Care Med 2013 (CVP meta-analysis)`, `Myburgh and Mythen, NEJM 2013 (resuscitation fluids)`]
+    },
+    {
+      time: `2 hours`, domain: 'fluids',
+      vitals: {hr:110, sbp:88, dbp:52, spo2:92, o2:`6 L nasal cannula`, rr:30, temp:38.8},
+      drips: [[`Norepinephrine`,`6 mcg/min (0.09 mcg/kg/min), peripheral`]],
+      scene: `He has had 2.1 L of lactated Ringer's, and norepinephrine was started at 40 minutes through a forearm IV. Capillary refill is still 4 seconds, his knees are faintly mottled, and his urine output is 20 mL/h. You do a passive leg raise while watching the left ventricular outflow on echo.`,
+      labs: [[`Lactate`,`3.4 mmol/L (was 4.2)`,'high']],
+      findings: [[`Passive leg raise`,`The velocity-time integral (VTI) rises from 15 to 17.5 cm, an increase of 17%.`],[`Lung ultrasound`,`Consolidation at both bases; A-lines elsewhere.`]],
+      voice: {who:`ED nurse`, line:`He looks a bit better, but he's still mottled. Do you want a central line so we can follow a CVP?`},
+      question: `What guides your next fluid decision?`,
+      hint: `Two questions: would more fluid raise his cardiac output, and does he still need it?`,
+      options: [
+        {t:`He's fluid-responsive and still hypoperfused: give a 500 mL bolus of lactated Ringer's, then repeat the leg raise, capillary refill and lactate before giving any more.`, v:'best', f:`A rise of about 10% or more in cardiac output, stroke volume or VTI with a leg raise predicts fluid responsiveness, and his capillary refill and mottling say he still needs more flow. When both are true, a small bolus with reassessment is reasonable. In ANDROMEDA-SHOCK-2, a personalized strategy that targeted capillary refill and tested fluid responsiveness improved a composite outcome (win ratio 1.16), mainly through shorter organ support rather than lower mortality. Follow the lactate trend and capillary refill, but don't give fluid only to normalize the lactate.`},
+        {t:`No more fluid: titrate norepinephrine to a MAP of 65 and keep following his capillary refill and lactate.`, v:'alt', f:`Also defensible. CLASSIC (fluid restriction in the ICU), CLOVERS and ARISE FLUIDS (less fluid with earlier vasopressors) found no difference in their primary outcomes. In ARISE FLUIDS, pulmonary edema was less common with early vasopressors (0.6% vs 5.0%), which matters here because his oxygen needs are rising. Either choice is acceptable as long as you keep reassessing.`},
+        {t:`Place a central line and give boluses until his CVP reaches 8–12 mmHg.`, v:'wrong', f:`The CVP's ability to predict a response to fluid is close to chance (area under the curve 0.56), and CVP-targeted protocols didn't improve survival. You already have a better test: the leg raise.`},
+        {t:`Keep giving 1 L boluses until his lactate is below 2 mmol/L.`, v:'wrong', f:`Lactate lags behind perfusion and has causes other than low flow. Chasing a normal value adds liters without benefit, and each extra liter adds tissue edema. Give fluid only while he is both fluid-responsive and hypoperfused.`, c:`After 2 more liters, his lactate is 3.0 and his SpO₂ is 88% on 6 L.`}
+      ],
+      key: `<b>After the first 30 mL/kg, give more only if he is both fluid-responsive and still hypoperfused.</b> Test responsiveness dynamically: a passive leg raise that raises cardiac output or VTI by about 10% or more, or a small fluid challenge that raises stroke volume by 10–15%. <b>The CVP doesn't answer the question.</b> Liberal and restrictive strategies have had similar primary outcomes in trials, though ARISE FLUIDS found less pulmonary edema with early vasopressors.`,
+      refs: [`Marik and Cavallazzi, Crit Care Med 2013 (CVP meta-analysis)`, `Monnet et al., Intensive Care Med 2016 (passive leg raising, meta-analysis)`, `ANDROMEDA-SHOCK-2 Investigators, JAMA 2025`, `CLASSIC (Meyhoff et al., NEJM 2022)`, `CLOVERS (Shapiro et al., NEJM 2023)`, `ARISE FLUIDS (Peake et al., NEJM 2026)`, `PITSTOP-Fluids (Scales et al., JAMA 2026): prehospital fluid volume in suspected sepsis; no difference in hospital mortality (18.0% vs 18.3%)`, `Surviving Sepsis Campaign 2026 (Prescott et al., Crit Care Med)`]
+    },
+    {
+      time: `9 hours`, domain: 'metabolic',
+      vitals: {hr:128, sbp:92, dbp:54, spo2:93, o2:`Ventilator`, rr:30, temp:38.6},
+      vent: [[`Mode`,`VC-AC`],[`VT`,`420 mL`],[`Rate`,`30`],[`PEEP`,`10`],[`FiO₂`,`0.6`]],
+      drips: [[`Norepinephrine`,`18 mcg/min (0.26 mcg/kg/min), peripheral`]],
+      scene: `No ICU bed opened until the evening, and he boarded in the ED. When you come back to bring him up, the flowsheet shows about 6 L in total (about 85 mL/kg): his 2.1 L of lactated Ringer's, then nearly 4 L of 0.9% saline, the ED's stock fluid, a liter for each MAP dip. He was intubated at 7 hours for worsening hypoxemia. Urine output has been under 15 mL/h for 4 hours.`,
+      labs: [[`pH`,`7.02`,'low'],[`PaCO₂`,`28 mmHg`,'low'],[`PaO₂`,`95 mmHg on FiO₂ 0.6`,'low'],[`HCO₃⁻`,`7 mmol/L`,'low'],[`Sodium`,`140 mmol/L`,''],[`Chloride`,`114 mmol/L`,'high'],[`Anion gap`,`19`,'high'],[`Albumin`,`2.8 g/dL`,'low'],[`Lactate`,`8.0 mmol/L`,'high'],[`Potassium`,`5.4 mmol/L`,'high'],[`Creatinine`,`2.6 mg/dL (1.3 on arrival; presumed baseline about 1.0)`,'high']],
+      question: `Read his blood gas. What's driving the acidosis?`,
+      hint: `Compare how far the anion gap rose with how far the bicarbonate fell. Then check his PaCO₂ against Winter's formula. The blood gas interpreter on the Calculators tab works through it step by step.`,
+      options: [
+        {t:`A lactic acidosis plus a large hyperchloremic acidosis, mostly from the saline, and his PaCO₂ is higher than full compensation would give.`, v:'best', f:`The anion gap has risen by 7 (19 − 12), but the bicarbonate has fallen by 17 (24 − 7), a delta ratio of about 0.4. Correcting the gap for his albumin (add 2.5 for each 1 g/dL below 4) gives 22 and a ratio of about 0.6, so the conclusion holds. A ratio this far below 1 means a normal-gap, hyperchloremic acidosis on top of the lactic acidosis. Nearly 4 L of saline (154 mmol/L of chloride) explains the high chloride; dilution and his failing kidneys add to the fall in bicarbonate. Winter's formula predicts a PaCO₂ of 1.5 × 7 + 8 = 18.5 ± 2. At 28 he is well short of full compensation, and on the ventilator, his compensation is whatever minute ventilation you set. Keep it high.`},
+        {t:`A pure lactic acidosis with appropriate respiratory compensation.`, v:'wrong', f:`The bicarbonate has fallen far more than the gap has risen (a delta ratio of about 0.4), so a second, normal-gap acidosis is present. And a PaCO₂ of 28 is well above the 16.5–20.5 that Winter's formula predicts.`},
+        {t:`A lactic acidosis plus a hyperchloremic acidosis, with appropriate respiratory compensation.`, v:'partial', f:`The metabolic reading is right. The respiratory one isn't: Winter's formula predicts 16.5–20.5, and his PaCO₂ is 28. This matters on the ventilator, because lowering the rate, for example to reduce dyssynchrony, would drop his pH further.`},
+        {t:`A lactic acidosis plus a respiratory alkalosis, since his PaCO₂ of 28 is far below 40.`, v:'wrong', f:`A low PaCO₂ is the expected compensation for a metabolic acidosis. Judge it against the value Winter's formula predicts, not against 40. By that measure his PaCO₂ is too high, not too low.`}
+      ],
+      key: `Compare the rise in the anion gap with the fall in bicarbonate, and correct the gap for albumin. Here the gap rose 7 (10 after correction) and the bicarbonate fell 17, so there is a <b>lactic acidosis plus a hyperchloremic acidosis</b>. Saline explains the chloride; dilution and kidney injury contribute to the low bicarbonate. <b>Winter's formula</b> (1.5 × HCO₃⁻ + 8 ± 2) predicts a PaCO₂ of 16.5–20.5; at 28 he isn't fully compensated, so <b>keep his minute ventilation high</b>.`,
+      refs: [`Berend et al., NEJM 2014 (physiological approach to acid–base disorders)`, `Seifter, NEJM 2014 (integration of acid–base and electrolyte disorders)`, `Adrogué and Madias, NEJM 1998 (life-threatening acid–base disorders)`]
+    },
+    {
+      time: `9.5 hours`, domain: 'fluids',
+      vitals: {hr:126, sbp:88, dbp:49, spo2:92, o2:`Ventilator`, rr:30, temp:38.5},
+      vent: [[`Mode`,`VC-AC`],[`VT`,`420 mL`],[`Rate`,`30`],[`PEEP`,`10`],[`FiO₂`,`0.6`]],
+      drips: [[`Norepinephrine`,`18 mcg/min (0.26 mcg/kg/min), peripheral`]],
+      scene: `His saline has been stopped while you sort out the gas. His hands and eyelids are puffy, and there's pitting edema at his sacrum.`,
+      findings: [[`Passive leg raise`,`VTI changes by 6%.`],[`Lung ultrasound`,`New B-lines throughout both lungs, not present at 2 hours.`]],
+      voice: {who:`ED nurse`, line:`His pressure's drifting down again and he's barely making urine. I've got another liter of saline hanging. Want me to run it?`},
+      question: `What do you do about fluids and his blood pressure?`,
+      hint: `What did the leg raise just tell you? Where will the next liter go? And what else supports his pressure?`,
+      options: [
+        {t:`No more boluses. Titrate norepinephrine to a MAP of 65, add vasopressin 0.03 units/min, and start hydrocortisone 50 mg IV every 6 hours. Get central and arterial access.`, v:'best', f:`A VTI change of 6% makes it unlikely that more volume will raise his cardiac output. The leg raise can be falsely negative with high intra-abdominal pressure, but his lungs and edema point the same way. Another liter of saline would add chloride and edema without helping his pressure or his kidneys, and low urine output in shock isn't itself a reason for fluid. Support the pressure instead. The 2026 guideline suggests adding vasopressin when norepinephrine doses are escalating (conditional, moderate certainty); it sets no trigger dose, but its panelists start at a median of 0.3 mcg/kg/min (interquartile range 0.2–0.5). It also suggests corticosteroids for septic shock, and separate 2024 critical care guidance recommends them for severe bacterial community-acquired pneumonia, so his are overdue. Above about 15 mcg/min of norepinephrine, a central line should be considered. His lactate has risen from 3.4 to 8.0, so look for the reason: repeat the echo for cardiac dysfunction, and recheck his antibiotics and source. Use a balanced crystalloid for any fluid he needs later.`},
+        {t:`Run the liter of saline, because he's oliguric and his MAP is falling.`, v:'wrong', f:`He is unlikely to be fluid-responsive, so the liter will mostly end up in his tissues and lungs. Saline will also add to the chloride load that is already part of his acidosis.`, c:`An hour later his SpO₂ is 86% on FiO₂ 0.6, PEEP goes up to 14, his MAP is unchanged, and his chloride is 116.`},
+        {t:`Give 25% albumin to pull the edema fluid back into his vessels, then give furosemide.`, v:'wrong', f:`Colloids slow the filtration of fluid out of the vessels, but they don't pull edema back. Under the revised Starling model, filtered fluid returns through the lymph, not by reabsorption. Fluid removal belongs to the phase after the shock has resolved, not while his vasopressor needs are rising.`},
+        {t:`Switch the hanging liter to lactated Ringer's and run it.`, v:'partial', f:`Right fluid, wrong decision. Balanced fluid avoids more chloride, but he is unlikely to be fluid-responsive, so any liter now mostly adds edema.`}
+      ],
+      key: `<b>If he isn't fluid-responsive, stop giving boluses</b>, whatever his urine output, and <b>treat the shock</b>: norepinephrine, then vasopressin, with hydrocortisone, secure access, and a search for why he's worse. After large volumes, extra fluid mostly becomes tissue edema. In sepsis the glycocalyx is damaged, and fluid that has filtered out returns through the lymph rather than being reabsorbed, so <b>colloid won't pull edema back</b>.`,
+      refs: [`Surviving Sepsis Campaign 2026 (Prescott et al., Crit Care Med)`, `Chaudhuri et al., Crit Care Med 2024 (corticosteroid guideline update)`, `Palakshappa and Taylor, Ann Intern Med 2025 (sepsis management; vasopressin dose and central access)`, `Beurton et al., Crit Care Med 2019 (false-negative leg raise with intra-abdominal hypertension)`, `Woodcock and Woodcock, Br J Anaesth 2012 (revised Starling equation)`, `Malbrain et al., Ann Intensive Care 2018 (phases of fluid therapy)`, `Myburgh and Mythen, NEJM 2013`]
+    },
+    {
+      time: `10 hours`, domain: 'metabolic',
+      vitals: {hr:124, sbp:90, dbp:51, spo2:93, o2:`Ventilator`, rr:30, temp:38.4},
+      vent: [[`Mode`,`VC-AC`],[`VT`,`420 mL`],[`Rate`,`30`],[`PEEP`,`10`],[`FiO₂`,`0.6`]],
+      drips: [[`Norepinephrine`,`22 mcg/min (0.31 mcg/kg/min), central`],[`Vasopressin`,`0.03 units/min, central`]],
+      scene: `A central line and an arterial line are in, vasopressin has just started, and he has had his first dose of hydrocortisone. His creatinine is 2.6 times his presumed baseline of 1.0 and double his arrival value, and his urine output has been under 15 mL/h since the afternoon. Antibiotics are running, and the chest is the only source.`,
+      labs: [[`pH`,`7.02`,'low'],[`PaCO₂`,`28 mmHg`,'low'],[`HCO₃⁻`,`7 mmol/L`,'low'],[`Sodium`,`140 mmol/L`,''],[`Potassium`,`5.4 mmol/L`,'high'],[`Ionized calcium`,`1.08 mmol/L`,'low'],[`Creatinine`,`2.6 mg/dL`,'high']],
+      voice: {who:`ED resident`, line:`His pH is 7.0. Should we push a couple of amps of bicarb to help his pressure?`},
+      question: `Do you give bicarbonate, and if so, how?`,
+      hint: `What did the trials find bicarbonate actually changes? Think about where it should run, and about the CO₂ it produces.`,
+      options: [
+        {t:`Yes: 250 mL of 4.2% sodium bicarbonate (about 125 mEq) over 30 minutes through its own lumen. Raise the ventilator rate, correct his calcium through a separate line, recheck the gas, sodium, potassium and ionized calcium, and repeat while his pH is below 7.30, up to 1 L in 24 hours.`, v:'best', f:`He has a pH of 7.2 or lower with stage 2 AKI, the group in which the 2026 guideline suggests bicarbonate (conditional, very low certainty). The aim is to lower his chance of needing dialysis, not to treat the shock. In BICAR-ICU, patients with stage 2–3 AKI had lower 28-day mortality (46% vs 63%) and less dialysis (51% vs 73%). In BICARICU-2, mortality was the same (62.1% with bicarbonate vs 61.7% without), but dialysis was lower (35% vs 50%). Both trials were open-label, and a low pH was itself a reason to start dialysis in BICARICU-2. SODa-BIC, a placebo-controlled trial of 500 patients on vasopressors with milder acidosis (median pH 7.26), found no difference in major adverse kidney events (40.2% vs 39.4%), and its dialysis difference was not significant (16.8% vs 20.9%). In a pooled analysis of the two open-label trials, mortality was lower with bicarbonate when the pH was 7.10 or below (relative risk 0.80), as his is; that is a subgroup finding. The trials gave 125–250 mL of 4.2% over 30 minutes, to a pH of at least 7.30, with no more than 1 L in 24 hours. The small volume suits a patient who isn't fluid-responsive, though it is still a sodium load. Isotonic bicarbonate (150 mEq in 1 L of D5W) is the alternative when the volume is welcome. Bicarbonate generates CO₂, so raise the rate, for example from 30 to 34, and watch for breath stacking. If 4.2% isn't stocked, pharmacy can mix equal volumes of 8.4% and sterile water.`, c:`After 250 mL his gas is pH 7.21, PaCO₂ 26, HCO₃⁻ 10. His MAP and vasopressor doses are unchanged. His pH is still below the trial target of 7.30, so you recheck his sodium and calcium and give a second dose.`},
+        {t:`No bicarbonate: treat the cause, since bicarbonate doesn't lower mortality.`, v:'partial', f:`Treating the cause is the core of the plan, and pooled, bicarbonate hasn't lowered mortality overall. But he's in the group where the guideline suggests giving it, a pH of 7.2 or lower with stage 2–3 AKI. In the pooled open-label trials, dialysis was started in 34.8% with bicarbonate and 50.7% without, or about one fewer dialysis start for every 6 patients treated. Those dialysis decisions were unblinded, and the blinded SODa-BIC trial didn't confirm the benefit, so withholding it is defensible. It leaves a possible benefit unused.`},
+        {t:`Push 100 mEq of 8.4% bicarbonate now, through the norepinephrine line, to raise his blood pressure and his response to vasopressors.`, v:'wrong', f:`The guideline suggests against bicarbonate to improve hemodynamics or reduce vasopressor needs. And never through the vasopressor line: bicarbonate is incompatible with norepinephrine, and the push flushes a bolus of the drug already in the line. It can also precipitate with calcium.`, c:`The flush sends the line's norepinephrine in as a bolus. His MAP spikes to 125, then falls to 55 while the infusion is reconnected.`},
+        {t:`Calculate his full bicarbonate deficit to normal (0.5 × 70 × 17, about 595 mEq) and give it over an hour.`, v:'wrong', f:`The deficit formula is a rough guide for partial correction, not a target for normalizing. 595 mEq is a huge sodium and volume load, and it would generate CO₂ faster than he can clear it. It would also lower his potassium and ionized calcium. The trials capped dosing at 500 mEq in 24 hours.`}
+      ],
+      key: `In open-label trials at a pH of 7.20 or lower, <b>bicarbonate reduced dialysis use but not overall mortality</b>; a blinded trial in milder acidosis found no clear benefit. The 2026 guideline suggests it for septic shock with a <b>pH of 7.2 or lower plus stage 2–3 AKI</b> (conditional, very low certainty), and suggests against using it to support blood pressure. Give measured doses <b>through its own line</b>, <b>raise minute ventilation</b> to clear the CO₂ it makes, and check sodium, potassium and ionized calcium.`,
+      refs: [`BICAR-ICU (Jaber et al., Lancet 2018)`, `BICARICU-2 (Jung et al., JAMA 2025)`, `SODa-BIC (Serpa Neto et al., NEJM 2026)`, `Ostermann and Cook, NEJM 2026 (editorial on bicarbonate in critical illness)`, `Fosset et al., Crit Care 2026 (individual patient data meta-analysis)`, `Surviving Sepsis Campaign 2026 (Prescott et al., Crit Care Med)`, `Adrogué and Madias, NEJM 1998`, `Sodium bicarbonate injection prescribing information (incompatibilities and electrolyte precautions; the dosing regimen above comes from the trials)`]
+    },
+    {
+      time: `Day 4`, domain: 'fluids',
+      vitals: {hr:92, sbp:118, dbp:70, spo2:95, o2:`2 L nasal cannula`, rr:20, temp:37.6},
+      scene: `Over three days he stabilized without dialysis. He has been off vasopressors for 24 hours and was extubated this morning. His skin is warm and his capillary refill is 2 seconds. He is still 7 L positive, with puffy hands and sacral edema, and he has never taken a diuretic. This afternoon his abdomen became distended. Because he was recently on high-dose vasopressors, you considered mesenteric ischemia: his lactate is normal, and a CT angiogram shows dilated bowel consistent with ileus and no sign of ischemia. Surgery recommends bowel rest and serial exams, so he's NPO. His IV antibiotics and other drugs run in diluent.`,
+      labs: [[`Sodium`,`141 mmol/L`,''],[`Chloride`,`112 mmol/L`,'high'],[`Bicarbonate`,`21 mmol/L`,'low'],[`Potassium`,`3.6 mmol/L`,''],[`Magnesium`,`1.6 mg/dL`,'low'],[`Lactate`,`1.2 mmol/L`,''],[`Creatinine`,`1.9 mg/dL (falling)`,'high'],[`Glucose`,`132 mg/dL`,'']],
+      findings: [[`Urine output`,`60 mL/h`]],
+      voice: {who:`Night intern`, line:`I ordered maintenance fluid: normal saline at 125 an hour, the order set default. Is that OK?`},
+      question: `What do you order for his fluids tonight?`,
+      hint: `First, does he need any maintenance fluid? If so, how much water, sodium, potassium and glucose does an adult need in a day? Then: is he ready to have fluid taken off?`,
+      options: [
+        {t:`Count his drug diluents (D5W where compatible) and give only the balance as D5 0.45% saline with 20 mEq/L KCl, to a total of 20–25 mL/kg/day. Replace his potassium and magnesium, then start furosemide 40 mg IV, aiming for about 1 L net negative a day.`, v:'best', f:`There are two orders to write: as little fluid as he needs, and a start to removing the rest. <b>Maintenance.</b> In ICU patients, maintenance fluid and fluid creep (drug diluents and flushes) deliver more volume, sodium and chloride than resuscitation fluid does. NICE guidance for adults is 25–30 mL/kg/day of water, about 1 mmol/kg/day each of sodium, potassium and chloride, and 50–100 g/day of glucose to limit starvation ketosis. It advises less water, 20–25 mL/kg/day (1,400–1,750 mL for him), in renal impairment. The diluent matters: 600 mL a day of saline diluent alone carries about 92 mmol of sodium and of chloride, more than his daily need. He's sodium- and chloride-loaded, but pneumonia raises his risk of hyponatremia, so check his sodium every day and switch to an isotonic fluid if it falls. D5 0.9% saline at a similarly low rate is a reasonable alternative, and some experts prefer it as the default. Low potassium and magnesium can prolong an ileus. Hold the potassium if he becomes oliguric or hyperkalemic, replace any nasogastric losses separately, and restart enteral intake when surgery allows. <b>Removal.</b> The 2026 guideline suggests active fluid removal after the acute phase (conditional, very low certainty) but gives no numeric trigger. One practical approach, assembled from trial and cohort criteria, is to start once all four of these are met: off vasopressors for at least 12 hours, MAP 65 or higher, lactate below 2 mmol/L, and clear overload. Units differ, so follow your own unit's criteria where they exist. He meets all four, and 7 L is about 10% of his weight. He won't lose it on his own: he is due to receive about 1.6 L a day and makes about 1.4 L of urine. In two cohorts, starting within about 24 hours of stability, or not waiting 24 hours after vasopressors stopped, was associated with lower mortality. In a third, diuretics within 48 hours of the sepsis diagnosis were associated with higher mortality. No randomized trial has tested timing, so let recovery, not the calendar, decide. In one cohort, mortality was lowest at about 1.5 L net negative a day and rose with faster removal; about 1 L is a cautious start with an ileus and recovering kidneys. Furosemide 40 mg IV is a usual first dose for someone who has never taken a diuretic. Look for at least 100 mL/h of urine over the first 6 hours; if he falls short and is still stable, double the dose. That target comes from heart failure, not sepsis. Stop and reassess if his MAP falls below 65, he needs a vasopressor, his lactate rises, or his abdomen worsens: an ileus can hide volume loss, and a negative CT angiogram doesn't fully exclude non-occlusive ischemia. He had contrast today, so recheck his creatinine in the morning; waiting for that result before starting furosemide is also reasonable. Check potassium, magnesium and sodium at least daily; furosemide lowers the first two and can raise the third.`, c:`His diluents, now mostly D5W, add about 600 mL a day, so the D5 0.45% saline runs at 40 mL/h (960 mL a day). His total is about 22 mL/kg, with about 1.1 mmol/kg of sodium, 1.3 mmol/kg of chloride and up to about 78 g of glucose. The fluid supplies only 19 mEq of potassium, so he gets extra as his daily levels need. After furosemide his urine output averages 130 mL/h for 6 hours. Redosed once or twice a day, he is about 1 L net negative each day. By Day 6 he is 5 L positive, still off vasopressors, with a creatinine of 1.6 and a sodium of 142.`},
+        {t:`Keep the 0.9% saline at 125 mL/h, because isotonic fluid prevents hospital-acquired hyponatremia.`, v:'wrong', f:`That's 3 L and 462 mmol each of sodium and chloride a day, given to a man who is 7 L positive with a chloride of 112. Worry about hyponatremia is a fair argument for isotonic fluid, but not at this volume, and not without counting what he already receives. In TOPMAST, a trial of 70 patients having major thoracic surgery, 154 mmol/L maintenance fluid left patients about 1.4 L more positive at 72 hours than 54 mmol/L. Low sodium was seen only with the 54 mmol/L fluid (11.8% vs none).`, c:`By Day 6 he's 10 L positive, with a chloride of 115 and new crackles at both bases.`},
+        {t:`Give lactated Ringer's by the 4-2-1 rule: 110 mL/h.`, v:'wrong', f:`The 4-2-1 (Holliday–Segar) rule came from children's caloric needs. For a 70 kg adult it gives 2.6 L a day, more than the 25–30 mL/kg that adults need and well above the 20–25 mL/kg advised in renal impairment, and this order includes no glucose.`},
+        {t:`No IV fluid at all until he can eat, since he is 7 L positive.`, v:'partial', f:`The direction is right, his diluents give him some water, and a pilot trial of conservative fluids after sepsis did stop maintenance fluid. Holding it for 24 hours is acceptable if you have a plan for glucose and potassium. But an ileus can last days, and he still needs some glucose (50–100 g a day limits starvation ketosis) and potassium. Holding fluid also won't clear the 7 L he already has; that takes a diuretic. If you hold maintenance fluid, write down what would make you start it and check again tomorrow.`}
+      ],
+      key: `<b>Start taking fluid off when shock has resolved, not on a set day.</b> One practical approach is to start once he has been off vasopressors for at least 12 hours, with a MAP of 65 or higher, a lactate below 2 mmol/L and clear overload; follow your unit's criteria where they exist. Set a daily target, check the urine response within 6 hours, and stop if perfusion worsens. No randomized trial has tested the timing. For maintenance fluid, first ask whether he needs any. <b>Count fluid creep</b> (drug diluents and flushes), including its sodium and chloride. If maintenance fluid is needed, an adult needs about <b>25–30 mL/kg/day of water</b> (20–25 in renal impairment), about 1 mmol/kg/day each of sodium, potassium and chloride, and 50–100 g/day of glucose, not the pediatric 4-2-1 rule. Prescribe it like a drug: <b>daily sodium, daily review and a stop date</b>. Whether isotonic or hypotonic maintenance fluid is safer in adults is still debated. New abdominal distension after high-dose vasopressors is <b>mesenteric ischemia until you've considered it</b>.`,
+      refs: [`NICE CG174, Intravenous fluid therapy in adults in hospital`, `Van Regenmortel et al., Intensive Care Med 2018 (fluid creep)`, `TOPMAST (Van Regenmortel et al., Intensive Care Med 2019)`, `Moritz and Ayus, NEJM 2015 (maintenance fluids)`, `Malbrain et al., Ann Intensive Care 2018`, `Surviving Sepsis Campaign 2026 (Prescott et al., Crit Care Med): fluid removal`, `FACTT (ARDS Clinical Trials Network, NEJM 2006): conservative vs liberal fluid in acute lung injury`, `Semler et al., J Intensive Care Med 2020 (conservative fluid pilot trial after sepsis resuscitation; 12-hour vasopressor rule)`, `Zhuang et al., BMC Infect Dis 2026 (timing and rate of fluid removal after septic shock; cohort)`, `Shahn et al., Br J Anaesth 2021 (delaying diuretics after vasopressors; cohort)`, `Wang et al., Transl Androl Urol 2025 (early vs delayed loop diuretics in sepsis; cohort with the opposite result)`, `2026 ESC heart failure guideline (Køber et al., Eur Heart J): first furosemide dose and response targets, borrowed from heart failure`, `Furosemide injection prescribing information (FDA)`, `Yu et al., PLoS One 2022 (non-occlusive mesenteric ischemia in critically ill patients)`, `Bala et al., World Society of Emergency Surgery guideline 2022 (acute mesenteric ischemia)`, `Lawson et al., Curr Gastroenterol Rep 2024 (ileus in critical illness)`]
+    }
+  ]
 }
 ];
 
@@ -1135,7 +1379,7 @@ const VERDICT = {
   wrong:   {label:'Not the best choice', icon:'✕'}
 };
 const LETTERS = 'ABCD';
-const state = {view:'board', caseId:null, progress:{}};
+const state = {view:'board', caseId:null, progress:{}, modId:null, mods:{}};
 
 /* ---------- Pure helpers ---------- */
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -1508,7 +1752,7 @@ function summaryHTML(c, p){
       const pct = Math.round(100 * d.f / d.n);
       return `<li><span class="dom-name">${DOMAINS[k] || k}</span><span class="dom-bar" aria-hidden="true"><span style="width:${pct}%"></span></span><span class="dom-num">${d.f} of ${d.n}</span></li>`;
     }).join('')}</ul>` : '';
-  const disc = c.discussion && c.discussion.length ? `<h4>Questions to talk through with your attending</h4><ul class="discuss">${c.discussion.map(q => `<li>${q}</li>`).join('')}</ul>` : '';
+  const disc = c.discussion && c.discussion.length ? `<h4>Questions to talk through with your attending</h4><ul class="discuss">${c.discussion.map(q => typeof q === 'string' ? `<li>${q}</li>` : `<li>${q.q}<details class="fac"><summary>Note for the discussion</summary><p>${q.note}</p></details></li>`).join('')}</ul>` : '';
   const unc = c.uncertain && c.uncertain.length ? `<h4>Where the evidence is still uncertain</h4><ul class="discuss">${c.uncertain.map(q => `<li>${q}</li>`).join('')}</ul>` : '';
   return `<section class="summary" aria-labelledby="sum-h">
     <h3 id="sum-h" tabindex="-1">Case complete</h3>
@@ -1736,6 +1980,559 @@ function hemoHTML(x){
   return rows.length ? `<dl class="results">${rows.join('')}</dl>` : '<p class="empty">Enter a blood pressure for MAP, add heart rate for shock index, or add weight for fluid volume and dose conversion.</p>';
 }
 
+/* ---------- Sodium, water, and bicarbonate ---------- */
+const INFUSATES = {'513':`3% saline`, '154':`0.9% saline`, '130':`lactated Ringer's`, '77':`0.45% saline`, '0':`D5W or enteral water`};
+function tbwFraction(sex, age){ return sex === 'f' ? (age === 'old' ? 0.45 : 0.5) : (age === 'old' ? 0.5 : 0.6); }
+function fluidHTML(x){
+  const rows = [];
+  if (x.wt == null) return '<p class="empty">Enter a weight to start, or load an example. Add a sodium for the expected change per liter, a target for the volume needed, and a bicarbonate pair for a deficit range.</p>';
+  if (x.wt < 20 || x.wt > 300) return '<p class="note">Check the weight: it should be in kilograms.</p>';
+  const frac = tbwFraction(x.sex, x.age), tbw = frac * x.wt;
+  const who = `${x.sex === 'f' ? 'woman' : 'man'}, ${x.age === 'old' ? '65 or older' : 'under 65'}`;
+  rows.push(resRow('Total body water', `<span class="big">${fmt(tbw)} L</span><span class="sub">${frac} × ${fmt(x.wt)} kg (${who}). An estimate: it is lower in obesity and with age.</span>`));
+  rows.push(resRow('Maintenance', `<span class="big">${Math.round(25 * x.wt)}–${Math.round(30 * x.wt)} mL/day</span><span class="sub">25–30 mL/kg/day of water, about ${Math.round(x.wt)} mmol/day each of sodium, potassium and chloride, and 50–100 g/day of glucose (NICE adult guidance). That is ${Math.round(25 * x.wt / 24)}–${Math.round(30 * x.wt / 24)} mL/h if nothing else is running. NICE advises less, about 20–25 mL/kg/day (${Math.round(20 * x.wt)}–${Math.round(25 * x.wt)} mL), in older or frail patients and in kidney or heart failure. Count drug diluents and flushes first, including their sodium.</span>`));
+  if (x.na != null){
+    if (x.na < 95 || x.na > 200) rows.push(resRow('Sodium', '<span class="tone-warn">Check the sodium value (mmol/L).</span>'));
+    else {
+      const infNa = +x.inf, infK = (x.k || 0) + (x.inf === '130' ? 4 : 0), d = (infNa + infK - x.na) / (tbw + 1);
+      const name = INFUSATES[x.inf];
+      rows.push(resRow(`1 L of ${name}`, `<span class="big">${d > 0 ? '+' : ''}${fmt(d)} mmol/L</span><span class="sub">Adrogué–Madias: (infusate Na + K − serum Na) ÷ (total body water + 1) = (${infNa}${infK ? ' + ' + infK : ''} − ${x.na}) ÷ ${fmt(tbw + 1)}. It assumes no urine output, so the measured change often differs. Recheck the sodium.</span>`));
+      if (x.target != null && x.target !== x.na){
+        const need = (x.target - x.na) / d;
+        if (!(need > 0)) rows.push(resRow('Volume to target', `<span class="tone-warn">This fluid moves the sodium away from the target.</span>`));
+        else {
+          const rise = x.target - x.na;
+          const warn = rise > 0
+            ? (rise > 8 ? ` <b>A rise of ${fmt(rise, 0)} is more than the 24-hour limit for high-risk patients (8)${rise > 12 ? ' and for anyone (10–12)' : ''}.</b>` : '')
+            : (-rise > 12 ? ` <b>A fall of ${fmt(-rise, 0)} is more than the usual first-day goal of 10–12.</b>` : '');
+          rows.push(resRow('Volume to target', `<span class="big">${Math.round(need * 1000)} mL</span><span class="sub">To move from ${x.na} to ${x.target}, by this formula, before any ongoing losses.${warn} ${rise > 0 && x.inf === '513' ? 'With hypertonic saline, check the sodium every 2 hours.' : 'Check the sodium every 4–6 hours.'}</span>`));
+        }
+      }
+      if (x.na > 145 && x.target != null && x.target < x.na){
+        const def = tbw * (x.na / x.target - 1);
+        rows.push(resRow('Free-water deficit', `<span class="big">${fmt(def)} L</span><span class="sub">Total body water × (${x.na} ÷ ${x.target} − 1). It ignores ongoing insensible and urinary losses, so the real need is higher, and it assumes pure water loss.</span>`));
+      }
+    }
+  }
+  if (x.hco3 != null && x.thco3 != null){
+    if (x.hco3 < 1 || x.hco3 > 40 || x.thco3 > 30) rows.push(resRow('Bicarbonate deficit', '<span class="tone-warn">Check the bicarbonate values (mmol/L).</span>'));
+    else if (x.thco3 <= x.hco3) rows.push(resRow('Bicarbonate deficit', '<span class="sub">The target is not above the measured bicarbonate.</span>'));
+    else {
+      const gap = x.thco3 - x.hco3, lo = 0.5 * x.wt * gap, hi = 0.7 * x.wt * gap;
+      rows.push(resRow('Bicarbonate deficit', `<span class="big">${Math.round(lo)}–${Math.round(hi)} mEq</span><span class="sub">Space × weight × (${x.thco3} − ${x.hco3}), with a space of 0.5 L/kg (the safer starting point) to 0.7 L/kg. A rough guide: the true space widens as bicarbonate falls. Give it in steps, aim for partial correction, and repeat the gas. Sepsis trials gave no more than 500 mEq in 24 hours.</span>`));
+    }
+  }
+  return `<dl class="results">${rows.join('')}</dl>`;
+}
+const FLUID_FILLS = {
+  hypo:   {sex:'f', age:'young', wt:60, na:116, target:120, inf:'513', k:'', hco3:'', thco3:''},
+  hyper:  {sex:'m', age:'young', wt:70, na:168, target:158, inf:'0',   k:'', hco3:'', thco3:''},
+  bicarb: {sex:'m', age:'young', wt:70, na:'',  target:'',  inf:'154', k:'', hco3:7,  thco3:10},
+  maint:  {sex:'m', age:'young', wt:70, na:141, target:'',  inf:'77',  k:20, hco3:'', thco3:''}
+};
+
+/* ---------- Learning modules ---------- */
+// Widgets are written into a section's body as {{name}}; calculator links as {{calc:example}}.
+const FLUID_TABLE = [
+  ['grp', `Reference`],
+  [`Plasma`, 140, 4, 103, `Bicarbonate 25`, 290],
+  ['grp', `Isotonic crystalloids`],
+  [`0.9% saline`, 154, 0, 154, `None`, 308],
+  [`Lactated Ringer's`, 130, 4, 109, `Lactate 28; calcium 2.7`, 273],
+  [`Plasma-Lyte A`, 140, 5, 98, `Acetate 27, gluconate 23; magnesium 3`, 294],
+  [`Isotonic bicarbonate (150 mEq in 1 L D5W)`, 150, 0, 0, `Bicarbonate 150`, `About isotonic`],
+  ['grp', `Colloids`],
+  [`5% albumin`, `130–160`, `—`, `—`, `Albumin 5 g/100 mL (iso-oncotic)`, `—`],
+  [`25% albumin`, `130–160`, `—`, `—`, `Albumin 25 g/100 mL (hyperoncotic)`, `—`],
+  ['bad', `6% hetastarch in saline`, 154, 0, 154, `Starch: contraindicated in critically ill adults, including sepsis`, 309],
+  ['grp', `Hypotonic and hypertonic`],
+  [`0.45% saline`, 77, 0, 77, `None`, 154],
+  [`D5W`, 0, 0, 0, `Dextrose 50 g/L`, 252],
+  [`3% saline`, 513, 0, 513, `None`, 1027]
+];
+const BICARB_USES = [
+  [`Normal-gap acidosis from GI or kidney bicarbonate loss`, `Reasonable when severe`],
+  [`Tricyclic or other sodium-channel-blocker cardiotoxicity`, `Recommended: bolus toward a serum pH of 7.45–7.55`],
+  [`Salicylate poisoning`, `Isotonic infusion to alkalinize the urine; keep potassium replaced`],
+  [`Hyperkalemia`, `Not first-line; mainly when a metabolic acidosis coexists`],
+  [`Diabetic ketoacidosis`, `Only if the pH is below 7.0`],
+  [`Cardiac arrest`, `Not routine; reserve for hyperkalemia or sodium-channel-blocker overdose`]
+];
+// Rated maximum flows, short peripheral catheters under gravity (Petitpas et al.).
+const FLOWS = [[`14 gauge`, 330], [`16 gauge`, 193], [`18 gauge`, 95], [`20 gauge`, 61]];
+const FLOW_MAX = 350, FLOW_SET = 200;
+// Where 1 L ends up at equilibrium, textbook model, 70 kg man: total body water 42 L,
+// intracellular 28 L, interstitial 10.5 L, plasma 3.5 L.
+const COMPARTMENTS = {
+  d5w:  {name:`D5W`, icf:667, isf:250, plasma:83, note:`The dextrose is metabolized and leaves free water, which spreads through all body water: only about 1 mL in 12 stays in the plasma.`},
+  half: {name:`0.45% saline`, icf:333, isf:500, plasma:167, note:`Half a liter of isotonic saline plus half a liter of free water. About a third ends up inside cells.`},
+  ns:   {name:`0.9% saline`, icf:0, isf:750, plasma:250, note:`Isotonic fluid stays outside cells and spreads through the extracellular space, of which plasma is about a quarter. In sepsis, with a damaged glycocalyx, even less stays, and it leaves sooner.`},
+  alb:  {name:`5% albumin`, icf:0, isf:0, plasma:1000, note:`In the textbook model, iso-oncotic albumin stays in the plasma. In blinded trials, though, about 1.3–1.4 L of crystalloid did the work of 1 L of colloid, so in practice much of it leaves too.`}
+};
+
+function flowWidget(){
+  const pct = v => (100 * v / FLOW_MAX).toFixed(1);
+  const rows = FLOWS.map(([name, v]) => `<div class="flow-row" title="${name}: about ${v} mL/min, 1 L in about ${fmt(1000 / v)} minutes">
+      <span class="f-name">${name}</span>
+      <span class="flow-track" style="--ref:${pct(FLOW_SET)}%"><span class="flow-bar" style="width:${pct(v)}%"></span></span>
+      <span class="f-val">${v} mL/min<small>1 L in about ${fmt(1000 / v, 0)} min</small></span>
+    </div>`).join('');
+  return `<figure class="widget" role="group" aria-labelledby="flow-h">
+    <h5 id="flow-h">Rated maximum flow of short peripheral IVs</h5>
+    <div class="flow">${rows}
+      <div class="flow-ref" style="--ref:${pct(FLOW_SET)}%"><span>┆ A standard infusion set tops out near ${FLOW_SET} mL/min</span></div>
+    </div>
+    <p class="w-note">Manufacturer maximums under gravity (Petitpas et al.). Real flows are lower. The tubing, needle-free connectors and the catheter's length all cut flow, and a pressure bag raises it through every device. A standard central line's 16-gauge lumen runs slower than a 20-gauge peripheral IV.</p>
+  </figure>`;
+}
+function compartmentWidget(sel){
+  const k = COMPARTMENTS[sel] ? sel : 'ns', c = COMPARTMENTS[k];
+  const chips = Object.entries(COMPARTMENTS).map(([key, f]) =>
+    `<button class="chip" data-comp="${key}" aria-pressed="${key === k}">${f.name}</button>`).join('');
+  const box = (name, size, ml) => `<div><span class="c-name">${name}</span> <span class="c-size">${size}</span>
+      <span class="c-ml">${ml} mL</span><span class="c-bar" aria-hidden="true"><span style="width:${ml / 10}%"></span></span></div>`;
+  return `<div class="widget" role="group" aria-labelledby="comp-h">
+    <h5 id="comp-h">Where 1 liter ends up</h5>
+    <div class="comp-chips" role="group" aria-label="Choose a fluid">${chips}</div>
+    <div class="comp" aria-live="polite">${box('Inside cells', '28 L', c.icf)}${box('Interstitial', '10.5 L', c.isf)}${box('Plasma', '3.5 L', c.plasma)}</div>
+    <p class="w-note">${c.note} Textbook model at equilibrium for a 70 kg man (total body water 42 L).</p>
+  </div>`;
+}
+function fluidTableWidget(){
+  const body = FLUID_TABLE.map(r => {
+    if (r[0] === 'grp') return `<tr class="grp"><th colspan="6" scope="colgroup">${r[1]}</th></tr>`;
+    const bad = r[0] === 'bad', [name, na, k, cl, buf, osm] = bad ? r.slice(1) : r;
+    return `<tr class="${bad ? 'bad-row' : ''}"><th scope="row">${name}</th><td class="n">${na}</td><td class="n">${k}</td><td class="n hl">${cl}</td><td>${buf}</td><td class="n">${osm}</td></tr>`;
+  }).join('');
+  return `<div class="table-wrap"><table class="data-table">
+    <caption class="sr-only">Composition of common IV fluids, mEq/L</caption>
+    <thead><tr><th scope="col">Fluid (mEq/L)</th><th scope="col">Na</th><th scope="col">K</th><th scope="col">Cl</th><th scope="col">Buffer or other</th><th scope="col">mOsm/L</th></tr></thead>
+    <tbody>${body}</tbody></table></div>`;
+}
+function bicarbTableWidget(){
+  return `<div class="table-wrap"><table class="data-table">
+    <thead><tr><th scope="col">Setting</th><th scope="col">Current position</th></tr></thead>
+    <tbody>${BICARB_USES.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table></div>`;
+}
+const CALC_LABELS = {hypo:`Try her numbers in the sodium calculator`, hyper:`Try his numbers in the water-deficit calculator`, bicarb:`Try Bed 5's numbers in the bicarbonate calculator`, maint:`Try it in the maintenance calculator`};
+
+const MODULES = [
+{
+  id: 'fluids', updated: '2026-12-28', caseId: 'fluids',
+  title: `Fluids and access`,
+  intro: `Eight short sections, each with a check question: vascular access, resuscitation fluid, when to stop, bicarbonate, maintenance fluid, hyponatremia, hypernatremia and albumin in cirrhosis. Bed 5 is the matching patient.`,
+  status: `Draft: not yet reviewed by faculty`,
+  goals: [
+    `Choose vascular access that matches the speed and type of therapy, including when peripheral vasopressors and intraosseous access are appropriate.`,
+    `Choose the type, volume and endpoints of resuscitation fluid in sepsis, and recognize when to stop.`,
+    `Know when sodium bicarbonate is indicated, and what it can and can't do.`,
+    `Prescribe adult maintenance fluid as a drug, with a dose, a duration and a stop date.`,
+    `Apply the principles of sodium correction in severe hyponatremia from SIADH and in hypernatremia.`,
+    `Know the evidence-based indications for albumin in cirrhosis, and the harms of using it outside them.`
+  ],
+  sections: [
+    {
+      id: 'access', title: `Vascular access: what makes a line fast`, short: `Access`,
+      body: `<p>Flow through a catheter rises steeply with its width and falls with its length. By the Hagen–Poiseuille equation, laminar flow scales with the fourth power of the radius. Bench studies confirm the direction but not the size of the effect, because flow at clinical rates isn't fully laminar. A smaller gauge number is a wider catheter. Central lines are sized in French, where a bigger number is wider.</p>
+{{flow}}
+<ul>
+<li><b>Short and wide wins.</b> Two 16–18 gauge peripheral IVs in proximal veins are the resuscitation line.</li>
+<li><b>A standard multilumen central line is slow.</b> Its 14-gauge lumen runs about as fast as an 18-gauge peripheral IV, and its 16-gauge lumen slower than a 20-gauge.</li>
+<li><b>The tubing is often the limit.</b> A standard set tops out near 200 mL/min and a rapid-infuser set near 800. Needle-free connectors can cut flow by 41–75%, so take them off for rapid resuscitation, and use a pressure bag.</li>
+<li><b>Introducer sheaths</b> (8.5–9 French) give the highest flows. They're for hemorrhage with a rapid infuser, not for sepsis. Their flow collapses once a catheter is threaded through or a connector is added.</li>
+</ul>
+<h4>When peripheral access is hard</h4>
+<ul>
+<li>Ultrasound guidance improves first-pass success in difficult access. It doesn't help, and may hurt, when veins are easy.</li>
+<li>Intraosseous access is reasonable after failed IV attempts. With a pressure bag it can reach about 150 mL/min, but flow varies widely by site and patient.</li>
+<li><b>Vasopressors don't have to wait for a central line.</b> The 2026 sepsis guideline suggests starting them peripherally under a protocol: confirm a good IV, check the site often, and have a plan for extravasation. The pooled complication rate was about 6%, on very low certainty evidence. In one protocolized series of 635 patients, half never needed a central line and none needed surgery for extravasation.</li>
+<li>A central line becomes reasonable for prolonged or high-dose vasopressors. The subclavian site has the lowest rates of infection and thrombosis but more pneumothorax; avoid it in patients likely to need dialysis access.</li>
+</ul>`,
+      checks: [{
+        q: `A patient in septic shock has a triple-lumen central line (16-gauge distal lumen) and a 20-gauge IV in the hand. You need to give 2 L quickly. What's the best move?`,
+        options: [
+          {t:`Run both liters through the central line's distal lumen, since central access is the fastest route.`, v:'wrong', f:`A long 16-gauge central lumen flows slower than a short 20-gauge peripheral IV. Length matters as well as width.`},
+          {t:`Place two short 18-gauge peripheral IVs and run the fluid through them on pressure bags, without needle-free connectors.`, v:'best', f:`Short, wide catheters are fastest. Removing connectors and adding a pressure bag raises flow through any device.`},
+          {t:`Run it through the 20-gauge hand IV on a pressure bag.`, v:'partial', f:`A pressure bag helps, but a 20-gauge is rated for only about 61 mL/min under gravity, so each liter takes at least 16 minutes. Get bigger access as well.`},
+          {t:`Ask for an 8.5 French introducer sheath.`, v:'wrong', f:`Sheaths are for hemorrhage, when liters are needed in minutes. Placing one is a central procedure that delays treatment, and sepsis doesn't need that flow.`}
+        ]
+      }],
+      key: `<b>Two short, large-bore peripheral IVs</b> outperform a standard central line for volume. Remove needle-free connectors and use a pressure bag. <b>Start norepinephrine peripherally</b> rather than waiting for central access.`,
+      refs: [`Berman et al., Transfusion 2020`, `McPherson et al., Anesth Analg 2009`, `Jayanthi and Dabke, Injury 2006`, `Petitpas et al., Crit Care 2016`, `Reddick et al., Emerg Med J 2011`, `Khoyratty et al., J Clin Anesth 2016`, `Smeltz et al., Anaesth Intensive Care 2024`, `Tada et al., Cochrane 2022`, `Surviving Sepsis Campaign 2026`, `Yerke et al., Chest 2024`, `O'Grady, NEJM 2023 (central line infection prevention)`]
+    },
+    {
+      id: 'choice', title: `Choosing a resuscitation fluid`, short: `Which fluid`,
+      body: `<p><b>Tonicity decides where it goes.</b> Isotonic fluid stays in the extracellular space. Hypotonic fluid spreads through all body water, and most of it leaves the circulation. Choose a fluid below to see where 1 liter ends up.</p>
+{{compartments}}
+<p><b>Composition decides the side effects.</b> 0.9% saline carries 154 mEq/L of chloride, half again as much as plasma. Balanced crystalloids are closer to plasma.</p>
+{{fluidTable}}
+<h4>Crystalloid first, balanced over saline</h4>
+<p>The 2026 sepsis guideline recommends crystalloid as first-line fluid (strong) and suggests balanced crystalloid over saline (conditional, moderate certainty). The exception is traumatic brain injury, where saline is advised.</p>
+<ul>
+<li>SMART (15,802 ICU adults): major adverse kidney events 14.3% versus 15.4% with balanced fluid, and lower 30-day mortality in the sepsis subgroup.</li>
+<li>BaSICS and PLUS: no mortality difference.</li>
+<li>Pooled: relative risk of death 0.96 (95% CI 0.91–1.01), with worse outcomes from balanced fluid in traumatic brain injury.</li>
+</ul>
+<p>The benefit is small, and it appears largest when large volumes are given.</p>
+<p><b>Lactated Ringer's in kidney or liver disease.</b> The old advice to avoid it has weak support. Saline's acidosis shifts potassium out of cells, and in kidney-transplant trials, balanced fluid caused no more hyperkalemia than saline. The FDA label still advises avoiding lactated Ringer's in severe renal or hepatic impairment, so know both positions.</p>
+<h4>Colloids are not first-line</h4>
+<ul>
+<li><b>Albumin is safe but hasn't lowered mortality.</b> In SAFE, 4% albumin and saline gave the same 28-day mortality, and albumin was harmful in traumatic brain injury. In ALBIOS, 20% albumin didn't lower mortality. The guideline suggests crystalloid alone. Albumin may be appropriate after large crystalloid volumes or in cirrhosis.</li>
+<li><b>Starches are contraindicated.</b> In 6S, starch raised 90-day mortality (51% vs 43%) and dialysis use. The FDA label says not to use starches in critically ill adults, including those with sepsis. The guideline recommends against them (strong, high certainty) and suggests against gelatin.</li>
+<li><b>Colloids expand volume less than taught.</b> In blinded trials, about 1.3–1.4 L of crystalloid did the work of 1 L of colloid, not 3–5 L.</li>
+</ul>`,
+      checks: [{
+        q: `For which patient would you choose 0.9% saline over a balanced crystalloid for resuscitation?`,
+        options: [
+          {t:`A woman with AKI and a potassium of 5.8 mmol/L`, v:'wrong', f:`Lactated Ringer's contains 4 mEq/L of potassium, but balanced fluid hasn't caused more hyperkalemia than saline. Saline's acidosis shifts potassium out of cells.`},
+          {t:`A man in septic shock who has already had 4 L`, v:'wrong', f:`Large volumes are where the benefit of balanced fluid appears largest.`},
+          {t:`A woman with severe liver disease`, v:'partial', f:`The label advises avoiding lactated Ringer's in severe hepatic impairment, so this is defensible, but the evidence behind the caution is weak. Another balanced fluid, such as Plasma-Lyte, avoids the lactate.`},
+          {t:`A man with severe traumatic brain injury and hypotension`, v:'best', f:`Traumatic brain injury is the exception. Balanced fluids were associated with worse outcomes there, and the guideline advises saline. Lactated Ringer's is slightly hypotonic (273 mOsm/L).`}
+        ]
+      }],
+      key: `Isotonic crystalloid first: <b>balanced over saline</b> (a small benefit, largest at high volumes), and <b>saline in traumatic brain injury</b>. <b>Never starch.</b> Albumin is safe but isn't first-line outside cirrhosis.`,
+      refs: [`Surviving Sepsis Campaign 2026`, `SMART (Semler et al., NEJM 2018)`, `BaSICS (Zampieri et al., JAMA 2021)`, `PLUS (Finfer et al., NEJM 2022)`, `Hammond et al., NEJM Evidence 2022`, `BEST-Living (Zampieri et al., Lancet Respir Med 2024)`, `BEST-Fluids (Collins et al., Lancet 2023)`, `SAFE (Finfer et al., NEJM 2004)`, `ALBIOS (Caironi et al., NEJM 2014)`, `6S (Perner et al., NEJM 2012)`, `Myburgh and Mythen, NEJM 2013`, `FDA prescribing information: lactated Ringer's, Plasma-Lyte A, hetastarch`]
+    },
+    {
+      id: 'amount', title: `How much fluid, and when to stop`, short: `How much`,
+      body: `<p><b>A note on terms.</b> Under Sepsis-3, sepsis is life-threatening organ dysfunction caused by a dysregulated response to infection. Septic shock is sepsis needing vasopressors to keep the MAP at 65 or higher, with a lactate above 2 mmol/L despite adequate volume. "Severe sepsis" and early goal-directed therapy are retired. In ProCESS, ARISE and ProMISe, and their patient-level meta-analysis, protocolized early goal-directed therapy didn't lower mortality and cost more.</p>
+<h4>The first 3 hours</h4>
+<p>Give at least 30 mL/kg of crystalloid within 3 hours for sepsis with hypoperfusion (conditional, low certainty), as rapid boluses (commonly 500 mL) with reassessment after each. If hypotension persists during or after the first bolus, start norepinephrine, peripherally if needed, for a MAP of 65.</p>
+<h4>After that, ask two questions</h4>
+<ol>
+<li><b>Is the patient fluid-responsive?</b> Use a dynamic test: a passive leg raise or small fluid challenge that raises stroke volume, or the echo velocity-time integral, by 10–15% or more. Not the central venous pressure: its ability to predict a response is close to chance (area under the curve 0.56).</li>
+<li><b>Is the patient still hypoperfused?</b> Follow capillary refill and the lactate trend. Don't keep giving fluid only to normalize the lactate.</li>
+</ol>
+<p>Give more only when both answers are yes. <b>Liberal or restrictive?</b> Either is acceptable. CLASSIC, CLOVERS, ARISE FLUIDS and PITSTOP-Fluids found no outcome difference between giving more fluid and giving less fluid with earlier vasopressors.</p>
+<h4>Why edema follows large-volume resuscitation</h4>
+<p>Isotonic crystalloid spreads through the extracellular space, of which plasma is about a quarter, and in sepsis even less stays. The endothelial glycocalyx is damaged, and under the revised Starling model, fluid that has filtered out returns through the lymph rather than being reabsorbed. Colloids slow filtration but don't pull edema back. Each extra liter buys a short-lived rise in preload and a longer-lived rise in tissue edema. Once the acute phase is over, the 2026 guideline suggests active fluid removal.</p>`,
+      checks: [{
+        q: `Two hours into septic shock, a patient has had 30 mL/kg. MAP is 63 on low-dose norepinephrine, capillary refill is 4 seconds and lactate is 3.8 (from 4.5). A passive leg raise raises his VTI by 4%. What next?`,
+        options: [
+          {t:`Another 1 L bolus, since he's still hypoperfused.`, v:'wrong', f:`He's hypoperfused but not fluid-responsive. More volume won't raise his cardiac output; it will add edema.`},
+          {t:`Place a central line and give fluid to a CVP of 8–12.`, v:'wrong', f:`The CVP predicts fluid response close to chance, and CVP-targeted protocols didn't improve survival.`},
+          {t:`No more fluid: titrate norepinephrine and keep following perfusion.`, v:'best', f:`Not fluid-responsive, so support the pressure with a vasopressor, keep treating the cause, and keep reassessing capillary refill and the lactate trend.`},
+          {t:`Give 25% albumin, which will stay in the vessels better than crystalloid.`, v:'partial', f:`It's still volume for a patient who isn't fluid-responsive, and albumin hasn't improved survival in sepsis. The reasoning about where colloid goes is partly right; the decision isn't.`}
+        ]
+      }],
+      key: `After 30 mL/kg, give fluid only to a patient who is <b>both fluid-responsive and still hypoperfused</b>. Test with a passive leg raise or a small challenge. <b>The CVP doesn't answer the question.</b> Liberal and restrictive strategies have performed the same.`,
+      refs: [`Sepsis-3 (Singer et al., JAMA 2016)`, `PRISM Investigators, NEJM 2017`, `Surviving Sepsis Campaign 2026`, `Marik and Cavallazzi, Crit Care Med 2013`, `CLASSIC (Meyhoff et al., NEJM 2022)`, `CLOVERS (Shapiro et al., NEJM 2023)`, `ARISE FLUIDS (Peake et al., NEJM 2026)`, `PITSTOP-Fluids (Scales et al., JAMA 2026)`, `Woodcock and Woodcock, Br J Anaesth 2012`, `Malbrain et al., Ann Intensive Care 2018`]
+    },
+    {
+      id: 'bicarb', title: `Sodium bicarbonate`, short: `Bicarbonate`,
+      body: `<p><b>Treat the cause first.</b> Antibiotics, source control, perfusion and adequate ventilation correct a lactic acidosis. If saline is adding a hyperchloremic acidosis, stop it and switch to a balanced crystalloid.</p>
+<h4>What the trials show</h4>
+<ul>
+<li><b>BICAR-ICU</b> (389 patients, pH 7.20 or lower): no difference in the primary outcome overall. In patients with stage 2–3 AKI, 28-day mortality was 46% versus 63%, and dialysis use was lower.</li>
+<li><b>BICARICU-2</b> (640 patients with severe acidemia and stage 2–3 AKI): 90-day mortality 62.1% versus 61.7%. Dialysis use fell from 50% to 35%.</li>
+<li><b>SODa-BIC</b> (500 patients on vasopressors, pH below 7.30, placebo-controlled): no difference in major adverse kidney events.</li>
+</ul>
+<p>Pooled, bicarbonate doesn't lower mortality but lowers dialysis use by about 30%. Dialysis decisions in those trials were unblinded. In the two French trials combined, patients with a pH of 7.10 or lower had lower mortality with bicarbonate (relative risk 0.80), a subgroup finding that needs confirmation.</p>
+<p><b>The guideline.</b> The 2026 sepsis guideline suggests against bicarbonate to improve hemodynamics or reduce vasopressor needs. It suggests bicarbonate for septic shock with a pH of 7.2 or lower plus stage 2–3 AKI (conditional, very low certainty). That replaces the older rule of giving it below a pH of 7.1.</p>
+<h4>How to give it</h4>
+<ul>
+<li><b>Trial regimen:</b> 4.2% bicarbonate, 125–250 mL (about 62–125 mEq) over 30 minutes, repeated to a pH of 7.30, with no more than 1 L (500 mEq) in 24 hours.</li>
+<li><b>Isotonic option:</b> 150 mEq in 1 L of D5W over 1–2 hours, then repeat the gas. Use it when the volume is welcome.</li>
+<li><b>The deficit formula</b> (space × weight × (target − measured bicarbonate)) is a rough guide only. A space of 0.5 L/kg is a safer start than 0.7. The true space widens as bicarbonate falls and can't be predicted in the individual. Aim for partial correction.</li>
+</ul>
+{{calc:bicarb}}
+<h4>Cautions</h4>
+<ul>
+<li>Bicarbonate generates CO₂. Raise minute ventilation, or the PaCO₂ will climb and offset the gain.</li>
+<li>Ionized calcium and potassium fall. Check both.</li>
+<li>Each dose is a sodium and volume load.</li>
+<li>Give it through its own line. It is incompatible with catecholamine infusions and precipitates with calcium.</li>
+</ul>
+<h4>Other indications</h4>
+{{bicarbTable}}`,
+      checks: [{
+        q: `Which patient has the clearest case for bicarbonate?`,
+        options: [
+          {t:`Septic shock, pH 7.22, rising norepinephrine, normal kidney function. You hope to improve the vasopressor response.`, v:'wrong', f:`The guideline suggests against bicarbonate to improve hemodynamics or reduce vasopressor needs, and this patient has no AKI.`},
+          {t:`Diabetic ketoacidosis with a pH of 7.08.`, v:'wrong', f:`In DKA, bicarbonate is reserved for a pH below 7.0. Insulin and fluid clear the ketoacids.`},
+          {t:`Cardiac arrest, 10 minutes into CPR, with no known hyperkalemia or overdose.`, v:'wrong', f:`Not routine in cardiac arrest. Reserve it for hyperkalemia or sodium-channel-blocker overdose.`},
+          {t:`Septic shock, pH 7.12, creatinine tripled from baseline, oliguric.`, v:'best', f:`A pH of 7.2 or lower with stage 2–3 AKI is the group in which the guideline suggests bicarbonate (conditional, very low certainty), mainly to lower the chance of needing dialysis.`}
+        ]
+      }],
+      key: `<b>Bicarbonate lowers dialysis use, not mortality.</b> Consider it for a <b>pH of 7.2 or lower with stage 2–3 AKI</b>, not for blood pressure. Raise ventilation, check calcium and potassium, and give it through its own line. Other uses: sodium-channel-blocker toxicity, salicylates, and severe normal-gap acidosis; in DKA, only below a pH of 7.0.`,
+      refs: [`BICAR-ICU (Jaber et al., Lancet 2018)`, `BICARICU-2 (Jung et al., JAMA 2025)`, `SODa-BIC (Serpa Neto et al., NEJM 2026)`, `Fosset et al., Crit Care 2026`, `Surviving Sepsis Campaign 2026`, `Adrogué and Madias, NEJM 1998`, `Sodium bicarbonate injection prescribing information`, `2025 AHA adult advanced life support guideline (Wigginton et al., Circulation 2025)`, `2024 hyperglycemic crises consensus report`]
+    },
+    {
+      id: 'maint', title: `Maintenance fluid is a drug`, short: `Maintenance`,
+      body: `<p><b>First ask whether the patient needs any.</b> After resuscitation, the direction is toward fluid removal. In ICU patients, maintenance fluid and fluid creep (drug diluents and flushes) deliver more volume, sodium and chloride than resuscitation fluid does. Count what's already going in, and restart enteral intake as soon as possible.</p>
+<h4>If maintenance is needed</h4>
+<ul>
+<li><b>Don't use the pediatric rule.</b> The 100/50/20 mL/kg (Holliday–Segar, or 4-2-1) method was derived from the caloric needs of children. For a 70 kg adult it gives about 2,500 mL a day.</li>
+<li><b>Adults (UK NICE guidance):</b> 25–30 mL/kg/day of water; about 1 mmol/kg/day each of sodium, potassium and chloride; and 50–100 g/day of glucose to limit starvation ketosis.</li>
+</ul>
+{{calc:maint}}
+<h4>Isotonic or hypotonic?</h4>
+<p>The evidence in adults is thin, and experts disagree.</p>
+<ul>
+<li><b>For isotonic:</b> acutely ill patients have many triggers for vasopressin release, and hypotonic fluid can cause hospital-acquired hyponatremia.</li>
+<li><b>For hypotonic:</b> in TOPMAST, maintenance fluid with 154 mmol/L of sodium left patients about 1.4 L more positive at 72 hours, with more hyperchloremia, than fluid with 54 mmol/L. The lower-sodium fluid caused only mild, asymptomatic hyponatremia.</li>
+</ul>
+<h4>Write it like a drug</h4>
+<ul>
+<li>A dose, a duration and a stop date. Reassess every day, and stop when the patient can take fluid enterally.</li>
+<li>Check the sodium daily, and switch to an isotonic fluid if it falls.</li>
+<li>Replace nasogastric and other losses separately.</li>
+<li>Hold potassium in oliguria or hyperkalemia, and use dextrose cautiously in diabetes.</li>
+</ul>`,
+      checks: [{
+        q: `A 50 kg woman is NPO after surgery. She's euvolemic, with normal kidney function and no IV drugs running. Which daily maintenance order fits adult guidance?`,
+        options: [
+          {t:`2.1 L a day, by the 4-2-1 rule.`, v:'wrong', f:`That's the pediatric rule (100/50/20 mL/kg/day gives 2,100 mL for 50 kg), about 42 mL/kg/day, well above adult needs.`},
+          {t:`0.9% saline at 125 mL/h.`, v:'wrong', f:`3 L and 462 mmol of sodium a day: about 60 mL/kg of water and 9 mmol/kg of sodium, when she needs about 1.`},
+          {t:`About 1.25–1.5 L a day, with potassium and 50–100 g of glucose, a daily sodium check and a stop date.`, v:'best', f:`25–30 mL/kg/day for 50 kg is 1,250–1,500 mL. How much sodium to put in it is where experts disagree: NICE's 1 mmol/kg/day points to a hypotonic fluid, while the risk of hospital-acquired hyponatremia argues for more sodium. Either way, check the sodium daily.`},
+          {t:`D5W at 60 mL/h.`, v:'partial', f:`The volume (1.44 L) and glucose (72 g) are right, but there's no sodium or potassium. Over several days that risks hyponatremia and hypokalemia.`}
+        ]
+      }],
+      key: `Adult maintenance fluid: <b>25–30 mL/kg/day</b>, about <b>1 mmol/kg/day</b> of sodium, potassium and chloride, and <b>50–100 g/day of glucose</b>. Count fluid creep first. Check the sodium daily, review daily, and set a stop date.`,
+      refs: [`NICE CG174, Intravenous fluid therapy in adults in hospital`, `Van Regenmortel et al., Intensive Care Med 2018`, `TOPMAST (Van Regenmortel et al., Intensive Care Med 2019)`, `Moritz and Ayus, NEJM 2015`, `Malbrain et al., Ann Intensive Care 2018`]
+    },
+    {
+      id: 'hypo', title: `Severe hyponatremia`, short: `Hyponatremia`,
+      body: `<p class="example">A 42-year-old, 60 kg woman with known SIADH comes in after a seizure. Her sodium is 112 mmol/L, urine osmolality 600 mOsm/kg, urine sodium 90 and urine potassium 40. Her family says she became confused last night. The ED team is about to infuse a liter of normal saline, and she begins to seize again.</p>
+<h4>Why saline makes SIADH worse</h4>
+<p>The kidney excretes the infused salt in a small volume of concentrated urine and keeps the water. At a urine osmolality of 600, the 308 mOsm in a liter of saline leave in about 500 mL of urine. About 500 mL of water is retained, and her sodium falls to about 110.</p>
+<h4>Seizures: give a hypertonic bolus now</h4>
+<ul>
+<li>Seizures from hyponatremia mean cerebral edema. The risk of herniation outweighs the risk of osmotic demyelination.</li>
+<li><b>Dose:</b> 150 mL of 3% saline over 20 minutes, repeated once or twice (European guideline), or 100 mL over 10 minutes, up to three times (US expert panel). Weight-based dosing is 2 mL/kg, which is 120 mL for her.</li>
+<li><b>Goal:</b> a rise of 4–6 mmol/L in the first hours. That is enough to stop seizures and reverse impending herniation.</li>
+<li>A peripheral IV is acceptable; don't wait for a central line. Recheck the sodium after each bolus.</li>
+<li>Boluses beat a calculated slow infusion as the first step. In SALSA, bolus dosing reached the early target more often and needed re-lowering less often, with similar rates of overcorrection.</li>
+</ul>
+<h4>Limits, and the dispute about them</h4>
+<ul>
+<li><b>Limits:</b> no more than 10–12 mmol/L in any 24 hours, and 18 in 48 hours. For patients at high risk of osmotic demyelination, no more than 8 in 24 hours. High-risk features are a sodium of 105 or lower, alcohol use disorder, malnutrition, hypokalemia and advanced liver disease. She has none.</li>
+<li><b>The dispute:</b> in large cohorts, demyelination was rare (0.05% of admissions with a sodium below 130) and often followed slow correction, and slower correction was associated with higher mortality. These studies are observational and confounded by illness severity, and experts still advise controlled correction in high-risk patients.</li>
+<li>Both overcorrection and undercorrection carry risk. <b>Aim to reach the daily goal, not just to stay under the limit.</b></li>
+</ul>
+<h4>After the emergency</h4>
+<ul>
+<li>The Adrogué–Madias formula predicts the change from 1 L of a fluid: (infusate Na + infusate K − serum Na) ÷ (total body water + 1). For her at a sodium of 116, 1 L of 3% saline raises it about 12.8 mmol/L, so a further rise of 4 needs about 310 mL. The formula assumes no urine output, and the measured rise often exceeds the prediction, so check the sodium every 2 hours.</li>
+<li><b>If she overshoots:</b> re-lower with D5W at 3 mL/kg (which lowers sodium about 1 mmol/L) plus desmopressin 2–4 mcg IV or subcutaneously every 6–8 hours. A brisk water diuresis is less likely in chronic SIADH than when a reversible cause, such as hypovolemia or a thiazide, has been removed.</li>
+</ul>
+{{calc:hypo}}
+<h4>Then treat the SIADH</h4>
+<ul>
+<li><b>Fluid restriction</b> is first-line, but it will probably fail when the urine osmolality is above 500 or the urine sodium plus potassium exceeds the serum sodium, as hers does. In a randomized trial, restriction to 1 L a day raised sodium only about 3 mmol/L by day 3.</li>
+<li><b>Oral urea</b>, 15–30 g a day, increases water excretion. In a 2026 cohort it matched tolvaptan for reaching a sodium above 130, with less overcorrection (3.2% vs 10.8%) and far lower cost. Taste is the main limit.</li>
+<li><b>Tolvaptan</b> works but must be started in hospital, with no fluid restriction for the first 24 hours and frequent sodium checks. The label start is 15 mg once daily; many clinicians start at 7.5 mg in SIADH, which is off-label. Don't give it for more than 30 days, to patients with liver disease, or together with hypertonic saline.</li>
+<li><b>Salt tablets with a loop diuretic</b> are no longer favored. In EFFUSE-FLUID, adding furosemide, with or without salt tablets, to fluid restriction didn't raise sodium more and caused more hypokalemia and kidney injury.</li>
+<li><b>SGLT2 inhibitors</b> raised sodium in small trials of empagliflozin. This is an off-label, emerging option.</li>
+</ul>`,
+      checks: [{
+        q: `She seizes again as the saline is spiked. What do you recommend?`,
+        options: [
+          {t:`Stop the saline. Give 150 mL of 3% saline over 20 minutes, recheck her sodium, and repeat if she's still seizing.`, v:'best', f:`A hypertonic bolus treats the cerebral edema. Aim for a rise of 4–6 mmol/L in the first hours, through a peripheral IV if that's what you have.`},
+          {t:`Run the liter of normal saline quickly to raise her sodium.`, v:'wrong', f:`With a urine osmolality of 600, she excretes the salt and keeps about half the water. Her sodium falls to about 110.`},
+          {t:`Start 3% saline as an infusion calculated to raise her sodium by 10 over 24 hours.`, v:'partial', f:`Right fluid, too slow for an active seizure. Start with boluses: in SALSA, they reached the early target more often than a slow infusion.`},
+          {t:`Give lorazepam and restrict her fluid to 1 L a day.`, v:'wrong', f:`A benzodiazepine may be needed while the bolus runs, but it doesn't treat the cerebral edema, and fluid restriction raises sodium by only about 3 mmol/L over days.`}
+        ]
+      }, {
+        q: `After two boluses she stops seizing, and her sodium is 116 at 2 hours. On a slow 3% infusion it reaches 120 by 6 hours, and she is more alert. What now?`,
+        options: [
+          {t:`Continue the 3% saline to a sodium of 130, since the 24-hour limit is 12.`, v:'wrong', f:`She has already risen 8, her symptoms have improved, and the European guideline stops hypertonic saline when symptoms improve, when the total rise reaches 10, or at a sodium of 130. Continuing risks blowing through the limit.`},
+          {t:`Stop the 3% saline and give D5W with desmopressin to bring her back down to 118.`, v:'partial', f:`Re-lowering is for exceeding the limit, and she hasn't. Pulling her back adds undercorrection risk without benefit. Do have the plan ready, though.`},
+          {t:`Switch to 0.9% saline at 100 mL/h for a slower, steadier rise.`, v:'wrong', f:`Isotonic saline doesn't raise sodium in SIADH with concentrated urine, and it can lower it.`},
+          {t:`Stop the 3% saline. Keep her at 122 or below until 24 hours from the start, check her sodium every 4–6 hours, and watch her urine output.`, v:'best', f:`She has risen 8 in 6 hours. Holding at 122 or below keeps the first-day rise at 10 or less. Watch for a water diuresis, which is less likely in chronic SIADH, and have D5W and desmopressin ready if she overshoots.`}
+        ]
+      }],
+      key: `Severe symptoms: a <b>3% saline bolus now</b>, aiming for a <b>rise of 4–6 mmol/L</b> in the first hours. Then a daily goal as well as a daily limit (<b>10–12 in 24 hours; 8 if at high risk</b>). <b>Never give isotonic saline for SIADH with concentrated urine.</b>`,
+      refs: [`Adrogué et al., JAMA 2022 (hyponatremia review)`, `European clinical practice guideline on hyponatremia (Spasovski et al., Eur J Endocrinol 2014)`, `US expert panel recommendations (Verbalis et al., Am J Med 2013)`, `SALSA (Baek et al., JAMA Intern Med 2021)`, `MacMillan et al., NEJM Evidence 2023`, `Ayus et al., JAMA Intern Med 2025`, `Mark et al., Ann Intern Med 2026`, `Sterns and Rondon-Berrios, Am J Kidney Dis 2025`, `Garrahy et al., J Clin Endocrinol Metab 2020`, `Heller et al., Nephrol Dial Transplant 2026 (urea vs tolvaptan)`, `EFFUSE-FLUID (Krisanapan et al., Am J Kidney Dis 2020)`, `Refardt et al., J Am Soc Nephrol 2020`, `Tolvaptan prescribing information`]
+    },
+    {
+      id: 'hyper', title: `Hypernatremia`, short: `Hypernatremia`,
+      body: `<p class="example">A 45-year-old, 70 kg man with profound cognitive impairment and a PEG tube is admitted to the ICU obtunded, with a sodium of 168 mmol/L. He is hemodynamically stable.</p>
+<p>He has lost water in excess of sodium, so the treatment is water.</p>
+<h4>Estimate the deficit</h4>
+<p>Water deficit = total body water × (current Na ÷ target Na − 1). With a total body water of 42 L (0.6 × 70), he needs 6.7 L to reach 145 and 8.4 L to reach 140. A fall of 10 on the first day needs about 2.7 L. The formula ignores ongoing insensible and urinary losses, so the real requirement is higher, and it assumes pure water loss.</p>
+{{calc:hyper}}
+<h4>How fast?</h4>
+<p>The traditional rule for hypernatremia of unknown duration is a fall of about 10–12 mmol/L per day, to avoid cerebral edema. That fear comes mainly from infants. In adults:</p>
+<ul>
+<li>Chart review of an ICU cohort found no case of cerebral edema from rapid correction, and correction faster than 0.5 mmol/L per hour was not associated with higher mortality.</li>
+<li>In a cohort of 4,265 adults, slower correction was associated with higher 30-day mortality. A 2025 meta-analysis found no major neurologic complications from faster correction.</li>
+</ul>
+<p>These data are observational. The practical lesson is that <b>under-treatment is the common error</b>. Aim for a fall of about 10–12 mmol/L on the first day, and don't accept a sodium that isn't moving.</p>
+<h4>Day 1 plan</h4>
+<ul>
+<li><b>Enteral water if the gut works.</b> About 550 mL every 4 hours by PEG gives 3.3 L a day and avoids a glucose load.</li>
+<li>If the gut can't be used, give D5W at about 150 mL/h. That is 7.5 g of glucose an hour, so check glucose with each sodium and treat hyperglycemia, which causes an osmotic diuresis and more water loss.</li>
+<li>Recheck the sodium every 4–6 hours and adjust. If it isn't falling as expected, look for ongoing free-water loss in the urine.</li>
+<li>Don't use isotonic saline unless he becomes hemodynamically unstable.</li>
+</ul>`,
+      checks: [{
+        q: `Which first-day order fits best?`,
+        options: [
+          {t:`1 L of 0.9% saline first, since he's dehydrated.`, v:'wrong', f:`He's hemodynamically stable. His problem is water, not salt: saline at 154 mmol/L is barely hypotonic to a sodium of 168 and gives him almost no free water.`},
+          {t:`Free water by PEG, lowering his sodium by no more than 8 mmol/L a day to avoid cerebral edema.`, v:'partial', f:`Right route, borrowed limit. A ceiling of 8 a day comes from hyponatremia. Adult data suggest faster correction of hypernatremia is safe, and slower correction was associated with higher mortality.`},
+          {t:`Free water by PEG, about 550 mL every 4 hours, with sodium checks every 4–6 hours, aiming for a fall of 10–12 by tomorrow.`, v:'best', f:`That's about 3.3 L a day, covering the 2.7 L deficit for a fall of 10 plus some ongoing losses, without a glucose load.`},
+          {t:`0.45% saline at 100 mL/h.`, v:'wrong', f:`Only half of each liter is free water, so this gives about 1.2 L of free water a day: less than half of what a fall of 10 needs, before ongoing losses.`}
+        ]
+      }],
+      key: `Hypernatremia: <b>give water</b>, enterally if the gut works. Estimate the deficit, add ongoing losses, aim for about <b>10–12 mmol/L on the first day</b>, and recheck every 4–6 hours. <b>The common error is correcting too slowly.</b>`,
+      refs: [`Adrogué and Madias, NEJM 2000 (hypernatremia)`, `Chauhan et al., Clin J Am Soc Nephrol 2019`, `Feigin et al., JAMA Netw Open 2023`, `Kitisin et al., J Crit Care 2025`]
+    },
+    {
+      id: 'albumin', title: `Albumin in cirrhosis`, short: `Albumin`,
+      body: `<p class="example">A 40-year-old, 60 kg woman with decompensated cirrhosis and ascites is admitted with sepsis. Paracentesis shows 600 nucleated cells with a neutrophil predominance: spontaneous bacterial peritonitis (ascitic neutrophils above 250/mm³).</p>
+<h4>Three evidence-based indications</h4>
+<ol>
+<li><b>Spontaneous bacterial peritonitis.</b> 1.5 g/kg within 6 hours of diagnosis and 1 g/kg on day 3, with antibiotics. For her, that is 90 g (360 mL of 25% albumin), then 60 g (240 mL). In the original trial this lowered renal impairment from 33% to 10%, and in-hospital mortality from 29% to 10%. The benefit is greatest in patients with kidney injury or jaundice at diagnosis.</li>
+<li><b>Large-volume paracentesis.</b> 6–8 g per liter removed when more than 5 L is drained. This prevents post-paracentesis circulatory dysfunction and hyponatremia. A survival benefit has been shown only against other plasma expanders, not against no treatment. In acute-on-chronic liver failure, give albumin even for smaller taps.</li>
+<li><b>AKI and hepatorenal syndrome.</b> Hepatorenal syndrome with AKI no longer requires a fixed creatinine threshold. As a volume challenge, stop diuretics and give albumin 1 g/kg a day (maximum 100 g) to see whether kidney function recovers. Traditional guidance runs this for 48 hours; the 2024 ADQI and International Club of Ascites consensus shortens it to 24 hours and doesn't require fluid in a patient who is already volume-overloaded. This point is still debated. Treatment is a vasoconstrictor with albumin 20–40 g a day, replacing the old "25 g twice daily". Reassess volume status daily, and stop albumin at any sign of overload.</li>
+</ol>
+<p><b>Terlipressin</b> was FDA-approved in 2022. In CONFIRM it reversed hepatorenal syndrome in 32% versus 17%, but didn't improve survival, and respiratory failure was more common (14% vs 5%). The labeled dose is 0.85 mg IV every 6 hours. Don't start it if the oxygen saturation is below 90%, avoid it in grade 3 acute-on-chronic liver failure, and expect little benefit above a creatinine of 5 mg/dL. Norepinephrine is an alternative in the ICU. Midodrine with octreotide is less effective and is used only when the others are unavailable.</p>
+<h4>Where albumin doesn't help, and can harm</h4>
+<ul>
+<li><b>Raising the serum albumin.</b> In ATTIRE, daily albumin to keep the level at 3 g/dL or higher in hospitalized patients with decompensated cirrhosis didn't reduce infection, kidney dysfunction or death, and caused more pulmonary edema.</li>
+<li><b>Infections other than peritonitis.</b> Trials show no survival benefit and more pulmonary edema.</li>
+<li>The 2024 international albumin guideline suggests albumin in cirrhosis only for large-volume paracentesis and spontaneous bacterial peritonitis.</li>
+</ul>
+<p><b>Her sepsis resuscitation.</b> Use balanced crystalloid, guided by the same dynamic assessment as any septic patient. Albumin may be added in cirrhosis. In two single-center trials, albumin reversed hypotension faster than crystalloid without a clear survival benefit, and 20% albumin caused more pulmonary complications.</p>`,
+      checks: [{
+        q: `She has spontaneous bacterial peritonitis, and her creatinine has risen from 0.9 to 1.6 mg/dL. What albumin do you give?`,
+        options: [
+          {t:`25 g twice daily until her serum albumin is above 3 g/dL.`, v:'wrong', f:`Targeting a serum albumin level didn't reduce infection, kidney dysfunction or death in ATTIRE, and it caused more pulmonary edema. Dose albumin by indication, not by level.`},
+          {t:`1 g/kg a day for 2 days as an AKI volume challenge, then reassess.`, v:'partial', f:`That's the AKI challenge dose. With peritonitis, use the trial regimen, which gives more on the first day. Her kidney injury is exactly where the peritonitis regimen helps most.`},
+          {t:`90 g (1.5 g/kg) within 6 hours, then 60 g (1 g/kg) on day 3, with antibiotics.`, v:'best', f:`The peritonitis regimen. In the original trial it lowered renal impairment from 33% to 10% and in-hospital mortality from 29% to 10%. The benefit is greatest in patients with kidney injury or jaundice at diagnosis, like her.`},
+          {t:`None: in cirrhosis, albumin is only for large-volume paracentesis.`, v:'wrong', f:`Spontaneous bacterial peritonitis is one of the three evidence-based indications, and her AKI makes the benefit larger.`}
+        ]
+      }],
+      key: `Albumin in cirrhosis: <b>spontaneous bacterial peritonitis</b> (1.5 g/kg within 6 hours, 1 g/kg on day 3), <b>large-volume paracentesis</b> (6–8 g/L when more than 5 L is removed), and <b>AKI or hepatorenal syndrome</b>. <b>Not to raise a low albumin level</b>, and not for other infections.`,
+      refs: [`Sort et al., NEJM 1999`, `AASLD 2021 ascites, SBP and HRS guidance (Biggins et al., Hepatology)`, `AGA clinical practice update on vasoactive drugs and albumin in cirrhosis (Garcia-Tsao et al., Gastroenterology 2024)`, `AASLD 2024 ACLF guidance (Karvellas et al., Hepatology)`, `ADQI–ICA consensus on AKI in cirrhosis (Nadim et al., J Hepatol 2024)`, `CONFIRM (Wong et al., NEJM 2021)`, `Terlivaz (terlipressin) prescribing information`, `ATTIRE (China et al., NEJM 2021)`, `International albumin guideline (Callum et al., Chest 2024)`, `FRISC (Philips et al., Hepatol Int 2021)`, `ALPS (Maiwall et al., J Hepatol 2022)`]
+    }
+  ],
+  keyPoints: [
+    `Two short, large-bore peripheral IVs outperform a standard central line for volume. Remove needle-free connectors and use a pressure bag.`,
+    `Start norepinephrine peripherally. Don't wait for a central line.`,
+    `Sepsis with hypoperfusion: about 30 mL/kg of balanced crystalloid, then fluid only for a patient who is fluid-responsive and still hypoperfused. The central venous pressure doesn't answer that question.`,
+    `Starches are contraindicated. Albumin is not first-line outside cirrhosis.`,
+    `Bicarbonate lowers dialysis use, not mortality. Consider it for a pH of 7.2 or lower with stage 2–3 AKI.`,
+    `Adult maintenance fluid is 25–30 mL/kg/day, with a stop date. Count fluid creep.`,
+    `Severe symptomatic hyponatremia: a 3% saline bolus, a 4–6 mmol/L early rise, and a daily goal as well as a daily limit. Never give isotonic saline for SIADH with concentrated urine.`,
+    `Hypernatremia: the common error is correcting too slowly.`,
+    `Albumin in cirrhosis: peritonitis, large-volume paracentesis, and kidney injury or hepatorenal syndrome. Not to raise a low albumin level.`
+  ],
+  uncertain: [
+    `How much of the small benefit of balanced crystalloid applies at moderate volumes`,
+    `Liberal versus restrictive fluid after the first 30 mL/kg`,
+    `The dialysis benefit of bicarbonate (dialysis decisions in the trials were unblinded) and its mortality effect at a pH of 7.1 or lower`,
+    `Isotonic versus hypotonic maintenance fluid in adults`,
+    `Correction limits for hyponatremia, given observational data linking slower correction to higher mortality`,
+    `Safe correction rates for hypernatremia in adults (observational data only)`,
+    `The length of the albumin challenge in AKI with cirrhosis (24 versus 48 hours), and whether it is needed in an overloaded patient`
+  ]
+}
+];
+function getModule(id){ return MODULES.find(m => m.id === id); }
+function newModProgress(){ return {at:0, tried:{}, revealed:{}, comp:'ns'}; }
+function checkSolved(m, p, si, qi){
+  const t = p.tried[`${si}-${qi}`] || [];
+  return t.some(oi => m.sections[si].checks[qi].options[oi].v === 'best');
+}
+function sectionDone(m, p, si){ return m.sections[si].checks.every((_, qi) => checkSolved(m, p, si, qi)); }
+function firstTryCount(m, p){
+  let n = 0, f = 0;
+  m.sections.forEach((s, si) => s.checks.forEach((q, qi) => {
+    n++;
+    const t = p.tried[`${si}-${qi}`] || [];
+    if (t.length && q.options[t[0]].v === 'best' && !p.revealed[`${si}-${qi}`]) f++;
+  }));
+  return {n, f};
+}
+
+function moduleListHTML(){
+  return `<div class="board-head"><h2>Learning modules</h2></div>
+    <p class="board-intro">Short readings built around the decisions in the cases, with a check question in each section and links to the matching calculators. Each module ends with a patient to practice on.</p>
+    <div class="mod-list">${MODULES.map(m => {
+      const p = state.mods[m.id], n = m.sections.length, done = p ? m.sections.filter((_, si) => sectionDone(m, p, si)).length : 0;
+      const nq = m.sections.reduce((a, s) => a + s.checks.length, 0);
+      return `<div class="mod-card">
+        <div><h3>${m.title}<span class="tag">${m.status}</span></h3><p>${m.intro}</p>
+          <p class="mod-meta">${n} sections, ${nq} check questions. Last updated <time datetime="${m.updated}">${fmtDate(m.updated)}</time>.</p></div>
+        <div class="bed-act"><span class="bed-status">${p ? `${done} of ${n} sections checked` : `${n} sections`}</span>
+          <button class="btn" data-mod="${m.id}">${p ? 'Continue' : 'Start'}<span class="sr-only">: ${m.title}</span></button></div>
+      </div>`;
+    }).join('')}</div>`;
+}
+
+function lessonBody(m, p, s){
+  return s.body
+    .replace('{{flow}}', flowWidget())
+    .replace('{{compartments}}', compartmentWidget(p.comp))
+    .replace('{{fluidTable}}', fluidTableWidget())
+    .replace('{{bicarbTable}}', bicarbTableWidget())
+    .replace(/\{\{calc:(\w+)\}\}/g, (_, k) => `<p class="calc-link"><button class="btn-quiet" data-calc="${k}">${CALC_LABELS[k]}</button></p>`);
+}
+function checkHTML(m, p, si, qi){
+  const q = m.sections[si].checks[qi], key = `${si}-${qi}`, tried = p.tried[key] || [], solved = checkSolved(m, p, si, qi);
+  const opts = q.options.map((o, oi) => {
+    const t = tried.includes(oi), V = VERDICT[o.v];
+    return `<div class="opt ${t ? 'v-' + o.v : ''}">
+      <button class="opt-btn" data-ck="${key}" data-oi="${oi}" ${solved || t ? 'disabled' : ''}><span class="opt-letter" aria-hidden="true">${LETTERS[oi]}</span><span class="opt-text"><span class="sr-only">Option ${LETTERS[oi]}: </span>${o.t}</span></button>
+      ${t ? `<div class="opt-fb" id="mfb-${key}-${oi}" tabindex="-1"><p class="verdict"><span aria-hidden="true">${V.icon}</span> ${V.label}</p><p>${o.f}</p></div>` : ''}
+    </div>`;
+  }).join('');
+  const wrong = tried.filter(oi => q.options[oi].v !== 'best').length;
+  return `<div class="check-q">
+    <p class="check-label">Check yourself${m.sections[si].checks.length > 1 ? ` (${qi + 1} of ${m.sections[si].checks.length})` : ''}</p>
+    <h4 class="question" id="mq-${key}" tabindex="-1">${q.q}</h4>
+    <div class="options" role="group" aria-labelledby="mq-${key}">${opts}</div>
+    ${!solved && wrong ? `<div class="step-aux"><button class="link-btn" data-reveal="${key}">Show me the answer</button></div>` : ''}
+  </div>`;
+}
+function moduleTOC(m, p){
+  const items = m.sections.map((s, i) => {
+    const done = sectionDone(m, p, i), cur = p.at === i;
+    return `<li class="${[done ? 'is-solved' : '', cur ? 'is-current' : ''].join(' ').trim()}"><button data-sec="${i}" ${cur ? 'aria-current="step"' : ''}><span class="dot"></span><span class="tl-time">${s.short}</span><span class="tl-sub">${done ? 'Checked' : cur ? 'Reading' : ''}</span></button></li>`;
+  });
+  const cur = p.at === 'summary';
+  items.push(`<li class="${cur ? 'is-current' : ''}"><button data-sec="summary" ${cur ? 'aria-current="step"' : ''}><span class="dot"></span><span class="tl-time">Key points</span><span class="tl-sub"></span></button></li>`);
+  return `<nav class="timeline" aria-label="Module sections"><ol>${items.join('')}</ol></nav>`;
+}
+function moduleSummaryHTML(m, p){
+  const {n, f} = firstTryCount(m, p), c = m.caseId && getCase(m.caseId);
+  return `<section class="summary" aria-labelledby="msum-h">
+    <h3 id="msum-h" tabindex="-1">Key points: ${m.title}</h3>
+    <p class="score"><b>${f} of ${n}</b> check questions right on the first try.</p>
+    <ol class="takeaways">${m.keyPoints.map((k, i) => `<li><span class="tk-time">${i + 1}</span><span class="tk-text">${k}</span></li>`).join('')}</ol>
+    <h4>Where the evidence is still uncertain</h4>
+    <ul class="discuss">${m.uncertain.map(q => `<li>${q}</li>`).join('')}</ul>
+    <div class="next-row">
+      ${c ? `<button class="btn" data-open="${c.id}">Practice on a patient: Bed ${c.bed}</button>` : ''}
+      <button class="btn-quiet" data-act="mods">Back to the modules</button>
+    </div>
+  </section>`;
+}
+function moduleHTML(m, p){
+  const head = `<div class="case-head" id="mod-top">
+      <button class="link-btn" data-act="mods">Back to the modules</button>
+      <h2 tabindex="-1">${m.title}<span class="tag">${m.status}</span></h2>
+      <p>${m.intro}</p>
+      ${p.at === 0 ? `<ul class="mod-goals">${m.goals.map(g => `<li>${g}</li>`).join('')}</ul>` : ''}
+    </div>`;
+  if (p.at === 'summary') return head + `<div class="case-grid">${moduleTOC(m, p)}${moduleSummaryHTML(m, p)}</div>`;
+  const si = p.at, s = m.sections[si], last = si === m.sections.length - 1, done = sectionDone(m, p, si);
+  return head + `<div class="case-grid">${moduleTOC(m, p)}
+    <article class="lesson" aria-labelledby="ms-${si}">
+      <p class="step-time">Section ${si + 1} of ${m.sections.length}</p>
+      <h3 id="ms-${si}" tabindex="-1">${s.title}</h3>
+      <div class="lesson-body">${lessonBody(m, p, s)}</div>
+      ${s.checks.map((_, qi) => checkHTML(m, p, si, qi)).join('')}
+      ${done ? `<div class="keypoint"><h4>Key point</h4><p>${s.key}</p></div>` : ''}
+      <p class="refs">Sources: ${s.refs.join('; ')}</p>
+      <div class="next-row">
+        <button class="btn" data-sec="${last ? 'summary' : si + 1}">${last ? 'Finish: key points' : 'Next section'}</button>
+        ${si > 0 ? `<button class="btn-quiet" data-sec="${si - 1}">Previous section</button>` : ''}
+      </div>
+    </article></div>`;
+}
+
 /* ---------- DOM wiring ---------- */
 function init(){
   const $ = (s, el = document) => el.querySelector(s);
@@ -1745,12 +2542,38 @@ function init(){
 
   function go(view){
     state.view = view;
-    ['board', 'case', 'tools', 'rounds'].forEach(v => { $('#view-' + v).hidden = v !== view; });
+    ['board', 'case', 'learn', 'tools', 'rounds'].forEach(v => { $('#view-' + v).hidden = v !== view; });
     const navKey = view === 'case' ? 'board' : view;
     $$('.nav button').forEach(b => {
       if (b.dataset.view === navKey) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     if (view === 'board') renderBoard();
+    if (view === 'learn') renderLearn();
+  }
+  function renderLearn(){
+    const m = state.modId && getModule(state.modId);
+    $('#view-learn').innerHTML = m ? moduleHTML(m, state.mods[m.id]) : moduleListHTML();
+  }
+  function toModTop(focusSel){
+    const top = document.getElementById('mod-top') || $('#view-learn');
+    top.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'});
+    const f = focusSel && $(focusSel);
+    if (f) f.focus({preventScroll: true});
+  }
+  function openModule(id){
+    if (!state.mods[id]) state.mods[id] = newModProgress();
+    state.modId = id;
+    go('learn');
+    toModTop('#mod-top h2');
+  }
+  function tryCheck(key, oi){
+    const m = getModule(state.modId), p = state.mods[m.id], [si, qi] = key.split('-').map(Number);
+    if (checkSolved(m, p, si, qi)) return;
+    const t = p.tried[key] || (p.tried[key] = []);
+    if (!t.includes(oi)) t.push(oi);
+    renderLearn();
+    const fb = document.getElementById(`mfb-${key}-${oi}`);
+    if (fb){ fb.focus({preventScroll: true}); fb.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest'}); }
   }
   function renderBoard(){
     $('#board').innerHTML = boardHTML();
@@ -1824,6 +2647,30 @@ function init(){
   $('#board').addEventListener('click', e => {
     const b = e.target.closest('button[data-open]'); if (b) openCase(b.dataset.open);
   });
+  $('#view-learn').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.mod){ openModule(b.dataset.mod); return; }
+    if (b.dataset.open){ openCase(b.dataset.open); return; }
+    if (b.dataset.act === 'mods'){ state.modId = null; renderLearn(); window.scrollTo(0, 0); return; }
+    const m = state.modId && getModule(state.modId); if (!m) return;
+    const p = state.mods[m.id];
+    if (b.dataset.ck !== undefined){ tryCheck(b.dataset.ck, +b.dataset.oi); return; }
+    if (b.dataset.reveal !== undefined){
+      const [si, qi] = b.dataset.reveal.split('-').map(Number);
+      p.revealed[b.dataset.reveal] = true;
+      tryCheck(b.dataset.reveal, m.sections[si].checks[qi].options.findIndex(o => o.v === 'best'));
+      return;
+    }
+    if (b.dataset.comp){
+      p.comp = b.dataset.comp; renderLearn();
+      const again = $(`#view-learn [data-comp="${b.dataset.comp}"]`); if (again) again.focus();
+      return;
+    }
+    if (b.dataset.sec !== undefined){
+      p.at = b.dataset.sec === 'summary' ? 'summary' : +b.dataset.sec;
+      renderLearn(); toModTop(p.at === 'summary' ? '#msum-h' : `#ms-${p.at}`);
+    }
+  });
   $('#view-case').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     const c = getCase(state.caseId), p = state.progress[c.id];
@@ -1893,6 +2740,28 @@ function init(){
   $('#tool-hemo').addEventListener('input', renderHemo);
   $('#tool-hemo').addEventListener('change', renderHemo);
 
+  // Sodium, water, and bicarbonate
+  const renderFluid = () => {
+    $('#fluid-out').innerHTML = fluidHTML({sex: $('#fl-sex').value, age: $('#fl-age').value, wt: num('fl-wt'), na: num('fl-na'),
+      target: num('fl-target'), inf: $('#fl-inf').value, k: num('fl-k'), hco3: num('fl-hco3'), thco3: num('fl-thco3')});
+  };
+  $('#tool-fluid').addEventListener('input', renderFluid);
+  $('#tool-fluid').addEventListener('change', renderFluid);
+  // Calculator examples, from the Calculators tab or from a learning module.
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button[data-calc]'); if (!b) return;
+    const x = FLUID_FILLS[b.dataset.calc]; if (!x) return;
+    const ids = {sex:'fl-sex', age:'fl-age', wt:'fl-wt', na:'fl-na', target:'fl-target', inf:'fl-inf', k:'fl-k', hco3:'fl-hco3', thco3:'fl-thco3'};
+    Object.entries(ids).forEach(([k, id]) => { document.getElementById(id).value = x[k]; });
+    renderFluid();
+    if (state.view !== 'tools'){
+      go('tools');
+      const t = document.getElementById('tool-fluid');
+      t.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'});
+      $('#fluid-h').setAttribute('tabindex', '-1'); $('#fluid-h').focus({preventScroll: true});
+    }
+  });
+
   // "Use Bed N's numbers"
   document.addEventListener('click', e => {
     const b = e.target.closest('button[data-fill]'); if (!b) return;
@@ -1900,7 +2769,7 @@ function init(){
     if (b.dataset.fill === 'vent'){
       set('v-sex', 'm'); set('v-height', 178); set('v-hunit', 'cm'); set('v-pplat', 29); set('v-peep', 16); set('v-pao2', 76); set('v-fio2', 0.8);
       renderVent();
-    } else {
+    } else if (b.dataset.fill === 'hemo'){
       set('h-sbp', 82); set('h-dbp', 44); set('h-hr', 124); set('h-wt', 72); set('h-wunit', 'kg'); set('h-ne', 22); set('h-neunit', 'min');
       renderHemo();
     }
@@ -1916,7 +2785,7 @@ function init(){
   $('#checks').addEventListener('change', updateCount);
   $('#check-clear').addEventListener('click', () => { $$('#checks input').forEach(i => { i.checked = false; }); updateCount(); });
 
-  renderBoard(); renderABG(); renderVent(); renderHemo(); updateCount();
+  renderBoard(); renderABG(); renderVent(); renderHemo(); renderFluid(); updateCount();
 }
 
 if (typeof document !== 'undefined') init();
