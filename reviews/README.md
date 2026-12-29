@@ -66,3 +66,15 @@ The items as the review listed them:
 - Decision 7: furosemide 40 mg IV for fluid overload after septic shock is outside the label's named indications.
 - Decision 7: he has a contrast CT on the day furosemide starts. Some faculty would wait for the morning creatinine; decide whether to accept that answer.
 - Decision 7: the NICE CG174 figures, especially glucose 50–100 g/day, still need checking against the guideline itself.
+
+Bed 6 (heparin-induced thrombocytopenia) and its learning module (added December 29, 2026) were built from a December 2026 OpenEvidence revision of the 2011–2012 HIT chapter, kept privately by the case author. Neither has yet had a faculty or OpenEvidence review of the final text. Choices made by Claude Code when building them, for the author to check:
+
+- The chapter's original authors are not named on the site.
+- The patient's stent was moved to 3 years ago (stable disease, on aspirin), and her earlier heparin exposure to a COPD admission 2 months ago. The chapter had an MI with PCI 2 months before an elective hip replacement, which the 2024 ACC/AHA perioperative guideline (reaffirmed 2026) would usually delay.
+- The case continues past the chapter's questions: argatroban titration, platelets before a drain removal, the ELISA result (OD 2.4), the switch to rivaroxaban, and a discharge plan. These values were chosen for illustration.
+- Baseline aPTT is 28 s (the chapter said 20 s). Fibrinogen, liver tests and the platelet trend were added.
+- Left out because they could not be confirmed: the chapter's "42% of patients labeled for suspected HIT did not have it" (attributed to Chatterjee et al., 2026) and the pooled "352 patients, 6.4% thrombosis, 3.9% bleeding" (attributed to Galyfos et al., 2026). Both papers exist; the specific figures were not checked against the full text.
+- The chapter's "310-patient cohort" on platelet transfusion was replaced with Goel et al., Blood 2015 (a national cohort).
+- "Thompson et al., JACC 2026" is cited as the 2024 ACC/AHA perioperative guideline, reaffirmed in 2026.
+- The bivalirudin renal dosing is shown as "one published scheme"; doses differ between protocols.
+- New: a HIT calculator (4Ts score, Cockcroft–Gault, argatroban rate, bivalirudin and fondaparinux doses).

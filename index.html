@@ -355,7 +355,22 @@ main{padding:32px 0 56px}
 .comp .c-bar{display:block;height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden;margin-top:4px}
 .comp .c-bar span{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0}
 @media (max-width:560px){.comp{grid-template-columns:1fr}.flow-row,.flow-ref{grid-template-columns:64px minmax(0,1fr) 108px}}
+.ft-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 14px;padding:10px 0;border-top:1px solid var(--rule)}
+.ft-row:first-of-type{margin-top:10px}
+.ft-name{font-weight:650;font-size:14px;padding-top:6px}
+.ft-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ft-opt{display:flex;gap:8px;align-items:flex-start;text-align:left;border:1px solid var(--rule);border-radius:10px;background:var(--ground);color:var(--ink);padding:8px 10px;font:inherit;font-size:13.5px;line-height:1.35;cursor:pointer}
+.ft-opt b{font-family:var(--num);font-size:17px;line-height:1.1;min-width:12px}
+.ft-opt:hover{border-color:var(--accent)}
+.ft-opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.ft-out{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--rule)}
+.ft-out .big{display:block;font-family:var(--num);font-size:22px;font-variant-numeric:tabular-nums}
+.ft-out .sub{display:block;font-size:14px;color:var(--ink-soft);margin-top:2px}
+#tool-hit .widget{margin:0 0 16px}
+@media (max-width:720px){.ft-row{grid-template-columns:1fr}.ft-name{padding-top:0}}
+@media (max-width:480px){.ft-opts{grid-template-columns:1fr}}
 .table-wrap{overflow-x:auto;margin:12px 0 16px}
+.data-table.wide{min-width:680px}
 .data-table{border-collapse:collapse;width:100%;font-family:var(--ui);font-size:14.5px;line-height:1.4}
 .data-table th,.data-table td{padding:7px 10px;border-top:1px solid var(--rule);text-align:left;vertical-align:top}
 .data-table thead th{border-top:0;font-size:13px;color:var(--ink-soft);font-weight:650}
@@ -476,6 +491,22 @@ footer p{margin:0 0 6px;max-width:84ch}
         </div>
         <div id="fluid-out" aria-live="polite"></div>
       </section>
+
+      <section class="tool wide" id="tool-hit" aria-labelledby="hit-h">
+        <h2 id="hit-h">Heparin-induced thrombocytopenia</h2>
+        <p class="tool-intro">The 4Ts score, kidney function, and starting doses of the non-heparin anticoagulants. Doses are starting points from labeling and guidelines: check them against your institution's HIT protocol.</p>
+        <div class="examples"><button class="chip" data-calc="hit">Use Bed 6's numbers</button><button class="chip" data-act="hit-clear">Clear</button></div>
+        <div id="hit-ft"></div>
+        <div class="fields">
+          <div class="field"><label for="hit-sex">Sex</label><select id="hit-sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+          <div class="field"><label for="hit-age">Age (years)</label><input id="hit-age" type="number" inputmode="decimal" placeholder="60"></div>
+          <div class="field"><label for="hit-wt">Weight (kg)</label><input id="hit-wt" type="number" inputmode="decimal" placeholder="70"></div>
+          <div class="field"><label for="hit-cr">Creatinine (mg/dL)</label><input id="hit-cr" type="number" step="0.1" inputmode="decimal" placeholder="1.0"></div>
+          <div class="field"><label for="hit-dose">Argatroban (mcg/kg/min)</label><input id="hit-dose" type="number" step="0.05" inputmode="decimal" placeholder="0.5"></div>
+          <div class="field"><label for="hit-conc">Argatroban bag (mg/mL)</label><input id="hit-conc" type="number" step="0.1" inputmode="decimal" placeholder="1"></div>
+        </div>
+        <div id="hit-out" aria-live="polite"></div>
+      </section>
     </div>
   </section>
 
@@ -511,7 +542,7 @@ footer p{margin:0 0 6px;max-width:84ch}
 
 <footer>
   <div class="wrap">
-    <p>For education and practice only, using fictional patients; not for decisions about real patients. Thresholds and doses follow guidance current to December 2026, including the Surviving Sepsis Campaign 2026, the IDSA 2025 complicated UTI guideline, the ATS 2024 ARDS update, the 2024 hyperglycemic crises consensus, the ADA 2027 Standards of Care, and Baveno VII and VIII. Where no dose is given (for example, lorazepam for alcohol withdrawal or parenteral thiamine), use your local protocol. Local protocols take priority.</p>
+    <p>For education and practice only, using fictional patients; not for decisions about real patients. Thresholds and doses follow guidance current to December 2026, including the Surviving Sepsis Campaign 2026, the IDSA 2025 complicated UTI guideline, the ATS 2024 ARDS update, the 2024 hyperglycemic crises consensus, the ADA 2027 Standards of Care, Baveno VII and VIII, and the ASH 2018 and British Society for Haematology 2024 guidelines on heparin-induced thrombocytopenia. Where no dose is given (for example, lorazepam for alcohol withdrawal or parenteral thiamine), use your local protocol. Local protocols take priority.</p>
     <p>Progress is kept only while this page is open.</p>
   </div>
 </footer>
@@ -527,7 +558,10 @@ const DOMAINS = {
   hepatology: 'Portal hypertension',
   transitions: 'Transitions of care',
   access: 'Vascular access',
-  fluids: 'Fluid therapy'
+  fluids: 'Fluid therapy',
+  diagnosis: 'Diagnostic reasoning',
+  anticoag: 'Anticoagulation',
+  transfusion: 'Transfusion'
 };
 
 const CASES = [
@@ -1348,6 +1382,181 @@ const CASES = [
       refs: [`NICE CG174, Intravenous fluid therapy in adults in hospital`, `Van Regenmortel et al., Intensive Care Med 2018 (fluid creep)`, `TOPMAST (Van Regenmortel et al., Intensive Care Med 2019)`, `Moritz and Ayus, NEJM 2015 (maintenance fluids)`, `Malbrain et al., Ann Intensive Care 2018`, `Surviving Sepsis Campaign 2026 (Prescott et al., Crit Care Med): fluid removal`, `FACTT (ARDS Clinical Trials Network, NEJM 2006): conservative vs liberal fluid in acute lung injury`, `Semler et al., J Intensive Care Med 2020 (conservative fluid pilot trial after sepsis resuscitation; 12-hour vasopressor rule)`, `Zhuang et al., BMC Infect Dis 2026 (timing and rate of fluid removal after septic shock; cohort)`, `Shahn et al., Br J Anaesth 2021 (delaying diuretics after vasopressors; cohort)`, `Wang et al., Transl Androl Urol 2025 (early vs delayed loop diuretics in sepsis; cohort with the opposite result)`, `2026 ESC heart failure guideline (Køber et al., Eur Heart J): first furosemide dose and response targets, borrowed from heart failure`, `Furosemide injection prescribing information (FDA)`, `Yu et al., PLoS One 2022 (non-occlusive mesenteric ischemia in critically ill patients)`, `Bala et al., World Society of Emergency Surgery guideline 2022 (acute mesenteric ischemia)`, `Lawson et al., Curr Gastroenterol Rep 2024 (ileus in critical illness)`]
     }
   ]
+},
+{
+  id: 'hit', bed: 6, updated: '2026-12-29',
+  title: `A falling platelet count and a swollen leg, six days after a hip replacement`,
+  oneLiner: `67-year-old woman, 70 kg, with severe COPD and coronary artery disease (a drug-eluting stent 3 years ago, on aspirin). She couldn't be extubated after an elective right hip replacement and has been ventilated in the ICU since. On post-op day 6 her platelets have halved overnight and her left leg is swollen.`,
+  focus: `Heparin-induced thrombocytopenia: recognizing it among the many causes of a low ICU platelet count, the 4Ts score and testing, choosing a non-heparin anticoagulant, platelets and procedures, the switch to an oral drug, and what to tell her about heparin in the future`,
+  discussion: [
+    `Most low platelet counts in the ICU are not HIT. What made this one different, and which single feature would have changed your mind if it had been missing?`,
+    `Her platelet fall was 50% from yesterday's count and 55% from her pre-op count. Which baseline does the 4Ts score use, and did the choice change what you did?`,
+    {q:`Would you have chosen argatroban or bivalirudin for her? What would make you switch from one to the other?`, note:`No randomized trial compares them. Argatroban is cleared by the liver and bivalirudin mostly by the kidneys and by plasma enzymes, so organ function usually decides. Bivalirudin is preferred for urgent cardiac surgery.`},
+    {q:`Her ELISA optical density was 2.4. Did she need a functional assay at all?`, note:`ASH 2018 says a functional assay may be unnecessary with a high 4Ts score and an OD above 2.0, but many labs and hematologists still send one, especially when the diagnosis will follow the patient for life. Both choices are defensible.`},
+    `Who will see her allergy label in five years, and what do they need it to say?`,
+    `Which decisions in this case rest on randomized trials, and which on cohorts, physiology or expert opinion?`
+  ],
+  uncertain: [
+    `The best argatroban starting dose in critically ill patients (the label says 2 mcg/kg/min; ICU cohorts and the guideline support 0.5 or lower)`,
+    `DOACs and fondaparinux in acute HIT, which rest on cohorts and case series (very low certainty), with few unstable patients`,
+    `Whether platelet transfusion causes thrombosis in HIT (observational data are confounded by illness severity)`,
+    `When a functional assay can be skipped, and the rare HIT case with a negative serotonin release assay`,
+    `How long to treat isolated HIT (ASH 2018 and the 2024 British guideline differ)`,
+    `Whether to continue aspirin alongside full anticoagulation in stable coronary disease, which is extrapolated from atrial fibrillation trials`,
+    `How well the 4Ts score performs in ICU patients, where other causes are almost always possible (a 2024 multicenter cohort found it missed 9% of cases)`
+  ],
+  steps: [
+    {
+      time: `Post-op day 6`, domain: 'diagnosis', multi: true,
+      vitals: {hr:85, sbp:125, dbp:70, spo2:98, o2:`Ventilator`, rr:16, temp:37.2},
+      vent: [[`Mode`,`VC-AC`],[`VT`,`400 mL`],[`Rate`,`16`],[`PEEP`,`8`],[`FiO₂`,`0.4`]],
+      drips: [[`Heparin`,`5,000 units subcutaneously every 8 hours (prophylaxis), since the day of surgery`]],
+      scene: `She had an elective right total hip replacement 6 days ago. Her oxygen needs were too high to extubate her, and she has been ventilated in the ICU since. Her post-op antibiotics stopped after 24 hours. This morning the nurse noticed her left calf is swollen and tender, and a painful dark patch where her heparin is injected. The surgical team asks you to see her.`,
+      labs: [[`Platelets`,`90 ×10⁹/L (180 yesterday)`,'low'],[`Hematocrit`,`27% (30% two days ago; 34% before surgery)`,'low'],[`INR`,`0.9`,''],[`aPTT`,`28 s`,''],[`Fibrinogen`,`420 mg/dL`,''],[`Creatinine`,`1.6 mg/dL (1.0 before surgery)`,'high']],
+      findings: [[`Platelet trend (×10⁹/L)`,`200 before surgery; 150 on day 1; 165 on day 3; 180 on day 5; 90 today.`],[`Blood smear`,`No schistocytes. No platelet clumping.`],[`Skin`,`A tender 3 × 3 cm purple patch with central necrosis at an injection site on the left lower abdomen.`],[`Leg Doppler`,`Occlusive thrombus in the left popliteal vein. The right leg is clear.`]],
+      voice: {who:`Surgical resident`, line:`She's critically ill after a big operation, so the low platelets are probably consumption. Can we just keep her heparin going and bump it up for the clot?`},
+      question: `Which of these point toward heparin-induced thrombocytopenia (HIT)?`,
+      hint: `Think about when the count fell, by how much, what came with it, and what would point to another cause instead.`,
+      options: [
+        {t:`The count fell on day 6 of heparin, after it had recovered from the post-op dip.`, ok:true, f:`HIT typically starts 5–10 days after heparin begins (heparin start is day 0). The early dip after surgery, from dilution and consumption, usually recovers by days 3–4; a second fall after recovery is the classic HIT pattern.`},
+        {t:`The count halved in a day, from 180 to 90.`, ok:true, f:`HIT usually causes a fall of more than 50%, with a typical nadir of 40–80 ×10⁹/L. Measure from the highest count after heparin started (180 here), not the admission count. The nadir can still be in the normal range.`},
+        {t:`A new left popliteal DVT.`, ok:true, f:`HIT causes clots, not bleeding. Deep vein thrombosis is its most common complication, and new thrombosis is worth 2 points on the 4Ts score.`},
+        {t:`A necrotic lesion at a heparin injection site.`, ok:true, f:`Skin lesions affect 10–20% of patients who develop HIT on subcutaneous heparin and can occur even without thrombocytopenia. Necrosis scores 2 points on the 4Ts.`},
+        {t:`A normal INR, aPTT and fibrinogen, with no schistocytes.`, ok:true, f:`These argue against DIC (prolonged clotting times, low fibrinogen) and against a thrombotic microangiopathy (schistocytes). Severe HIT can itself cause DIC, so DIC doesn't exclude HIT, but normal tests make other causes less likely.`},
+        {t:`She is a woman getting unfractionated heparin after orthopedic surgery.`, ok:true, f:`Each is a risk factor. In prophylaxis trials, mostly after orthopedic surgery, HIT occurred in 2.6% with unfractionated heparin and 0.2% with low-molecular-weight heparin (LMWH). Surgical patients and women are at higher risk.`},
+        {t:`She is critically ill and ventilated.`, ok:false, f:`Critical illness raises the chance of other causes, not of HIT. 30–50% of ICU patients have thrombocytopenia, mostly from sepsis, consumption, drugs or dilution, while HIT occurs in only about 0.3–0.5% of heparin-exposed ICU patients.`},
+        {t:`Her hematocrit has drifted down since surgery.`, ok:false, f:`A falling hematocrit after a hip replacement reflects blood loss and phlebotomy. HIT is a clotting disorder; bleeding is uncommon even at low counts.`},
+        {t:`Her platelets fell to 150 on day 1.`, ok:false, f:`An early fall within the first 2–3 days after surgery is expected from dilution and consumption and recovers on its own. A fall before day 4 without recent heparin scores 0 for timing.`}
+      ],
+      key: `<b>Most ICU thrombocytopenia is not HIT</b>, so look for the pattern: a <b>fall of more than 50%</b>, starting <b>5–10 days after heparin</b> (or within a day if heparin was given in the past 100 days), with <b>new thrombosis or skin necrosis</b> and no better explanation. Measure the fall from the highest count after heparin started. HIT clots; it rarely bleeds.`,
+      refs: [`Selleng et al., Crit Care Med 2007 (thrombocytopenia and HIT in the ICU)`, `Greinacher, NEJM 2015 (heparin-induced thrombocytopenia)`, `Greinacher and Selleng, Blood 2016 (thrombocytopenia in the ICU)`, `Martel et al., Blood 2005 (HIT with unfractionated vs low-molecular-weight heparin)`, `Schindewolf et al., Lancet 2012 (heparin-induced skin lesions)`, `Arachchillage et al., Br J Haematol 2024 (British Society for Haematology HIT guideline)`]
+    },
+    {
+      time: `20 minutes later`, domain: 'diagnosis', table: [`4Ts score`, `Probability`, `What you do now`],
+      vitals: {hr:86, sbp:124, dbp:70, spo2:98, o2:`Ventilator`, rr:16, temp:37.2},
+      vent: [[`Mode`,`VC-AC`],[`VT`,`400 mL`],[`Rate`,`16`],[`PEEP`,`8`],[`FiO₂`,`0.4`]],
+      drips: [[`Heparin`,`5,000 units subcutaneously every 8 hours; next dose due at noon`]],
+      scene: `Her daughter tells you she was admitted with a COPD flare 2 months ago and had heparin injections then too. She isn't on warfarin and hasn't had a transfusion. Her only new drugs since surgery are the heparin, an opioid and propofol. There's no family history of low platelets.`,
+      voice: {who:`ICU pharmacist`, line:`Do you want me to send a HIT antibody test? Her next heparin dose is due at noon.`},
+      question: `What's her 4Ts score, and what do you do now?`,
+      hint: `Score each T from 0 to 2: Thrombocytopenia, Timing, Thrombosis, and oTher causes. The score sets the probability, and the probability sets the action. The HIT calculator on the Calculators tab works through it.`,
+      options: [
+        {cells:[`6–8`, `High (about 64%)`, `Stop all heparin, start a therapeutic non-heparin anticoagulant now, and send a PF4 immunoassay`], v:'best', f:`Thrombocytopenia scores 1 or 2: the fall is exactly 50% from yesterday (1 point, since 2 needs more than 50%) or 55% from her pre-op count. Timing scores 2 (a clear fall on day 6). Thrombosis scores 2 (a proven DVT and skin necrosis). Other causes score 1 or 2 (surgery and critical illness are possible contributors). However you score it, the total is 6–8: high probability, about 64% in pooled studies. With an intermediate or high score, ASH recommends stopping all heparin and starting a non-heparin anticoagulant at a therapeutic dose without waiting for the test. Untreated HIT carries a 5–10% daily risk of thrombosis, amputation or death, and she already has a DVT that needs treating anyway.`},
+        {cells:[`6–8`, `High`, `Send the immunoassay and continue the heparin until the result is back`], v:'wrong', f:`Every further dose of heparin fuels the antibody-driven clotting. With a high score you act first and test second.`, c:`By the time the result comes back the next morning, her platelets are 51 and she has a new right femoral DVT.`},
+        {cells:[`6–8`, `High`, `Stop all heparin and wait for the immunoassay before starting any anticoagulant`], v:'partial', f:`Stopping heparin is right but not enough. The thrombotic risk persists for days after heparin stops: in older series, about half of patients treated by stopping heparin alone had a thrombosis within 30 days. She also has a DVT that needs treatment regardless of the test.`},
+        {cells:[`4–5`, `Intermediate (about 14%)`, `Switch to enoxaparin and send the immunoassay`], v:'wrong', f:`The score is too low: the timing, thrombosis and fall alone already reach 5. And LMWH cross-reacts with HIT antibodies, so switching to enoxaparin continues the trigger. Never treat suspected HIT with any heparin.`}
+      ],
+      key: `<b>Score with the 4Ts</b> and act on the band. <b>0–3 (low):</b> HIT is unlikely; don't test routinely. <b>4–5 (intermediate) or 6–8 (high):</b> <b>stop every source of heparin</b> (including flushes and coated catheters), <b>start a therapeutic non-heparin anticoagulant</b>, send a PF4 immunoassay, and scan the legs, plus any arm with a central line. <b>No LMWH and no warfarin.</b> If data are missing, round the score up and rescore when the picture changes.`,
+      example: {
+        title: `Worked example: her 4Ts score`,
+        intro: `Reasonable people score her differently, but every version is high probability and leads to the same action.`,
+        rows: [
+          [`Thrombocytopenia`, `1–2. Exactly 50% from yesterday's 180 (1 point: 2 needs a fall of more than 50%), or 55% from her pre-op 200. Nadir 90, above 20.`],
+          [`Timing`, `2. A clear fall on day 6. Her heparin 2 months ago (30–100 days) would matter only for a fall within the first day.`],
+          [`Thrombosis`, `2. A proven DVT and skin necrosis at an injection site.`],
+          [`Other causes`, `1–2. Surgery and critical illness are possible contributors, but nothing definite.`],
+          [`Total`, `6–8: high probability (about 64%).`]
+        ]
+      },
+      refs: [`Lo et al., J Thromb Haemost 2006 (the 4Ts score)`, `Cuker et al., Blood 2012 (4Ts meta-analysis)`, `ASH 2018 guideline on HIT (Cuker et al., Blood Adv)`, `Arachchillage et al., Br J Haematol 2024 (British Society for Haematology HIT guideline)`, `Warkentin and Kelton, Am J Med 1996 (thrombosis after stopping heparin alone)`, `Larsen et al., JAMA Netw Open 2024 (accuracy of the HIT diagnostic algorithm)`]
+    },
+    {
+      time: `1 hour later`, domain: 'anticoag', table: [`Drug`, `Dose`, `Monitoring`],
+      vitals: {hr:84, sbp:122, dbp:68, spo2:98, o2:`Ventilator`, rr:16, temp:37.1},
+      vent: [[`Mode`,`VC-AC`],[`VT`,`400 mL`],[`Rate`,`16`],[`PEEP`,`8`],[`FiO₂`,`0.4`]],
+      scene: `The noon heparin has been cancelled. The nurse has changed her arterial line flush to saline and checked that her central line isn't heparin-coated. A PF4 immunoassay has been sent. She is still ventilated, may need a tracheostomy next week, and the orthopedic team wants to pull her hip drain tomorrow.`,
+      labs: [[`Weight`,`70 kg`,''],[`Creatinine`,`1.6 mg/dL`,'high'],[`Estimated CrCl`,`About 38 mL/min (Cockcroft–Gault)`,'low'],[`aPTT (baseline)`,`28 s`,''],[`AST / ALT`,`34 / 29 U/L`,''],[`Bilirubin`,`0.7 mg/dL`,'']],
+      voice: {who:`ICU pharmacist`, line:`Which anticoagulant, and at what dose?`},
+      question: `How do you anticoagulate her?`,
+      hint: `She is ventilated, may need procedures, and her kidneys are impaired. Which drug can be switched off quickly, and which doesn't depend on the kidneys?`,
+      options: [
+        {cells:[`Argatroban IV`, `0.5 mcg/kg/min, no bolus (2.1 mL/h of 1 mg/mL at 70 kg)`, `aPTT 2 hours after starting and after each change, aiming for 1.5–3 times baseline (42–84 s)`], v:'best', f:`Argatroban is FDA-approved for HIT, short-acting (half-life about 45 minutes) and cleared by the liver, so her kidney function doesn't change the dose. The label's starting dose is 2 mcg/kg/min, but ASH and ICU cohorts support starting lower, about 0.5 mcg/kg/min, in critically ill patients, those with heart failure or multi-organ failure, and after cardiac surgery, because their clearance is reduced. At 70 kg: 0.5 × 70 = 35 mcg/min = 2.1 mg/h, or 2.1 mL/h of a 1 mg/mL solution. Keep the aPTT below 100 s, and don't exceed 10 mcg/kg/min. Her liver tests are normal; if they become abnormal, stay at the low dose, and if liver dysfunction is severe, use bivalirudin. Argatroban raises the INR, which matters later if warfarin is used.`},
+        {cells:[`Bivalirudin IV`, `0.075 mg/kg/h (about 5.3 mg/h), no bolus`, `aPTT 1.5–2.5 times baseline`], v:'alt', f:`Also reasonable, though off-label for HIT outside PCI. Bivalirudin is short-acting, cleared partly by the kidneys and partly by plasma enzymes, so the dose is reduced for her CrCl of about 38 (one published scheme: 0.15 mg/kg/h above 60, 0.1 at 45–60, 0.075 at 31–44, 0.05 below 30). It is preferred when both liver and kidneys fail, and for urgent cardiac surgery. Never use the much higher PCI dose.`},
+        {cells:[`Fondaparinux SC`, `7.5 mg once daily (50–100 kg)`, `None routinely; anti-Xa level if needed`], v:'partial', f:`Fondaparinux is now an ASH-listed option, but for stable patients at average bleeding risk with no procedures planned. Her CrCl is about 38: fondaparinux is contraindicated below 30, and a direct thrombin inhibitor is preferred at 30–50 because it accumulates. Its half-life of 17–21 hours, longer in kidney impairment, and the lack of an antidote are a poor fit for a ventilated patient facing a drain removal and possibly a tracheostomy. Rivaroxaban or apixaban are wrong for the same reasons today, and enteral absorption is unreliable while she is ventilated. No specific factor Xa reversal agent has been marketed in the U.S. since andexanet alfa was withdrawn in December 2025.`},
+        {cells:[`Enoxaparin SC`, `1 mg/kg (70 mg) every 12 hours`, `Anti-Xa level at 4 hours`], v:'wrong', f:`Enoxaparin is a heparin. HIT antibodies cross-react with LMWH in most patients, so it continues the trigger. It's also renally cleared.`, c:`Over the next two days her platelets fall to 38 and her left leg swells further.`}
+      ],
+      key: `<b>No randomized trials compare the non-heparin anticoagulants</b>, so choose by stability, bleeding risk, organ function and planned procedures. <b>Critically ill, kidney impairment or procedures ahead:</b> <b>argatroban</b> (liver-cleared; start about 0.5 mcg/kg/min in the ICU, no bolus) or <b>bivalirudin</b> (renally adjusted). <b>Stable, average bleeding risk, no procedures:</b> fondaparinux or a DOAC. Treat at a therapeutic dose even if no clot has been found.`,
+      refs: [`ASH 2018 guideline on HIT (Cuker et al., Blood Adv)`, `Argatroban injection prescribing information (FDA)`, `Arixtra (fondaparinux) prescribing information (FDA)`, `Arachchillage et al., Br J Haematol 2024 (British Society for Haematology HIT guideline)`, `Schindewolf et al., J Am Coll Cardiol 2017 (fondaparinux and other agents in HIT; registry)`, `FDA safety communication on Andexxa, December 2025`]
+    },
+    {
+      time: `Day 7, 7 am`, domain: 'transfusion',
+      vitals: {hr:82, sbp:120, dbp:66, spo2:98, o2:`Ventilator`, rr:16, temp:37.0},
+      vent: [[`Mode`,`VC-AC`],[`VT`,`400 mL`],[`Rate`,`16`],[`PEEP`,`6`],[`FiO₂`,`0.35`]],
+      drips: [[`Argatroban`,`0.75 mcg/kg/min (3.2 mL/h), increased from 0.5 after a 2-hour aPTT of 38 s`]],
+      scene: `Overnight, her aPTT came into range on the second check. Her left leg is no more swollen than yesterday. There's no bleeding from her lines or wound. The orthopedic team wants her hip drain out this morning.`,
+      labs: [[`Platelets`,`74 ×10⁹/L (90 yesterday)`,'low'],[`aPTT`,`64 s (target 42–84)`,''],[`Hematocrit`,`27%`,'low'],[`Drain output`,`15 mL in 24 hours, serous`,'']],
+      voice: {who:`Orthopedic resident`, line:`We'd like a unit of platelets before we pull the drain, and the argatroban off overnight to be safe.`},
+      question: `What do you tell them?`,
+      hint: `What does a transfusion add in HIT? How long does argatroban's effect last? And how risky is pulling a drain?`,
+      options: [
+        {t:`No platelets. Pull the drain on argatroban, or pause it for 2–4 hours beforehand if the team prefers, and restart it as soon as there's no bleeding.`, v:'best', f:`She isn't bleeding, and drain removal is a low-bleeding-risk procedure. ASH suggests against prophylactic platelet transfusion in HIT at average bleeding risk (a conditional recommendation), and bleeding is uncommon in HIT even at low counts. Transfused platelets may add fuel to antibody-driven clotting; observational studies link transfusion with arterial thrombosis and death, but sicker patients are more likely to be transfused, so the harm is uncertain. Argatroban's half-life is about 45 minutes, so a short pause, if wanted, is enough. A further fall in the first day or two after stopping heparin is common; most patients' counts begin to recover within a few days.`},
+        {t:`Transfuse one unit of platelets, then pull the drain.`, v:'wrong', f:`Transfusion is reasonable for active bleeding or a necessary high-bleeding-risk procedure with a low count, not for removing a drain at 74.`},
+        {t:`Stop the argatroban for 24 hours until her platelets are above 100, then pull the drain.`, v:'wrong', f:`She has acute HIT and a DVT. A day without anticoagulation leaves her exposed to the highest thrombotic risk of her illness, and argatroban wears off within hours anyway.`, c:`That evening she becomes more hypoxemic, needing FiO₂ 0.6. A CT pulmonary angiogram shows new segmental emboli.`},
+        {t:`Keep the argatroban running and leave the drain in until her platelets are above 100.`, v:'partial', f:`Safe for her clotting risk, but unnecessary. A drain that stays in raises the risk of infection, and her count may take days to recover. Drain removal can go ahead now.`}
+      ],
+      key: `<b>No prophylactic platelets in HIT</b> at average bleeding risk. Transfuse only for active bleeding or a necessary high-bleeding-risk procedure. <b>Don't stop the anticoagulant</b> for long. Argatroban and bivalirudin wear off within hours, so a short pause is enough for most procedures.`,
+      refs: [`ASH 2018 guideline on HIT (Cuker et al., Blood Adv)`, `Goel et al., Blood 2015 (platelet transfusion in HIT and TTP; national cohort)`, `AATS 2026 expert consensus on HIT in cardiac surgery (Chatterjee et al., J Thorac Cardiovasc Surg)`, `Argatroban injection prescribing information (FDA)`]
+    },
+    {
+      time: `Day 7, 3 pm`, domain: 'diagnosis',
+      vitals: {hr:80, sbp:122, dbp:68, spo2:98, o2:`Ventilator`, rr:16, temp:37.0},
+      vent: [[`Mode`,`VC-AC`],[`VT`,`400 mL`],[`Rate`,`16`],[`PEEP`,`6`],[`FiO₂`,`0.35`]],
+      drips: [[`Argatroban`,`0.75 mcg/kg/min`]],
+      scene: `The drain came out without bleeding. Her immunoassay result is back. The lab says a functional assay, the serotonin release assay (SRA), would take 3–5 days at the reference laboratory.`,
+      labs: [[`PF4–heparin IgG ELISA`,`Positive, optical density (OD) 2.4 (positive above 0.40)`,'high'],[`Platelets`,`72 ×10⁹/L`,'low']],
+      voice: {who:`Attending surgeon`, line:`I've read these ELISAs are positive in lots of people who don't have HIT. Can we stop the argatroban and treat the DVT with heparin?`},
+      question: `How do you answer?`,
+      hint: `The ELISA isn't just positive or negative. What does an OD of 2.4 mean, given her score?`,
+      options: [
+        {t:`Continue argatroban. With a high 4Ts score and an OD of 2.4, HIT is very likely. Send the SRA to confirm, and document "HIT, PF4 OD 2.4, SRA pending" in her chart.`, v:'best', f:`The surgeon is partly right: the ELISA is about 97% sensitive but only about 82–87% specific, so a weak positive often isn't HIT. But the OD tracks the probability. In one reference laboratory, an OD of 2.0 or more meant about a 90% chance of platelet-activating antibodies, against near zero below 0.40. Combined with a 4Ts score of 6–8, HIT is very likely. A functional assay (the SRA, or washed-platelet HIPA or PEA) confirms it and matters for a diagnosis she'll carry for life. Ask the lab for the OD, not just "positive", and use your own lab's ranges.`},
+        {t:`Continue argatroban. With a high score and an OD above 2.0, the diagnosis is secure, so the SRA isn't needed.`, v:'alt', f:`Also defensible: ASH 2018 says a functional assay may be unnecessary with a high 4Ts score and an OD above 2.0. Many hematologists still send one, because the label will follow her for life and the rare positive ELISA without platelet-activating antibodies does occur even at high ODs.`},
+        {t:`Stop argatroban and restart heparin: the ELISA's specificity is too low to trust.`, v:'wrong', f:`Specificity matters most for a weak positive or a low-probability patient. A strong positive (OD 2.4) in a high-probability patient is very likely true HIT, and re-exposing her to heparin during acute HIT risks catastrophic clotting.`, c:`Within hours of the first heparin dose she has chills, tachycardia and a fall in her platelets to 40.`},
+        {t:`Switch to warfarin now that the diagnosis is confirmed.`, v:'wrong', f:`Warfarin during acute HIT, before the platelets recover, can cause venous limb gangrene, because it lowers protein C faster than the clotting factors. Wait until platelets are at least 150 ×10⁹/L, and even then, a DOAC is usually simpler.`}
+      ],
+      key: `<b>Read the OD, not just "positive."</b> In one reference lab, an OD below 0.40 meant almost no chance of platelet-activating antibodies; 2.0 or more meant about 90%. A positive immunoassay is followed by a <b>functional assay</b> (SRA, HIPA or PEA), which may be skipped when the score is high and the OD is above 2.0. <b>Treat while you wait</b>; results take days.`,
+      refs: [`Warkentin et al., J Thromb Haemost 2008 (ELISA OD and the SRA)`, `Husseinzadeh et al., J Thromb Haemost 2017 (accuracy of HIT immunoassays)`, `ASH 2018 guideline on HIT (Cuker et al., Blood Adv)`, `Arachchillage et al., Br J Haematol 2024 (British Society for Haematology HIT guideline)`, `Barouqa et al., Am J Clin Pathol 2024 (functional assays for HIT)`]
+    },
+    {
+      time: `Day 12`, domain: 'anticoag',
+      vitals: {hr:78, sbp:128, dbp:72, spo2:95, o2:`2 L nasal cannula`, rr:18, temp:36.8},
+      drips: [[`Argatroban`,`0.75 mcg/kg/min`]],
+      scene: `She was extubated on day 10 and is eating normally. The SRA came back strongly positive yesterday. Her leg swelling is settling. No procedures are planned, and she's going to the ward tomorrow. Her aspirin has been continued.`,
+      labs: [[`Platelets`,`172 ×10⁹/L`,''],[`Creatinine`,`1.1 mg/dL`,''],[`Estimated CrCl`,`About 55 mL/min`,''],[`AST / ALT`,`30 / 26 U/L`,''],[`INR`,`1.9 (on argatroban)`,'high']],
+      voice: {who:`Ward resident`, line:`What does she go out on, and for how long?`},
+      question: `What's her oral anticoagulation plan?`,
+      hint: `She is stable, absorbing, has recovered her platelets, and has HIT with a clot. Which oral drug has the most HIT data? And what does argatroban do to the INR?`,
+      options: [
+        {t:`Rivaroxaban 15 mg twice daily with food for 21 days, then 20 mg daily with food, for 3 months in total. Stop argatroban when the first dose is given. Ask cardiology about holding her aspirin while she's anticoagulated.`, v:'best', f:`For a stable patient, a DOAC is now preferred over warfarin by most experts. Rivaroxaban has the most HIT data, though it all comes from cohorts and case series (very low certainty); a 2026 meta-analysis of 44 small studies, mostly case reports, found low rates of new thrombosis and major bleeding. Because she has a DVT, use VTE treatment dosing. Start it when you stop the argatroban, with no overlap; there's no need to wait for platelet recovery, though hers has recovered. HIT with thrombosis is treated for 3 months (British guideline 2024; ASH notes 3–6 months is typical). Her stent is 3 years old, for stable disease. Aspirin adds bleeding risk on top of full anticoagulation, and guidance for stable coronary disease beyond 12 months after PCI favors anticoagulation alone, extrapolated from atrial fibrillation trials. Holding aspirin for the 3 months and restarting it afterward is reasonable, but confirm with cardiology rather than stopping it by reflex.`},
+        {t:`Apixaban 10 mg twice daily for 7 days, then 5 mg twice daily, for 3 months in total. Stop argatroban when the first dose is given.`, v:'alt', f:`Also reasonable, and off-label for HIT like rivaroxaban. Apixaban has fewer HIT data than rivaroxaban, with similar results so far. The aspirin question is the same.`},
+        {t:`Warfarin 10 mg tonight, then by INR. Stop argatroban when the INR reaches 2.`, v:'wrong', f:`Two errors. Warfarin in HIT starts at 5 mg or less, with no loading dose, overlapping a non-heparin anticoagulant for at least 5 days. And argatroban falsely raises the INR: her 1.9 on argatroban alone tells you nothing about warfarin's effect. On argatroban up to 2 mcg/kg/min, stop it only when the combined INR is above 4, recheck the INR 4–6 hours later, and restart if it is below range.`, c:`Argatroban is stopped on day 14 at a combined INR of 2.3. Six hours later her INR is 1.3, and she has been without effective anticoagulation since.`},
+        {t:`Stop anticoagulation: her platelets have recovered and heparin is gone.`, v:'wrong', f:`Platelet recovery ends the acute phase, not the treatment. She has a DVT, which needs 3 months. Even isolated HIT without a clot is treated until the platelets recover, and in the British guideline for at least 4 weeks.`}
+      ],
+      key: `<b>Switch to an oral drug once she's stable</b>, absorbing and without planned procedures. A <b>DOAC</b> (rivaroxaban has the most data) starts as the IV drug stops, without waiting for platelet recovery. <b>Warfarin</b> only after platelets are at least 150, at 5 mg or less with no loading dose and a 5-day overlap; argatroban falsely raises the INR. <b>Duration:</b> 3 months with thrombosis. Isolated HIT: 4 weeks or until platelets recover, whichever is later, and less than 3 months.`,
+      refs: [`ASH 2018 guideline on HIT (Cuker et al., Blood Adv)`, `Arachchillage et al., Br J Haematol 2024 (British Society for Haematology HIT guideline)`, `Galyfos et al., Eur J Haematol 2026 (DOACs in HIT; meta-analysis)`, `Xarelto (rivaroxaban) and Eliquis (apixaban) prescribing information (FDA)`, `Argatroban injection prescribing information (FDA): conversion to warfarin`, `2023 AHA/ACC chronic coronary disease guideline (Virani et al., Circulation)`, `2024 ACC/AHA perioperative guideline, reaffirmed 2026 (Thompson et al., J Am Coll Cardiol)`]
+    },
+    {
+      time: `Day 13`, domain: 'transitions', multi: true,
+      vitals: {hr:76, sbp:126, dbp:72, spo2:95, o2:`2 L nasal cannula`, rr:16, temp:36.7},
+      drips: [[`Rivaroxaban`,`15 mg twice daily with food, since yesterday`]],
+      scene: `She's going to the ward today and home in a few days. Her daughter asks what this means for her in the future. "She's due to have the other hip done next year, and her cardiologist once mentioned bypass surgery."`,
+      voice: {who:`Her daughter`, line:`Does this mean she can never have heparin again?`},
+      question: `Which belong in her transfer note and discharge plan?`,
+      hint: `Who will read her chart in a year, and what will they need to know? How long do HIT antibodies last?`,
+      options: [
+        {t:`An allergy entry that reads "heparin-induced thrombocytopenia", with the date, the PF4 OD and the positive SRA`, ok:true, f:`A specific, dated entry with the test results lets future clinicians make decisions. A vague "heparin allergy" invites both unnecessary avoidance and missed risk. Update or remove a "suspected HIT" label once testing is complete, in either direction.`},
+        {t:`Avoid all heparin and LMWH, including flushes; give her a wallet card or alert`, ok:true, f:`Re-exposure while antibodies are present can cause rapid-onset HIT within a day. Flushes and coated catheters count.`},
+        {t:`For future clot prevention, such as after her other hip, use fondaparinux or a DOAC`, ok:true, f:`Both avoid heparin. Fondaparinux rarely, if ever, causes HIT and is the usual prophylaxis choice for patients with a history of HIT.`},
+        {t:`If she needs cardiac surgery, retest her antibodies first; once they're negative, heparin limited to the operation itself is acceptable, with a non-heparin drug before and after`, ok:true, f:`HIT antibodies usually disappear within about 100 days, and a brief exposure in the operating room rarely restarts them. Cardiopulmonary bypass is much easier with heparin. With active HIT, delay surgery if possible; if not, use bivalirudin, or heparin with plasma exchange or IVIG.`},
+        {t:`Rivaroxaban with a stop date about 3 months from the start of treatment, written in the discharge summary`, ok:true, f:`HIT with thrombosis is treated for 3 months. A written stop date avoids both early stopping and indefinite drift.`},
+        {t:`She can never receive heparin again under any circumstances`, ok:false, f:`Too absolute. Once antibodies are gone, heparin limited to cardiac surgery is acceptable. Outside that, alternatives exist and heparin is avoided.`},
+        {t:`Repeat the PF4 test in 1 week to confirm the antibodies are gone before discharge`, ok:false, f:`Antibodies usually take weeks to months to clear (most within about 100 days), and a repeat test now changes nothing. Retest only if heparin is being considered, for example before cardiac surgery.`},
+        {t:`Lifelong anticoagulation, because she had HIT with thrombosis`, ok:false, f:`HIT is a provoked, transient prothrombotic state. With thrombosis, 3 months is the guideline duration.`},
+        {t:`LMWH is acceptable for future prophylaxis, because unfractionated heparin causes most HIT`, ok:false, f:`LMWH causes HIT less often in heparin-naive patients, but it cross-reacts with existing HIT antibodies. After HIT, avoid both.`}
+      ],
+      key: `Before she leaves: <b>a specific, dated HIT entry</b> with the test results (not "heparin allergy"), <b>avoid all heparin and LMWH</b> with an alert card, <b>fondaparinux or a DOAC</b> for future prophylaxis, and a <b>stop date</b> for her anticoagulant. Antibodies usually clear within about 100 days; for cardiac surgery after that, <b>retest</b>, and if negative, heparin limited to the operation is acceptable.`,
+      refs: [`ASH 2018 guideline on HIT (Cuker et al., Blood Adv)`, `Arachchillage et al., Br J Haematol 2024 (British Society for Haematology HIT guideline)`, `AATS 2026 expert consensus on HIT in cardiac surgery (Chatterjee et al., J Thorac Cardiovasc Surg)`, `Warkentin and Kelton, NEJM 2001 (temporal aspects of HIT)`, `Warkentin and Greinacher, NEJM 2026 (platelet-activating anti-PF4 disorders)`]
+    }
+  ]
 }
 ];
 
@@ -2031,6 +2240,47 @@ const FLUID_FILLS = {
   maint:  {sex:'m', age:'young', wt:70, na:141, target:'',  inf:'77',  k:20, hco3:'', thco3:''}
 };
 
+/* ---------- Heparin-induced thrombocytopenia ---------- */
+const HIT_FILLS = {
+  hit: {sex:'f', age:67, wt:70, cr:1.6, dose:0.5, conc:1, ft:{t:1, ti:2, th:2, o:1}}
+};
+function crcl(x){ // Cockcroft–Gault, actual body weight
+  return (140 - x.age) * x.wt / (72 * x.cr) * (x.sex === 'f' ? 0.85 : 1);
+}
+function hitHTML(x){
+  const rows = [];
+  const wtOK = x.wt != null && x.wt >= 20 && x.wt <= 300;
+  if (x.wt != null && !wtOK) return '<p class="note">Check the weight: it should be in kilograms.</p>';
+  let cc = null;
+  if (wtOK && x.age != null && x.cr != null){
+    if (x.age < 18 || x.age > 110 || x.cr < 0.2 || x.cr > 15) rows.push(resRow('Creatinine clearance', '<span class="tone-warn">Check the age and creatinine (mg/dL).</span>'));
+    else {
+      cc = crcl(x);
+      rows.push(resRow('Creatinine clearance', `<span class="big">${Math.round(cc)} mL/min</span><span class="sub">Cockcroft–Gault with actual weight: (140 − ${x.age}) × ${fmt(x.wt)} ÷ (72 × ${x.cr})${x.sex === 'f' ? ' × 0.85' : ''}. Unreliable when the creatinine is changing.</span>`));
+    }
+  }
+  if (wtOK && x.dose != null){
+    const conc = x.conc != null && x.conc > 0 ? x.conc : 1;
+    if (x.dose <= 0 || x.dose > 10) rows.push(resRow('Argatroban', '<span class="tone-warn">The dose should be above 0 and no more than 10 mcg/kg/min.</span>'));
+    else {
+      const mcgmin = x.dose * x.wt, mlh = mcgmin * 60 / 1000 / conc;
+      rows.push(resRow('Argatroban', `<span class="big">${fmt(mlh, 1)} mL/h</span><span class="sub">${x.dose} mcg/kg/min × ${fmt(x.wt)} kg = ${fmt(mcgmin, 1)} mcg/min = ${fmt(mcgmin * 0.06, 2)} mg/h, of a ${conc} mg/mL solution. No bolus. Label start 2 mcg/kg/min; start about 0.5 in critical illness, heart failure, multi-organ failure or moderate to severe liver impairment. aPTT 1.5–3 times baseline (not above 100 s), 2 hours after starting and after each change. Maximum 10 mcg/kg/min. Raises the INR.</span>`));
+    }
+  }
+  if (wtOK && cc != null){
+    const b = cc > 60 ? 0.15 : cc >= 45 ? 0.1 : cc > 30 ? 0.075 : 0.05;
+    rows.push(resRow('Bivalirudin', `<span class="big">${b} mg/kg/h</span><span class="sub">About ${fmt(b * x.wt, 1)} mg/h, no bolus, for a CrCl of ${Math.round(cc)}. One published scheme: above 60, 0.15; 45–60, 0.1; 31–44, 0.075; 30 or below, 0.05. aPTT 1.5–2.5 times baseline. Off-label for HIT outside PCI; never the PCI dose.</span>`));
+  }
+  if (wtOK){
+    const f = x.wt < 50 ? 5 : x.wt <= 100 ? 7.5 : 10;
+    const fNote = cc == null ? 'Add age and creatinine to check kidney function.'
+      : cc < 30 ? '<b>Contraindicated: CrCl below 30.</b>'
+      : cc <= 50 ? '<b>CrCl 30–50: it accumulates; a direct thrombin inhibitor is preferred.</b>' : 'Kidney function allows it.';
+    rows.push(resRow('Fondaparinux', `<span class="big ${cc != null && cc < 30 ? 'tone-bad' : cc != null && cc <= 50 ? 'tone-warn' : ''}">${cc != null && cc < 30 ? 'Contraindicated' : f + ' mg daily'}</span><span class="sub">Treatment dose by weight (under 50 kg, 5 mg; 50–100 kg, 7.5 mg; over 100 kg, 10 mg), off-label for HIT. ${fNote} For stable patients with no procedures planned; half-life 17–21 hours, no antidote.</span>`));
+  }
+  return rows.length ? `<dl class="results">${rows.join('')}</dl>` : '<p class="empty">Score the 4Ts above, or add a weight for drug doses. Add age, sex and creatinine for kidney function and renal dosing.</p>';
+}
+
 /* ---------- Learning modules ---------- */
 // Widgets are written into a section's body as {{name}}; calculator links as {{calc:example}}.
 const FLUID_TABLE = [
@@ -2114,7 +2364,45 @@ function bicarbTableWidget(){
     <thead><tr><th scope="col">Setting</th><th scope="col">Current position</th></tr></thead>
     <tbody>${BICARB_USES.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table></div>`;
 }
-const CALC_LABELS = {hypo:`Try her numbers in the sodium calculator`, hyper:`Try his numbers in the water-deficit calculator`, bicarb:`Try Bed 5's numbers in the bicarbonate calculator`, maint:`Try it in the maintenance calculator`};
+const CALC_LABELS = {hypo:`Try her numbers in the sodium calculator`, hyper:`Try his numbers in the water-deficit calculator`, bicarb:`Try Bed 5's numbers in the bicarbonate calculator`, maint:`Try it in the maintenance calculator`, hit:`Try Bed 6's numbers in the HIT calculator`};
+
+// A plain data table for module bodies: tbl(['Head', ...], [['Row head', 'cell', ...], ...]).
+function tbl(head, rows){
+  return `<div class="table-wrap"><table class="data-table${head.length > 3 ? ' wide' : ''}">
+    <thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ---------- 4Ts score (Lo et al., 2006) ---------- */
+const FOURTS = [
+  {k:'t', name:`Thrombocytopenia`, lv:[[2, `Fall of more than 50% and a nadir of 20 or more`], [1, `Fall of 30–50%, or a nadir of 10–19`], [0, `Fall of less than 30%, or a nadir below 10`]]},
+  {k:'ti', name:`Timing of the fall`, lv:[[2, `Clear onset on days 5–10, or a fall within 1 day with heparin in the past 30 days`], [1, `Consistent with days 5–10 but not clear (for example, missing counts); onset after day 10; or a fall within 1 day with heparin 30–100 days ago`], [0, `A fall before day 4 without recent heparin`]]},
+  {k:'th', name:`Thrombosis or other sequelae`, lv:[[2, `New proven thrombosis, skin necrosis at an injection site, or an acute systemic reaction after an IV heparin bolus`], [1, `Progressive or recurrent thrombosis, non-necrotizing (red) skin lesions, or suspected but unproven thrombosis`], [0, `None`]]},
+  {k:'o', name:`Other cause for the low count`, lv:[[2, `None apparent`], [1, `Possible`], [0, `Definite`]]}
+];
+function fourTsBand(n){
+  if (n <= 3) return {label:`Low probability`, tone:'good', pct:`under 1% in pooled studies`, act:`HIT is unlikely. Don't test routinely or stop heparin for HIT; look for another cause. A low score is reassuring, not absolute: rescore if the picture changes, and consider testing in selected ICU patients, such as those on ECMO.`};
+  if (n <= 5) return {label:`Intermediate probability`, tone:'warn', pct:`about 14%`, act:`Stop all heparin, start a non-heparin anticoagulant (a prophylactic dose is an option while you await the immunoassay if bleeding risk is high), send a PF4 immunoassay, and scan the legs.`};
+  return {label:`High probability`, tone:'bad', pct:`about 64%`, act:`Stop all heparin, start a therapeutic non-heparin anticoagulant now, send a PF4 immunoassay, and scan the legs and any arm with a central line. Don't wait for the result.`};
+}
+// sel: {t, ti, th, o} with values 0–2 or undefined. The same widget runs in a module and on the Calculators tab.
+function fourTsWidget(sel, pre){
+  sel = sel || {}; pre = pre || 'm';
+  const rows = FOURTS.map(c => `<div class="ft-row" role="group" aria-labelledby="${pre}ft-${c.k}">
+      <span class="ft-name" id="${pre}ft-${c.k}">${c.name}</span>
+      <div class="ft-opts">${c.lv.map(([pts, txt]) => `<button class="ft-opt" data-ft="${c.k}:${pts}" aria-pressed="${sel[c.k] === pts}"><b>${pts}</b><span>${txt}</span></button>`).join('')}</div>
+    </div>`).join('');
+  const done = FOURTS.filter(c => sel[c.k] != null), n = done.reduce((a, c) => a + sel[c.k], 0);
+  let out;
+  if (done.length < FOURTS.length) out = `<p class="ft-out"><span class="sub">Choose one level in each row (${done.length} of 4 so far${done.length ? `, ${n} points` : ''}).</span></p>`;
+  else { const b = fourTsBand(n); out = `<p class="ft-out"><span class="big tone-${b.tone}">${n} of 8: ${b.label}</span><span class="sub">Chance of HIT ${b.pct}. ${b.act}</span></p>`; }
+  return `<div class="widget ft" role="group" aria-labelledby="${pre}ft-h">
+    <h5 id="${pre}ft-h">The 4Ts score</h5>
+    ${rows}
+    <div aria-live="polite">${out}</div>
+    <p class="w-note">Lo et al., 2006; probabilities from Cuker et al., 2012. Measure the fall from the highest count after heparin started. If data are missing, round up, and rescore when the picture changes.</p>
+  </div>`;
+}
 
 const MODULES = [
 {
@@ -2427,10 +2715,255 @@ const MODULES = [
     `Safe correction rates for hypernatremia in adults (observational data only)`,
     `The length of the albumin challenge in AKI with cirrhosis (24 versus 48 hours), and whether it is needed in an overloaded patient`
   ]
+},
+{
+  id: 'hit', updated: '2026-12-29', caseId: 'hit',
+  title: `Heparin-induced thrombocytopenia`,
+  intro: `Seven short sections, each with a check question: the differential for a low ICU platelet count, timing and exposures, the 4Ts score, laboratory testing, choosing an anticoagulant, switching to an oral drug, and platelets, refractory HIT and future heparin. Bed 6 is the matching patient.`,
+  status: `Draft: not yet reviewed by faculty`,
+  goals: [
+    `Recognize the clinical manifestations of HIT and place it in the differential diagnosis of thrombocytopenia in the ICU.`,
+    `Use the 4Ts score and laboratory tests in an evidence-based approach to diagnosing HIT.`,
+    `Choose a non-heparin anticoagulant to match the patient, and plan the switch to an oral drug and the duration of treatment.`,
+    `Know when platelets help and when they don't, what to do when HIT doesn't settle, and how to plan for future heparin.`
+  ],
+  sections: [
+    {
+      id: 'ddx', title: `A low platelet count in the ICU: is it HIT?`, short: `Differential`,
+      body: `<p><b>Keep the base rate in mind.</b> Thrombocytopenia affects 30–50% of ICU patients; HIT affects only about 0.3–0.5% of those exposed to heparin. What makes HIT likely is the pattern (the timing, a new clot, skin necrosis), not the low count alone.</p>
+<p><b>HIT</b> is an immune reaction: IgG antibodies to complexes of platelet factor 4 (PF4) and heparin activate platelets, which lowers the count and causes thrombosis. In this module "HIT" means that immune disorder, once called type II. The mild, early, non-immune fall once called type I starts within 48–72 hours, recovers within about 4 days and carries no thrombotic risk.</p>
+${tbl([`Cause`, `What points to it`], [
+  [`Sepsis and DIC`, `The most common ICU causes. In DIC: prolonged PT and aPTT, low fibrinogen, high D-dimer, with bleeding, clotting or both. Severe HIT can itself cause DIC, so DIC doesn't exclude HIT.`],
+  [`Thrombotic microangiopathies`, `Schistocytes with a usually normal PT and aPTT. <b>TTP:</b> ADAMTS13 activity below 10%, platelets usually below 30, often neurologic signs; the PLASMIC score helps while ADAMTS13 is pending. <b>Shiga toxin HUS:</b> bloody diarrhea and kidney injury. <b>Complement-mediated HUS:</b> kidney injury predominates, ADAMTS13 above 10%.`],
+  [`Other drugs`, `Glycoprotein IIb/IIIa inhibitors (within hours), beta-lactams, vancomycin. These usually cause bleeding, not clotting.`],
+  [`Post-transfusion purpura`, `5–12 days after a transfusion, the same window as HIT, but the count is often below 10 with mucocutaneous bleeding.`],
+  [`Dilution, surgery and devices`, `ECMO, balloon pumps and dialysis circuits. Usually early, and improving by days 3–4.`]
+])}
+<h4>Other anti-PF4 disorders</h4>
+<ul>
+<li><b>Autoimmune HIT:</b> antibodies activate platelets even without heparin. It explains delayed-onset HIT and HIT that persists more than about a week after heparin stops.</li>
+<li><b>Spontaneous HIT:</b> no heparin exposure at all; reported after knee replacement and infections.</li>
+<li><b>VITT and VITT-like disorders:</b> after adenoviral-vector vaccines or adenovirus infection. Rapid HIT assays are often falsely negative, so ask for an ELISA.</li>
+</ul>`,
+      checks: [{
+        q: `Eight days after a transfusion for a GI bleed, a patient on subcutaneous heparin has a platelet count of 6 ×10⁹/L, with gum bleeding and petechiae. Her INR and fibrinogen are normal, and the smear shows no schistocytes. What's the leading diagnosis?`,
+        options: [
+          {t:`HIT, because the fall came 5–10 days after heparin started.`, v:'partial', f:`The timing fits, but HIT rarely drops the count below 20 and causes clotting, not bleeding. A nadir below 10 scores 0 on the 4Ts. Keep it on the list until you have an explanation, but it isn't the leading diagnosis.`},
+          {t:`Post-transfusion purpura.`, v:'best', f:`Onset 5–12 days after a transfusion, a profound fall (often below 10) and mucocutaneous bleeding are its signature. It shares HIT's timing, which is why the count and the bleeding matter.`},
+          {t:`Thrombotic thrombocytopenic purpura.`, v:'wrong', f:`TTP causes a very low count, but with schistocytes. Their absence makes a thrombotic microangiopathy unlikely.`},
+          {t:`DIC from her GI bleed.`, v:'wrong', f:`DIC prolongs the clotting times and lowers the fibrinogen. Hers are normal.`}
+        ]
+      }],
+      key: `Most ICU thrombocytopenia is <b>sepsis, DIC, drugs, dilution or devices</b>. Think of HIT when the <b>pattern</b> fits: a fall of more than 50% on days 5–10, new thrombosis or skin necrosis, and no better explanation. A count below 20 with bleeding points elsewhere.`,
+      refs: [`Selleng et al., Crit Care Med 2007`, `Warkentin, Semin Thromb Hemost 2015 (HIT in the ICU)`, `Greinacher and Selleng, Blood 2016`, `Arachchillage et al., Br J Haematol 2024 (British Society for Haematology HIT guideline)`, `Pishko, Li and Cuker, JAMA 2025 (immune TTP)`, `Delaney et al., Lancet 2016 (transfusion reactions)`, `Warkentin and Greinacher, NEJM 2026 (platelet-activating anti-PF4 disorders)`]
+    },
+    {
+      id: 'history', title: `Timing, exposures and the exam`, short: `History and exam`,
+      body: `<h4>When did the count fall? (Heparin start is day 0.)</h4>
+<ul>
+<li><b>Typical:</b> the fall begins on days 5–10.</li>
+<li><b>Rapid:</b> within 24 hours, if heparin was given in the past 100 days (especially the past 30), because antibodies are already present.</li>
+<li><b>Delayed:</b> up to about 3 weeks after heparin is stopped.</li>
+</ul>
+<p><b>How far?</b> Usually more than 50%, to a typical nadir of 40–80 ×10⁹/L. Measure from the highest count after heparin started, not the admission count; the nadir can still be in the normal range.</p>
+<p><b>Find every heparin exposure:</b> flushes, coated catheters, the operating room, dialysis, the cath lab and other hospitals. In one large ICU trial, every HIT case missed by a low 4Ts score had an unrecognized heparin exposure before the ICU.</p>
+<p><b>Risk factors:</b> unfractionated heparin rather than LMWH (in prophylaxis trials, mostly after orthopedic surgery, 2.6% versus 0.2%), surgical rather than medical patients, major trauma, female sex, cardiac or orthopedic surgery, and mechanical circulatory support.</p>
+<h4>On examination</h4>
+<ul>
+<li><b>Deep vein thrombosis</b> is the most common event. Arm DVT occurs almost only in a limb with a central line, so check every catheter site.</li>
+<li><b>Pulmonary embolism:</b> in a ventilated patient, a rising oxygen need may be the only clue.</li>
+<li><b>Arterial thrombosis</b> (less common): limb ischemia, stroke, myocardial infarction, mesenteric or renal infarction. Check pulses and do a neurologic exam.</li>
+<li><b>Skin lesions</b> at injection sites, from red plaques to black eschar, in 10–20% of patients with HIT on subcutaneous heparin, sometimes without thrombocytopenia. Itchy, non-necrotic plaques on LMWH are usually delayed hypersensitivity instead.</li>
+<li><b>Venous limb gangrene:</b> distal necrosis with palpable pulses, classically after warfarin is started during acute HIT.</li>
+<li><b>Adrenal hemorrhage</b> (from adrenal vein thrombosis): unexplained hypotension or abdominal pain.</li>
+<li><b>Acute systemic reaction:</b> fever, chills, tachycardia, hypertension, dyspnea or arrest within 30 minutes of an IV heparin bolus.</li>
+</ul>`,
+      checks: [{
+        q: `A man is started on a heparin infusion for a pulmonary embolism. Eighteen hours later his platelets have fallen from 240 to 110 ×10⁹/L. He had cardiac surgery 6 weeks ago. What do you make of the timing?`,
+        options: [
+          {t:`Too early for HIT, which takes 5 days to develop.`, v:'wrong', f:`That's true only for a first exposure. With heparin in the past 100 days, antibodies may already be present, and the count can fall within 24 hours.`},
+          {t:`Consistent with rapid-onset HIT, because of his heparin exposure during surgery 6 weeks ago.`, v:'best', f:`Cardiac surgery means heparin on bypass. A fall within a day with exposure 30–100 days ago scores 1 for timing (2 if within 30 days). Score the rest of the 4Ts and act on the result.`},
+          {t:`Typical non-immune (type I) thrombocytopenia, which needs no action.`, v:'partial', f:`A mild early fall can be non-immune, but a 54% fall in someone with recent heparin exposure needs a 4Ts score, not reassurance.`},
+          {t:`Delayed-onset HIT.`, v:'wrong', f:`Delayed-onset HIT starts or worsens after heparin has been stopped. His started within a day of re-exposure.`}
+        ]
+      }],
+      key: `<b>Typical HIT starts on days 5–10</b>; <b>rapid HIT within a day</b> if heparin was given in the past 100 days; <b>delayed HIT</b> up to 3 weeks after it stops. Measure the fall from the post-heparin peak, ask about <b>every</b> heparin exposure, and examine for <b>clots</b>, including every limb with a line.`,
+      refs: [`Greinacher, NEJM 2015`, `Warkentin and Kelton, NEJM 2001 (temporal aspects of HIT)`, `Crowther et al., J Crit Care 2014 (4Ts in the PROTECT trial)`, `Martel et al., Blood 2005`, `Hong et al., Blood 2003 (upper-limb DVT in HIT)`, `Schindewolf et al., Lancet 2012`]
+    },
+    {
+      id: 'fourts', title: `The 4Ts score`, short: `4Ts`,
+      body: `<p>Suspect HIT in a patient with current or recent heparin exposure and any of: otherwise unexplained thrombocytopenia; a fall of 30% or more, even to a normal count; new thrombosis; necrotic skin lesions at injection sites; or an acute systemic reaction after an IV bolus. Then <b>score it</b>. ASH recommends the 4Ts score over clinical gestalt.</p>
+<p>Try it on Bed 6: a 50% fall from yesterday's 180 to 90 on day 6, a new DVT with skin necrosis, and surgery as a possible contributor.</p>
+{{fourTs}}
+${tbl([`Score`, `Probability`, `Chance of HIT`], [[`0–3`, `Low`, `Under 1% in pooled studies`], [`4–5`, `Intermediate`, `About 14%`], [`6–8`, `High`, `About 64%`]])}
+<h4>ICU caveats</h4>
+<ul>
+<li><b>A low score is reassuring, not absolute.</b> The pooled negative predictive value is 99.8%, but 1.5% of ICU patients with low scores in one trial had a positive serotonin release assay, and a 2024 multicenter cohort found the score missed 9% of cases.</li>
+<li><b>A high score is far from certain.</b> In the same cohort, about 85% of patients with an intermediate or high score didn't have HIT. That's why testing follows.</li>
+<li><b>Missing data:</b> round the score up, and rescore when the picture changes.</li>
+<li><b>Low score (0–3): don't test routinely.</b> Exceptions are selected ICU patients, especially on ECMO.</li>
+<li>The <b>HEP score</b> is a reasonable alternative; it performed better than the 4Ts in ICU patients and among trainees.</li>
+</ul>
+{{calc:hit}}`,
+      checks: [{
+        q: `A septic patient on vasopressors and subcutaneous heparin has a platelet fall from 160 to 95 ×10⁹/L on day 3 of heparin, her first exposure. There's no thrombosis, and her DIC panel is abnormal. Her 4Ts score is 2. What do you do?`,
+        options: [
+          {t:`Send a PF4 immunoassay to be safe, and continue heparin while you wait.`, v:'wrong', f:`Testing low-probability patients mostly yields false positives, which lead to unnecessary switches to costlier, riskier drugs and a label that follows the patient. With a low score, ASH suggests not testing.`},
+          {t:`Stop heparin and start argatroban while the test is pending.`, v:'wrong', f:`That's the response to an intermediate or high score. At a score of 2 it exposes her to bleeding risk and cost for a diagnosis that is very unlikely.`},
+          {t:`Don't test for HIT; continue heparin, treat the sepsis and DIC, and rescore if anything changes.`, v:'best', f:`A score of 0–3 means a chance of HIT below 1% in pooled studies. Look for and treat the other cause. If a new clot appears, the count keeps falling into days 5–10, or a hidden heparin exposure turns up, rescore.`},
+          {t:`Switch to enoxaparin, which causes HIT less often.`, v:'partial', f:`LMWH does cause HIT less often in heparin-naive patients, and switching isn't harmful if HIT is unlikely. But it doesn't answer the question, and it's renally cleared in a patient in shock. If you seriously suspected HIT, LMWH would be wrong.`}
+        ]
+      }],
+      key: `<b>Score every suspected case with the 4Ts.</b> 0–3: HIT is unlikely, so don't test routinely; 4–8: act and test. Round up when data are missing, <b>rescore when the picture changes</b>, and remember that the score is reassuring when low but often wrong when high.`,
+      refs: [`Lo et al., J Thromb Haemost 2006`, `Cuker et al., Blood 2012 (4Ts meta-analysis)`, `ASH 2018 guideline on HIT (Cuker et al., Blood Adv)`, `Crowther et al., J Crit Care 2014`, `Larsen et al., JAMA Netw Open 2024 (TORADI-HIT cohort)`, `Pishko et al., Blood Adv 2018 (HEP score vs 4Ts)`, `Arachchillage et al., Br J Haematol 2024`]
+    },
+    {
+      id: 'tests', title: `Laboratory testing`, short: `Testing`,
+      body: `<p><b>Step 1: score.</b> <b>Step 2:</b> if the 4Ts score is 4 or higher, send a <b>PF4 immunoassay</b>, but don't wait for the result to act on a high score.</p>
+<ul>
+<li><b>ELISA:</b> sensitivity about 97%; specificity about 87% for IgG-specific assays and 82% for polyspecific ones.</li>
+<li><b>Rapid assays</b> (chemiluminescent, latex): results in about an hour, with sensitivity above 95% in most studies.</li>
+</ul>
+<p><b>Ask the lab for the optical density (OD)</b>, not just "positive." The higher the OD, the likelier the antibodies are to activate platelets:</p>
+${tbl([`ELISA OD`, `Approximate chance of platelet-activating antibodies`], [[`Below 0.40`, `Near 0%`], [`0.40 to under 1.00`, `5% or less`], [`1.00 to under 1.40`, `About 20%`], [`1.40 to under 2.00`, `About 50%`], [`2.00 or more`, `About 90%`]])}
+<p class="w-note">These cutoffs come from one reference laboratory. Use your own lab's ranges.</p>
+<p><b>Step 3:</b> if the immunoassay is positive, send a <b>functional assay</b>.</p>
+<ul>
+<li>The <b>serotonin release assay</b> (SRA) remains the usual reference standard. Washed-platelet heparin-induced platelet activation (HIPA) and the P-selectin expression assay (PEA) are accepted alternatives.</li>
+<li>Standard heparin-induced platelet aggregation is less sensitive (55–74% against the SRA in one laboratory).</li>
+<li>Results often take days. <b>Treat while you wait.</b></li>
+<li>A functional assay may be unnecessary with a high 4Ts score and an OD above 2.0.</li>
+<li>Rare SRA-negative cases exist. If the picture is convincing, call hematology and repeat testing.</li>
+</ul>`,
+      checks: [{
+        q: `A patient with a 4Ts score of 5 was switched from heparin to argatroban yesterday. Today her PF4 ELISA is negative (OD 0.18). What next?`,
+        options: [
+          {t:`Continue argatroban and send an SRA to be sure.`, v:'wrong', f:`A negative immunoassay, highly sensitive at about 97%, essentially excludes HIT at an intermediate score. A functional assay is for confirming a positive immunoassay.`},
+          {t:`Stop argatroban; heparin can be resumed if she needs anticoagulation.`, v:'best', f:`An OD of 0.18 with an intermediate score makes HIT very unlikely. Stop the non-heparin anticoagulant, resume heparin if indicated, remove any "suspected HIT" label, and look for the real cause.`},
+          {t:`Continue argatroban for 4 weeks, since the score was intermediate.`, v:'wrong', f:`Treatment follows the diagnosis, and the diagnosis has been excluded. A full course of argatroban adds bleeding risk and cost without benefit.`},
+          {t:`Repeat the ELISA in 3 days before deciding.`, v:'partial', f:`Reasonable only if the picture changes, such as a new clot, or if the first test was sent very early in a suspected case. Otherwise a negative result is enough to act on now.`}
+        ]
+      }],
+      key: `<b>Score, then immunoassay, then functional assay.</b> A negative immunoassay largely excludes HIT. <b>Read the OD</b>: the higher it is, the likelier true HIT. Confirm a positive with an SRA, HIPA or PEA, unless the score is high and the OD is above 2.0. Treat while you wait.`,
+      refs: [`ASH 2018 guideline on HIT (Cuker et al., Blood Adv)`, `Husseinzadeh et al., J Thromb Haemost 2017`, `Warkentin et al., J Thromb Haemost 2008 (ELISA OD and the SRA)`, `Linkins et al., Chest 2012 (ACCP guideline on HIT)`, `Barouqa et al., Am J Clin Pathol 2024`, `Arachchillage et al., Br J Haematol 2024`]
+    },
+    {
+      id: 'treat', title: `Treatment: stop heparin, start something else`, short: `Treatment`,
+      body: `<h4>Do these now for an intermediate or high score</h4>
+<ol>
+<li><b>Stop all heparin:</b> infusions, subcutaneous doses, LMWH, flushes and heparin-coated catheters.</li>
+<li><b>Start a non-heparin anticoagulant at a therapeutic dose</b>, even without a clot. Stopping heparin alone isn't enough: untreated HIT carries a 5–10% daily risk of thrombosis, amputation or death. With an intermediate score and high bleeding risk, a prophylactic dose while awaiting the immunoassay is an option.</li>
+<li><b>No warfarin.</b> If the patient is already taking it, stop it and give vitamin K.</li>
+<li><b>Image for clot:</b> both legs, plus any arm with a central line, even without symptoms. Finding a clot changes the duration.</li>
+<li><b>Document</b> "suspected HIT," the date, the 4Ts score and assay results, and update the label when testing is complete.</li>
+</ol>
+<h4>Choosing the drug</h4>
+<p>No randomized trials compare the current agents. Choose by stability, bleeding risk, organ function and upcoming procedures.</p>
+${tbl([`Agent`, `Best fit`, `Starting dose`, `Monitoring and cautions`], [
+  [`Argatroban IV (FDA-approved for HIT)`, `Critically ill, kidney impairment, possible procedures`, `Label: 2 mcg/kg/min, no bolus. Moderate or severe liver impairment (label), or ICU, heart failure or multi-organ failure (guideline): 0.5 mcg/kg/min`, `aPTT 1.5–3 times baseline, not above 100 s, 2 hours after starting and after each change. Maximum 10 mcg/kg/min. Raises the INR`],
+  [`Bivalirudin IV (off-label outside PCI)`, `Critically ill; liver and kidney dysfunction together; urgent cardiac surgery`, `One published scheme, by CrCl (mL/min): above 60, 0.15 mg/kg/h; 45–60, 0.1; 31–44, 0.075; 30 or below, 0.05`, `aPTT 1.5–2.5 times baseline. Never the much higher PCI dose`],
+  [`Fondaparinux SC (off-label)`, `Stable, average bleeding risk, no procedures planned`, `Under 50 kg: 5 mg daily; 50–100 kg: 7.5 mg; over 100 kg: 10 mg`, `Contraindicated if CrCl is below 30; prefer a direct thrombin inhibitor at 30–50. Half-life 17–21 hours; no antidote`],
+  [`Rivaroxaban PO (off-label; the most DOAC data)`, `Stable, absorbing, no limb- or life-threatening clot`, `With clot: 15 mg twice daily with food for 21 days, then 20 mg daily. Without clot: 15 mg twice daily until platelets are 150 or more, then 20 mg daily if still indicated`, `Avoid in severe kidney disease or Child–Pugh B or C. Not through a post-pyloric tube`],
+  [`Apixaban PO (off-label)`, `As for rivaroxaban`, `10 mg twice daily for 7 days, then 5 mg twice daily (VTE dosing)`, `Fewer HIT data than rivaroxaban`]
+])}
+<h4>What has changed</h4>
+<ul>
+<li><b>Lepirudin</b> was withdrawn in 2012. Danaparoid isn't available in the U.S.</li>
+<li><b>Fondaparinux</b> is now an ASH-listed option for stable patients, no longer "to be avoided."</li>
+<li><b>DOACs</b> are an option for stable patients, on very low certainty evidence: a 2026 meta-analysis pooled 44 small studies, mostly case reports, with low rates of new thrombosis and bleeding. Unstable patients were rarely included.</li>
+<li><b>No specific factor Xa reversal agent</b> has been marketed in the U.S. since andexanet alfa was withdrawn in December 2025. That favors short-acting IV drugs in the ICU.</li>
+</ul>
+{{calc:hit}}`,
+      checks: [{
+        q: `A 58-year-old man on a medical ward, 82 kg, with a CrCl of 85 mL/min, has suspected HIT with a 4Ts score of 6 and no clot on leg ultrasound. He is eating, stable, and no procedures are planned. Which is the best fit?`,
+        options: [
+          {t:`Argatroban at 2 mcg/kg/min.`, v:'partial', f:`It works, but it ties a stable ward patient to an infusion and frequent aPTTs. Argatroban is the best fit for the critically ill or those facing procedures.`},
+          {t:`Fondaparinux 7.5 mg subcutaneously once daily, or rivaroxaban 15 mg twice daily.`, v:'best', f:`Stable, normal kidneys, average bleeding risk, no procedures: this is where fondaparinux and DOACs fit. Fondaparinux 7.5 mg for 50–100 kg. Without a clot, rivaroxaban 15 mg twice daily continues until the platelets reach 150, then 20 mg daily if still indicated.`},
+          {t:`Warfarin 5 mg daily with no bridging.`, v:'wrong', f:`No warfarin in acute HIT before the platelets recover: it can cause venous limb gangrene.`},
+          {t:`Enoxaparin 1 mg/kg twice daily.`, v:'wrong', f:`LMWH cross-reacts with HIT antibodies.`}
+        ]
+      }],
+      key: `<b>Stop all heparin, start a therapeutic non-heparin anticoagulant, no warfarin, scan for clot.</b> ICU, procedures or kidney impairment: <b>argatroban</b> (about 0.5 mcg/kg/min in the critically ill) or <b>bivalirudin</b>. Stable, average bleeding risk: <b>fondaparinux</b> (CrCl 30 or more) or a <b>DOAC</b>.`,
+      refs: [`ASH 2018 guideline on HIT (Cuker et al., Blood Adv)`, `Argatroban, Arixtra, Xarelto and Eliquis prescribing information (FDA)`, `NCCN Guidelines: Cancer-Associated Venous Thromboembolic Disease, 2026 (HIT dosing table)`, `Schindewolf et al., J Am Coll Cardiol 2017`, `Galyfos et al., Eur J Haematol 2026`, `FDA safety communication on Andexxa, December 2025`, `Arachchillage et al., Br J Haematol 2024`]
+    },
+    {
+      id: 'oral', title: `Switching to an oral drug, and for how long`, short: `Oral and duration`,
+      body: `<p>Switch once the patient is stable, absorbing, and has no procedures planned.</p>
+<ul>
+<li><b>DOAC</b> (preferred for most stable patients): stop the IV drug and give the first DOAC dose at the same time. There's no need to wait for platelet recovery.</li>
+<li><b>Warfarin</b>, if a DOAC is unsuitable: wait until platelets are 150 ×10⁹/L or more; start at 5 mg/day or less with no loading dose; overlap at least 5 days. <b>Argatroban falsely raises the INR.</b> At argatroban doses up to 2 mcg/kg/min, stop it when the combined INR is above 4, recheck the INR in 4–6 hours, and restart argatroban if it is below range.</li>
+</ul>
+<h4>How long?</h4>
+${tbl([`Situation`, `Duration`, `Source`], [
+  [`HIT with thrombosis`, `3 months`, `British guideline 2024; ASH notes 3–6 months is typical`],
+  [`Isolated HIT, no clot on screening`, `At least until platelets recover to 150 or more; ASH suggests against 3 months or more`, `ASH 2018`],
+  [`Isolated HIT, no clot on screening`, `At least 4 weeks or until platelet recovery, whichever is later`, `British guideline 2024`]
+])}
+<p><b>A practical synthesis for isolated HIT:</b> 4 weeks or until platelet recovery, whichever is later, and less than 3 months. That satisfies both guidelines.</p>`,
+      checks: [{
+        q: `A patient with isolated HIT (no clot on bilateral leg and arm ultrasound) recovers her platelets to 190 ×10⁹/L on day 9 of argatroban. How long should anticoagulation continue?`,
+        options: [
+          {t:`Stop today, now that the platelets have recovered.`, v:'partial', f:`That meets ASH's minimum, but the British guideline asks for at least 4 weeks. The synthesis that satisfies both is 4 weeks or platelet recovery, whichever is later.`},
+          {t:`About 4 weeks in total, on a DOAC.`, v:'best', f:`4 weeks or platelet recovery, whichever is later, and less than 3 months. She's recovered, so a DOAC can take over now and stop at about 4 weeks.`},
+          {t:`3 months, as for HIT with thrombosis.`, v:'wrong', f:`Without a clot, ASH suggests against 3 months or more. Three months is the course for HIT with thrombosis.`},
+          {t:`Lifelong, because HIT can recur.`, v:'wrong', f:`HIT is a transient, provoked state. Future risk is managed by avoiding heparin, not by indefinite anticoagulation.`}
+        ]
+      }],
+      key: `<b>A DOAC starts as the IV drug stops</b>, without waiting for platelets. <b>Warfarin</b>: platelets 150 or more first, 5 mg or less, no load, 5-day overlap, and remember argatroban's effect on the INR. <b>Duration:</b> 3 months with thrombosis; isolated HIT, 4 weeks or platelet recovery (whichever is later), under 3 months.`,
+      refs: [`ASH 2018 guideline on HIT (Cuker et al., Blood Adv)`, `Arachchillage et al., Br J Haematol 2024`, `Argatroban injection prescribing information (FDA): conversion to warfarin`]
+    },
+    {
+      id: 'later', title: `Platelets, refractory HIT and future heparin`, short: `Platelets and later`,
+      body: `<h4>Platelet transfusion</h4>
+<p><b>Not prophylactically</b> in patients at average bleeding risk (a conditional ASH recommendation). Bleeding is uncommon in HIT, and transfused platelets may add fuel to antibody-driven clotting. Transfusion is reasonable for active bleeding, or for a necessary high-bleeding-risk procedure with a low count. The evidence is mixed: observational data link transfusion with arterial thrombosis and death, but sicker patients are more likely to be transfused.</p>
+<h4>If the platelets don't recover after about a week, or the clot extends</h4>
+<ul>
+<li><b>Confirm the anticoagulation is truly therapeutic.</b> The aPTT can mislead in DIC, with a lupus anticoagulant or with high factor VIII. Ask about a dilute thrombin time or a direct drug level.</li>
+<li><b>Search again for hidden heparin.</b></li>
+<li><b>Consider autoimmune HIT and call hematology.</b> IVIG 1 g/kg daily for 2 days, added to anticoagulation, is suggested for autoimmune or severe HIT, or when anticoagulation is contraindicated. IVIG carries its own boxed warning for thrombosis. Plasma exchange is another option.</li>
+</ul>
+<h4>Future heparin</h4>
+<ul>
+<li>Avoid heparin and LMWH, and give the patient an alert card. For future prophylaxis, consider fondaparinux or a DOAC.</li>
+<li>Antibodies usually disappear within about 100 days.</li>
+<li><b>Cardiac surgery with remote HIT and negative antibodies:</b> heparin limited to the operation itself is acceptable, with a non-heparin drug before and after.</li>
+<li><b>Cardiac surgery with active HIT:</b> delay if possible. If not, use bivalirudin, or heparin with plasma exchange, IVIG or both.</li>
+</ul>`,
+      checks: [{
+        q: `A man had confirmed HIT 2 years ago. He now needs elective coronary bypass surgery. What's the plan for anticoagulation on bypass?`,
+        options: [
+          {t:`Bivalirudin on bypass, because he must never receive heparin again.`, v:'partial', f:`Bivalirudin is the choice for cardiac surgery during active HIT, but it's harder to manage on bypass and has no reversal agent. With remote HIT, test first: he may well be able to have heparin.`},
+          {t:`Retest his antibodies; if negative, heparin during the operation only, with a non-heparin anticoagulant before and after.`, v:'best', f:`Antibodies usually clear within about 100 days, and a brief exposure in the operating room rarely restarts HIT. Avoid heparin before and after surgery, including flushes.`},
+          {t:`Heparin as usual, with no testing; HIT never recurs after 100 days.`, v:'wrong', f:`Usually, but not always. Retest first, and limit heparin to the operation itself even if the antibodies are negative.`},
+          {t:`Plasma exchange before surgery, then heparin.`, v:'wrong', f:`That's an option for unavoidable surgery during active HIT. With remote HIT, test first: if the antibodies are gone, he doesn't need it.`}
+        ]
+      }],
+      key: `<b>No prophylactic platelets.</b> If HIT doesn't settle, <b>check the anticoagulation is really therapeutic</b>, hunt for hidden heparin, and consider <b>autoimmune HIT and IVIG</b> with hematology. Afterward: avoid heparin with an alert card, use fondaparinux or a DOAC for prophylaxis, and for <b>cardiac surgery with negative antibodies</b>, heparin limited to the operation is acceptable.`,
+      refs: [`ASH 2018 guideline on HIT (Cuker et al., Blood Adv)`, `Arachchillage et al., Br J Haematol 2024`, `Goel et al., Blood 2015`, `AATS 2026 expert consensus on HIT in cardiac surgery (Chatterjee et al., J Thorac Cardiovasc Surg)`, `Warkentin and Kelton, NEJM 2001`, `Warkentin and Greinacher, NEJM 2026`, `Immune globulin intravenous prescribing information: boxed warning`]
+    }
+  ],
+  keyPoints: [
+    `Most low platelet counts in the ICU are not HIT. Think of HIT when the count falls by more than half, or a new clot appears, 5–10 days after heparin starts (or within a day after heparin in the past 100 days).`,
+    `Score every suspected case with the 4Ts, ask about every heparin exposure, and rescore when new data arrive. Low scores (0–3) don't need testing.`,
+    `With a score of 4 or higher: stop all heparin, start a therapeutic non-heparin anticoagulant, send a PF4 immunoassay, and scan the legs and any arm with a line.`,
+    `Read the immunoassay's OD; confirm a positive with a functional assay unless the score is high and the OD is above 2.0.`,
+    `ICU, procedures or kidney impairment: argatroban (about 0.5 mcg/kg/min in the critically ill) or bivalirudin. Stable patients: fondaparinux or a DOAC.`,
+    `No warfarin until platelets are 150 or more. No prophylactic platelets.`,
+    `Treat HIT with thrombosis for 3 months; isolated HIT for 4 weeks or until platelets recover, whichever is later.`,
+    `Afterward: a specific, dated HIT entry, no heparin or LMWH, and for cardiac surgery after the antibodies clear, heparin limited to the operation.`
+  ],
+  uncertain: [
+    `The 4Ts score's accuracy in ICU patients, where other causes are almost always possible`,
+    `The best argatroban starting dose in critical illness`,
+    `DOACs and fondaparinux in acute HIT (cohorts and case series, very low certainty), especially in unstable patients`,
+    `Whether platelet transfusion causes thrombosis in HIT`,
+    `How long to treat isolated HIT (ASH and the British guideline differ)`,
+    `When a functional assay can safely be skipped`
+  ]
 }
 ];
 function getModule(id){ return MODULES.find(m => m.id === id); }
-function newModProgress(){ return {at:0, tried:{}, revealed:{}, comp:'ns'}; }
+function newModProgress(){ return {at:0, tried:{}, revealed:{}, comp:'ns', ft:{}}; }
 function checkSolved(m, p, si, qi){
   const t = p.tried[`${si}-${qi}`] || [];
   return t.some(oi => m.sections[si].checks[qi].options[oi].v === 'best');
@@ -2467,6 +3000,7 @@ function lessonBody(m, p, s){
     .replace('{{compartments}}', compartmentWidget(p.comp))
     .replace('{{fluidTable}}', fluidTableWidget())
     .replace('{{bicarbTable}}', bicarbTableWidget())
+    .replace('{{fourTs}}', fourTsWidget(p.ft, 'm'))
     .replace(/\{\{calc:(\w+)\}\}/g, (_, k) => `<p class="calc-link"><button class="btn-quiet" data-calc="${k}">${CALC_LABELS[k]}</button></p>`);
 }
 function checkHTML(m, p, si, qi){
@@ -2661,6 +3195,12 @@ function init(){
       tryCheck(b.dataset.reveal, m.sections[si].checks[qi].options.findIndex(o => o.v === 'best'));
       return;
     }
+    if (b.dataset.ft){
+      const [k, v] = b.dataset.ft.split(':');
+      p.ft = p.ft || {}; p.ft[k] = p.ft[k] === +v ? undefined : +v; renderLearn();
+      const again = $(`#view-learn [data-ft="${b.dataset.ft}"]`); if (again) again.focus();
+      return;
+    }
     if (b.dataset.comp){
       p.comp = b.dataset.comp; renderLearn();
       const again = $(`#view-learn [data-comp="${b.dataset.comp}"]`); if (again) again.focus();
@@ -2747,19 +3287,48 @@ function init(){
   };
   $('#tool-fluid').addEventListener('input', renderFluid);
   $('#tool-fluid').addEventListener('change', renderFluid);
+  // HIT: 4Ts score and doses
+  const toolFt = {};
+  const hitIds = {sex:'hit-sex', age:'hit-age', wt:'hit-wt', cr:'hit-cr', dose:'hit-dose', conc:'hit-conc'};
+  const renderHit = () => {
+    $('#hit-ft').innerHTML = fourTsWidget(toolFt, 't');
+    $('#hit-out').innerHTML = hitHTML({sex: $('#hit-sex').value, age: num('hit-age'), wt: num('hit-wt'), cr: num('hit-cr'), dose: num('hit-dose'), conc: num('hit-conc')});
+  };
+  $('#tool-hit').addEventListener('input', renderHit);
+  $('#tool-hit').addEventListener('change', renderHit);
+  $('#tool-hit').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ft){
+      const [k, v] = b.dataset.ft.split(':');
+      toolFt[k] = toolFt[k] === +v ? undefined : +v; renderHit();
+      const again = $(`#tool-hit [data-ft="${b.dataset.ft}"]`); if (again) again.focus();
+    } else if (b.dataset.act === 'hit-clear'){
+      FOURTS.forEach(c => { delete toolFt[c.k]; });
+      Object.values(hitIds).forEach(id => { const el = document.getElementById(id); el.value = el.tagName === 'SELECT' ? 'm' : ''; });
+      renderHit();
+    }
+  });
+  const fillHit = (x) => {
+    Object.entries(hitIds).forEach(([k, id]) => { document.getElementById(id).value = x[k]; });
+    FOURTS.forEach(c => { toolFt[c.k] = x.ft[c.k]; });
+    renderHit();
+  };
+  const showTool = (toolId, headId) => {
+    if (state.view === 'tools') return;
+    go('tools');
+    document.getElementById(toolId).scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'});
+    const h = document.getElementById(headId); h.setAttribute('tabindex', '-1'); h.focus({preventScroll: true});
+  };
+
   // Calculator examples, from the Calculators tab or from a learning module.
   document.addEventListener('click', e => {
     const b = e.target.closest('button[data-calc]'); if (!b) return;
+    if (HIT_FILLS[b.dataset.calc]){ fillHit(HIT_FILLS[b.dataset.calc]); showTool('tool-hit', 'hit-h'); return; }
     const x = FLUID_FILLS[b.dataset.calc]; if (!x) return;
     const ids = {sex:'fl-sex', age:'fl-age', wt:'fl-wt', na:'fl-na', target:'fl-target', inf:'fl-inf', k:'fl-k', hco3:'fl-hco3', thco3:'fl-thco3'};
     Object.entries(ids).forEach(([k, id]) => { document.getElementById(id).value = x[k]; });
     renderFluid();
-    if (state.view !== 'tools'){
-      go('tools');
-      const t = document.getElementById('tool-fluid');
-      t.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'});
-      $('#fluid-h').setAttribute('tabindex', '-1'); $('#fluid-h').focus({preventScroll: true});
-    }
+    showTool('tool-fluid', 'fluid-h');
   });
 
   // "Use Bed N's numbers"
@@ -2785,7 +3354,7 @@ function init(){
   $('#checks').addEventListener('change', updateCount);
   $('#check-clear').addEventListener('click', () => { $$('#checks input').forEach(i => { i.checked = false; }); updateCount(); });
 
-  renderBoard(); renderABG(); renderVent(); renderHemo(); renderFluid(); updateCount();
+  renderBoard(); renderABG(); renderVent(); renderHemo(); renderFluid(); renderHit(); updateCount();
 }
 
 if (typeof document !== 'undefined') init();
