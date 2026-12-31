@@ -366,9 +366,10 @@ main{padding:32px 0 56px}
 .ft-out{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--rule)}
 .ft-out .big{display:block;font-family:var(--num);font-size:22px;font-variant-numeric:tabular-nums}
 .ft-out .sub{display:block;font-size:14px;color:var(--ink-soft);margin-top:2px}
-#tool-hit .widget{margin:0 0 16px}
+#tool-hit .widget,#tool-aorta .widget{margin:0 0 16px}
+.ft-opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:720px){.ft-row{grid-template-columns:1fr}.ft-name{padding-top:0}}
-@media (max-width:480px){.ft-opts{grid-template-columns:1fr}}
+@media (max-width:480px){.ft-opts,.ft-opts.two{grid-template-columns:1fr}}
 .table-wrap{overflow-x:auto;margin:12px 0 16px}
 .data-table.wide{min-width:680px}
 .data-table{border-collapse:collapse;width:100%;font-family:var(--ui);font-size:14.5px;line-height:1.4}
@@ -507,6 +508,26 @@ footer p{margin:0 0 6px;max-width:84ch}
         </div>
         <div id="hit-out" aria-live="polite"></div>
       </section>
+      <section class="tool wide" id="tool-aorta" aria-labelledby="aorta-h">
+        <h2 id="aorta-h">Aortic dissection</h2>
+        <p class="tool-intro">The ADD-RS with D-dimer, the difference between the arms, pressure targets, and infusion rates for heart rate and pressure control. Doses are label starting points, and none of these drugs is labeled for dissection: check them against your institution's protocol.</p>
+        <div class="examples"><button class="chip" data-calc="aorta">Use Bed 7's numbers</button><button class="chip" data-act="aorta-clear">Clear</button></div>
+        <div id="ad-rs"></div>
+        <div class="fields">
+          <div class="field"><label for="ad-lsbp">Left arm systolic</label><input id="ad-lsbp" type="number" inputmode="decimal" placeholder="140"></div>
+          <div class="field"><label for="ad-ldbp">Left arm diastolic</label><input id="ad-ldbp" type="number" inputmode="decimal" placeholder="80"></div>
+          <div class="field"><label for="ad-rsbp">Right arm systolic</label><input id="ad-rsbp" type="number" inputmode="decimal" placeholder="140"></div>
+          <div class="field"><label for="ad-rdbp">Right arm diastolic</label><input id="ad-rdbp" type="number" inputmode="decimal" placeholder="80"></div>
+          <div class="field"><label for="ad-wt">Weight (kg)</label><input id="ad-wt" type="number" inputmode="decimal" placeholder="70"></div>
+          <div class="field"><label for="ad-esm">Esmolol (mcg/kg/min)</label><input id="ad-esm" type="number" inputmode="decimal" placeholder="50"></div>
+          <div class="field"><label for="ad-econc">Esmolol bag</label><select id="ad-econc"><option value="10">10 mg/mL</option><option value="20">20 mg/mL</option></select></div>
+          <div class="field"><label for="ad-nic">Nicardipine (mg/h)</label><input id="ad-nic" type="number" step="0.5" inputmode="decimal" placeholder="5"></div>
+          <div class="field"><label for="ad-nconc">Nicardipine bag</label><select id="ad-nconc"><option value="0.1">0.1 mg/mL</option><option value="0.2">0.2 mg/mL</option></select></div>
+          <div class="field"><label for="ad-clev">Clevidipine (mg/h)</label><input id="ad-clev" type="number" step="0.5" inputmode="decimal" placeholder="2"></div>
+        </div>
+        <div id="ad-out" aria-live="polite"></div>
+        <p class="w-note">Sources: ACC/AHA 2022 aortic disease guideline (Isselbacher et al., J Am Coll Cardiol); AHA/ASA 2026 acute ischemic stroke guideline (Prabhakaran et al., Stroke); Rogers et al., Circulation 2011 (ADD-RS); Nazerian et al., Circulation 2018 (ADvISED); Um et al., Emerg Med J 2018 (findings that suggest dissection); Klompas, JAMA 2002 (examination in suspected dissection); esmolol, labetalol, nicardipine, clevidipine and diltiazem FDA labels.</p>
+      </section>
     </div>
   </section>
 
@@ -542,7 +563,7 @@ footer p{margin:0 0 6px;max-width:84ch}
 
 <footer>
   <div class="wrap">
-    <p>For education and practice only, using fictional patients; not for decisions about real patients. Thresholds and doses follow guidance current to December 2026, including the Surviving Sepsis Campaign 2026, the IDSA 2025 complicated UTI guideline, the ATS 2024 ARDS update, the 2024 hyperglycemic crises consensus, the ADA 2027 Standards of Care, Baveno VII and VIII, and the ASH 2018 and British Society for Haematology 2024 guidelines on heparin-induced thrombocytopenia. Where no dose is given (for example, lorazepam for alcohol withdrawal or parenteral thiamine), use your local protocol. Local protocols take priority.</p>
+    <p>For education and practice only, using fictional patients; not for decisions about real patients. Thresholds and doses follow guidance current to December 2026, including the Surviving Sepsis Campaign 2026, the IDSA 2025 complicated UTI guideline, the ATS 2024 ARDS update, the 2024 hyperglycemic crises consensus, the ADA 2027 Standards of Care, Baveno VII and VIII, the ASH 2018 and British Society for Haematology 2024 guidelines on heparin-induced thrombocytopenia, the ACC/AHA 2022, ESC 2024 and EACTS/STS 2024 aortic guidelines, and the AHA/ASA 2026 acute ischemic stroke guideline. Where no dose is given (for example, lorazepam for alcohol withdrawal or parenteral thiamine), use your local protocol. Local protocols take priority.</p>
     <p>Progress is kept only while this page is open.</p>
   </div>
 </footer>
@@ -2465,6 +2486,83 @@ function hitHTML(x){
   return rows.length ? `<dl class="results">${rows.join('')}</dl>` : '<p class="empty">Score the 4Ts above, or add a weight for drug doses. Add age, sex and creatinine for kidney function and renal dosing.</p>';
 }
 
+/* ---------- Aortic dissection: ADD-RS (ACC/AHA 2010) with D-dimer (ADvISED) ---------- */
+const ADDRS = [
+  {k:'ac', name:`High-risk condition`, items:`Marfan syndrome or another connective tissue disease, a family history of aortic disease, known aortic valve disease, recent aortic manipulation, or a known thoracic aortic aneurysm`},
+  {k:'ap', name:`High-risk pain`, items:`Chest, back or abdominal pain that is abrupt in onset, severe, or ripping or tearing`},
+  {k:'ae', name:`High-risk exam finding`, items:`A pulse deficit or a systolic pressure difference between the limbs, a focal neurologic deficit with pain, a new aortic regurgitation murmur with pain, or hypotension or shock`}
+];
+// sel: {ac, ap, ae} 0 or 1, and dd (D-dimer: 0 below 500 ng/mL, 1 at 500 or more). Runs in a module and on the Calculators tab.
+function addrsWidget(sel, pre){
+  sel = sel || {}; pre = pre || 'm';
+  const btn = (k, v, mark, txt) => `<button class="ft-opt" data-ft="${k}:${v}" aria-pressed="${sel[k] === v}"><b>${mark}</b><span>${txt}</span></button>`;
+  const row = (k, name, a, b) => `<div class="ft-row" role="group" aria-labelledby="${pre}ad-${k}">
+      <span class="ft-name" id="${pre}ad-${k}">${name}</span><div class="ft-opts two">${a}${b}</div></div>`;
+  const rows = ADDRS.map(c => row(c.k, c.name, btn(c.k, 0, 0, `None of these`), btn(c.k, 1, 1, `Any of: ${c.items}`))).join('')
+    + row('dd', `D-dimer (optional)`, btn('dd', 0, '−', `Below 500 ng/mL FEU`), btn('dd', 1, '+', `500 ng/mL FEU or more`));
+  const done = ADDRS.filter(c => sel[c.k] != null), n = done.reduce((a, c) => a + sel[c.k], 0), dd = sel.dd;
+  let out;
+  if (done.length < ADDRS.length) out = `<p class="ft-out"><span class="sub">Choose a level in each of the first three rows (${done.length} of 3 so far${done.length ? `, ${n} points` : ''}).</span></p>`;
+  else if (n >= 2) out = `<p class="ft-out"><span class="big tone-bad">${n} of 3: high risk</span><span class="sub">Go straight to imaging: CT angiography if stable, TEE or bedside echo if unstable. Don't use a D-dimer to rule dissection out: in ADvISED, 4.4% of patients with a score above 1 and a negative result still had an acute aortic syndrome.${dd != null ? ' The D-dimer result doesn\'t change this.' : ''}</span></p>`;
+  else {
+    const head = `${n} of 3: ${n === 0 ? 'low' : 'intermediate'} risk`;
+    const act = dd === 0 ? `In ADvISED, 0.3% of patients with this result had an acute aortic syndrome. Dissection is unlikely, so look for another cause, unless something else raises your suspicion.`
+      : dd === 1 ? `This doesn't confirm dissection, but it can't be ruled out: image the aorta with CT angiography.`
+      : `A D-dimer below 500 ng/mL FEU would make dissection unlikely (in ADvISED, 0.3% of such patients had an acute aortic syndrome); 500 or more means imaging.`;
+    out = `<p class="ft-out"><span class="big tone-${dd === 0 ? 'good' : 'warn'}">${head}</span><span class="sub">${act}</span></p>`;
+  }
+  return `<div class="widget ft" role="group" aria-labelledby="${pre}ad-h">
+    <h5 id="${pre}ad-h">Aortic dissection detection risk score (ADD-RS)</h5>
+    ${rows}
+    <div aria-live="polite">${out}</div>
+    <p class="w-note">One point for each category present (0–3). The risk markers come from the 2010 ACC/AHA guideline and the 0–3 score from Rogers et al. (2011). The D-dimer strategy comes from the ADvISED study (Nazerian et al., 2018); ACEP 2025 supports it for scores of 0–1. Clinical judgment overrides the score.</p>
+  </div>`;
+}
+const AORTA_FILLS = {
+  aorta: {lsbp:166, ldbp:75, rsbp:128, rdbp:70, wt:80, esm:50, econc:'10', nic:5, nconc:'0.1', clev:2, rs:{ac:0, ap:1, ae:1}}
+};
+function aortaHTML(x){
+  const rows = [];
+  const bpOK = (s, d) => s != null && s >= 40 && s <= 300 && (d == null || (d >= 20 && d < s));
+  const L = bpOK(x.lsbp, x.ldbp), R = bpOK(x.rsbp, x.rdbp);
+  if ((x.lsbp != null && !L) || (x.rsbp != null && !R)) rows.push(resRow('Blood pressure', '<span class="tone-warn">Check the pressures: systolic 40–300 mmHg, and diastolic below systolic.</span>'));
+  if (L || R){
+    const hiL = L && (!R || x.lsbp >= x.rsbp), hs = hiL ? x.lsbp : x.rsbp, hd = hiL ? x.ldbp : x.rdbp, side = hiL ? 'left' : 'right';
+    if (L && R){
+      const diff = Math.abs(x.lsbp - x.rsbp);
+      rows.push(resRow('Arm difference', `<span class="big ${diff >= 20 ? 'tone-warn' : ''}">${diff} mmHg</span><span class="sub">${diff === 0 ? 'The arms agree.' : `Follow the higher (${side}) arm and put the arterial line there: the lower arm may lie beyond a dissected branch, so its reading underestimates the aortic pressure. If that branch also feeds a carotid, as the innominate does, a falling pressure in the lower arm may warn of falling brain flow.`} A pressure difference between the limbs is a high-risk exam finding in the ADD-RS. A difference above 20 mmHg supports dissection, but it is weak evidence on its own: in one emergency department sample, 19% of patients without dissection had one. A smaller difference doesn't rule dissection out.</span>`));
+    }
+    const map = hd != null ? Math.round((hs + 2 * hd) / 3) : null;
+    const tgt = hs > 120 ? `If the brain is underperfused, the 2026 stroke guideline's supporting text suggests an initial 15% reduction, here from ${hs} to about ${Math.max(Math.round(hs * 0.85), 120)}. Then recheck the neurologic exam, and go lower, toward 120, only while it stays stable. This sequence is expert judgment: no trial of a target was found. Avoid systolic pressures below 90.`
+      : hs >= 90 ? `Already at or below the target. Don't lower it further.`
+      : `<b class="tone-bad">Low pressure.</b> Stop any beta-blocker or vasodilator, compare both arms, and look for tamponade, severe regurgitation, rupture and coronary involvement.`;
+    rows.push(resRow('Targets', `<span class="big">Systolic below 120, heart rate 60–80</span><span class="sub">ACC/AHA 2022: a systolic below 120, or the lowest pressure that maintains organ perfusion, after rate control. Now ${hs}${hd != null ? `/${hd} (MAP ${map})` : ''} in the ${L && R ? 'higher' : side} arm. ${tgt}</span>`));
+  }
+  const wtOK = x.wt != null && x.wt >= 20 && x.wt <= 300;
+  if (x.wt != null && !wtOK) rows.push(resRow('Weight', '<span class="tone-warn">Check the weight: it should be in kilograms.</span>'));
+  const anyDrug = wtOK || x.nic != null || x.clev != null;
+  if (wtOK){
+    const d = x.esm != null ? x.esm : 50, conc = +x.econc || 10;
+    if (d <= 0 || d > 300) rows.push(resRow('Esmolol', '<span class="tone-warn">The dose should be above 0 and no more than 300 mcg/kg/min.</span>'));
+    else {
+      const mlh = d * x.wt * 60 / 1000 / conc, mx = v => fmt(v * x.wt * 60 / 1000 / conc, 1);
+      rows.push(resRow('Esmolol', `<span class="big">${fmt(mlh, 1)} mL/h</span><span class="sub">${x.esm == null ? 'At the usual starting rate: ' : ''}${d} mcg/kg/min × ${fmt(x.wt)} kg = ${fmt(d * x.wt, 0)} mcg/min, of a ${conc} mg/mL bag. Optional load: 500 mcg/kg over 1 minute = ${fmt(0.5 * x.wt, 0)} mg. Skip the load if there is aortic regurgitation, pulmonary edema or doubt about heart function, and start at 25–50 mcg/kg/min; without a load, a steady effect takes about 30 minutes. Don't use esmolol at all if the regurgitation is severe, the output is low or the oxygen need is rising. Titrate every 4 minutes or longer; maximum 200 mcg/kg/min for rate control (${mx(200)} mL/h) and 300 for hypertension (${mx(300)} mL/h). Contraindicated in decompensated heart failure, cardiogenic shock, severe bradycardia, sick sinus syndrome and heart block above first degree, and close to IV verapamil or similar drugs such as diltiazem.</span>`));
+    }
+  }
+  if (anyDrug) rows.push(resRow('Labetalol', `<span class="big">20 mg IV over 2 minutes</span><span class="sub">Then 40–80 mg every 10 minutes, to 300 mg in total. An alternative first drug to esmolol, but its effect lasts for hours, so it is hard to reverse. Contraindicated in asthma, overt heart failure, cardiogenic shock, severe bradycardia and heart block above first degree.</span>`));
+  if (anyDrug){
+    const m = x.nic != null ? x.nic : 5, c = +x.nconc || 0.1;
+    if (m <= 0 || m > 15) rows.push(resRow('Nicardipine', '<span class="tone-warn">The rate should be above 0 and no more than 15 mg/h.</span>'));
+    else rows.push(resRow('Nicardipine', `<span class="big">${fmt(m / c, 1)} mL/h</span><span class="sub">${x.nic == null ? 'At the usual start: ' : ''}${m} mg/h of a ${c} mg/mL bag. Only after the heart rate is controlled. Increase by 2.5 mg/h every 5–15 minutes; maximum 15 mg/h (${fmt(15 / c, 0)} mL/h). It wears off slowly: about half the effect is gone 30 minutes after stopping. If the neurologic exam is changing, a shorter-acting drug such as clevidipine is easier to reverse. Contraindicated in advanced aortic stenosis.</span>`));
+  }
+  if (anyDrug){
+    const m = x.clev != null ? x.clev : 2;
+    if (m <= 0 || m > 32) rows.push(resRow('Clevidipine', '<span class="tone-warn">The rate should be above 0 and no more than 32 mg/h.</span>'));
+    else rows.push(resRow('Clevidipine', `<span class="big">${fmt(m * 2, 1)} mL/h</span><span class="sub">${x.clev == null ? 'At the usual start: ' : ''}${m} mg/h of the 0.5 mg/mL emulsion. Only after the heart rate is controlled. Start at 1–2 mg/h and double every 90 seconds at first, then make smaller steps near the target; most patients respond at 4–6 mg/h. Experience above 16 mg/h is limited, and the average over 24 hours should not exceed 21 mg/h (about 1,000 mL) because of the lipid load. Pressure recovers 5–15 minutes after stopping. Contraindicated with soy or egg allergy, defective lipid metabolism and severe aortic stenosis.</span>`));
+  }
+  return rows.length ? `<dl class="results">${rows.join('')}</dl>` : '<p class="empty">Score the ADD-RS above, add both arms\' pressures for the difference and the targets, or add a weight for infusion rates.</p>';
+}
+
 /* ---------- Learning modules ---------- */
 // Widgets are written into a section's body as {{name}}; calculator links as {{calc:example}}.
 const FLUID_TABLE = [
@@ -2548,7 +2646,7 @@ function bicarbTableWidget(){
     <thead><tr><th scope="col">Setting</th><th scope="col">Current position</th></tr></thead>
     <tbody>${BICARB_USES.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table></div>`;
 }
-const CALC_LABELS = {hypo:`Try her numbers in the sodium calculator`, hyper:`Try his numbers in the water-deficit calculator`, bicarb:`Try Bed 5's numbers in the bicarbonate calculator`, maint:`Try it in the maintenance calculator`, hit:`Try Bed 6's numbers in the HIT calculator`};
+const CALC_LABELS = {hypo:`Try her numbers in the sodium calculator`, hyper:`Try his numbers in the water-deficit calculator`, bicarb:`Try Bed 5's numbers in the bicarbonate calculator`, maint:`Try it in the maintenance calculator`, hit:`Try Bed 6's numbers in the HIT calculator`, aorta:`Try Bed 7's numbers in the aortic dissection calculator`};
 
 // A plain data table for module bodies: tbl(['Head', ...], [['Row head', 'cell', ...], ...]).
 function tbl(head, rows){
@@ -3151,6 +3249,351 @@ ${tbl([`Situation`, `Duration`, `Source`], [
     `Whether IVIG improves outcomes in severe HIT (in a 2026 cohort, platelets recovered faster, but thrombosis, bleeding and deaths did not differ)`,
     `How well the aPTT tracks argatroban's effect (it is the label's method, but the evidence for the target range is weak)`
   ]
+},
+{
+  id: 'aorta', updated: '2026-12-30', caseId: 'aorta',
+  title: `Acute aortic dissection`,
+  intro: `Eight short sections, each with check questions: classification, risk factors and presentation, diagnosis and the ADD-RS score, the first hour of treatment, surgery for type A, tamponade, malperfusion and follow-up, type B dissection, and a second patient with type B. Bed 7 is the matching patient.`,
+  status: `Draft: not yet reviewed by faculty`,
+  goals: [
+    `Recognize acute aortic syndrome, including when it presents as a stroke.`,
+    `Classify dissection and link each type to its management.`,
+    `Choose the right first test, and know when D-dimer can be used.`,
+    `Control heart rate and blood pressure, including when the brain is underperfused.`,
+    `Contribute to surgical decisions in older patients and those with stroke.`,
+    `Recognize complications and plan lifelong follow-up.`
+  ],
+  sections: [
+    {
+      id: 'classify', title: `Acute aortic syndromes and how to classify them`, short: `Classification`,
+      body: `<p><b>Ask one question first: is the ascending aorta involved?</b> If it is, the dissection is type A, a surgical emergency, wherever the tear started and however far the flap runs.</p>
+<p>Dissection is one of three <b>acute aortic syndromes</b> and makes up 80–90% of them. <b>Intramural hematoma</b> is blood in the aortic wall without flow in a false lumen; ACC/AHA recommends prompt open repair when it involves the ascending aorta (Class 1, B-NR). Medical management may be considered only in selected patients at increased operative risk who have no high-risk imaging features (Class 2b, C-LD). A <b>penetrating aortic ulcer</b> is an atherosclerotic plaque that erodes into the media.</p>
+${tbl([`Name`, `What it means`], [
+  [`Stanford A`, `Involves the ascending aorta, wherever the tear is. A surgical emergency.`],
+  [`Stanford B`, `Spares the ascending aorta. Medical therapy first; intervention for complications.`],
+  [`DeBakey I`, `Starts in the ascending aorta and extends beyond it.`],
+  [`DeBakey II`, `Confined to the ascending aorta.`],
+  [`DeBakey III`, `Starts in the descending aorta and may extend into the abdominal aorta. The ascending aorta is spared.`],
+  [`Non-A non-B`, `Involves the arch but spares the ascending aorta. The Stanford system handles it poorly.`],
+  [`TEM`, `A second layer: <b>T</b>ype (A, B or non-A non-B), <b>E</b>ntry site and <b>M</b>alperfusion (M1 coronary, M2 arch branches, M3 visceral, renal or leg; + means clinical signs, - means seen on imaging only). The M grades don't list spinal cord ischemia, so describe it in words. EACTS/STS 2024 recommends reporting the extent by aortic zone (Class I, level C) and says TEM should be considered (Class IIa, level C).`]
+])}
+<p><b>Phases:</b> hyperacute under 24 hours, acute 1–14 days, subacute 15–90 days, chronic over 90 days.</p>
+<p><b>A common mistake</b> is calling any dissection that reaches the descending aorta type B. Length doesn't matter; the ascending aorta does.</p>
+<p>Watch for one conflict between systems. The SVS/STS reporting standards name the type by the entry tear, so a tear in the arch or descending aorta that runs back into the ascending aorta is "type B" in that system. At the bedside, treat any ascending involvement as type A and call cardiac surgery at once. The surgeon may manage a few of these backward-running cases differently.</p>`,
+      checks: [{
+        q: `CT shows a flap that begins in the ascending aorta and runs through the arch to the left iliac artery. How is it classified?`,
+        options: [
+          {t:`Stanford B, because most of its length is in the descending aorta.`, v:'wrong', f:`Length doesn't matter. Any involvement of the ascending aorta makes it Stanford A, a surgical emergency.`},
+          {t:`Stanford A, DeBakey I.`, v:'best', f:`Right. It involves the ascending aorta (Stanford A) and extends beyond it (DeBakey I).`},
+          {t:`Stanford A, DeBakey II.`, v:'wrong', f:`DeBakey II is confined to the ascending aorta. This flap reaches the iliac artery.`},
+          {t:`Non-A non-B, because the arch is involved.`, v:'wrong', f:`Non-A non-B means the arch is involved and the ascending aorta is spared.`}
+        ]
+      }],
+      key: `<b>Is the ascending aorta involved?</b> Yes: <b>type A</b>, a surgical emergency. No: <b>type B</b>, or non-A non-B if the arch is involved. Add TEM (type, entry, malperfusion) or the aortic zones as a second layer.`,
+      refs: [`ACC/AHA 2022 aortic disease guideline (Isselbacher et al., J Am Coll Cardiol)`, `ESC 2024 peripheral arterial and aortic diseases guideline (Mazzolai et al., Eur Heart J)`, `EACTS/STS 2024 aortic guideline (Czerny et al., Eur J Cardiothorac Surg)`, `Khan and Nair, Chest 2002 (aortic dissection)`, `Sievers et al., Interact Cardiovasc Thorac Surg 2020 (TEM classification)`, `Lombardi et al., J Vasc Surg 2020 (SVS/STS reporting standards)`, `AATS 2021 type A dissection consensus (Malaisrie et al., J Thorac Cardiovasc Surg)`]
+    },
+    {
+      id: 'present', title: `Risk factors and presentation`, short: `Presentation`,
+      body: `<p><b>Hypertension dominates in older adults, and heritable disease in patients under 40.</b> Trauma is a minor cause: iatrogenic dissection is 2.5% of IRAD cases, and blunt aortic injury is classified separately. About 65% of patients are men.</p>
+${tbl([`Risk factor`, `Best figure`, `Evidence`], [
+  [`Hypertension`, `77% of IRAD patients`, `Strong`],
+  [`Marfan syndrome`, `Present in 50% of dissection patients under 40 (34 of 68)`, `Strong`],
+  [`Loeys–Dietz syndrome`, `In one registry, about 6–8% of variant carriers (by gene) had an event in an artery beyond the aorta. Aortic events came earlier and were more common`, `Registry`],
+  [`Vascular Ehlers–Danlos syndrome`, `In the same registry, about 21% of variant carriers had an event in an artery beyond the aorta`, `Registry`],
+  [`Turner syndrome`, `12 of 400 women (3%) had a dissection during up to 25 years of follow-up. The usual size cutoff (2.5 cm/m²), which ACC/AHA still uses, was only 17% sensitive`, `Cohort`],
+  [`Bicuspid aortic valve`, `Relative risk 8.4 (95% CI 2.1–33.5), from only 2 dissections in 416 patients. The absolute risk is low`, `Cohort`],
+  [`Pregnancy and the postpartum period`, `Rate ratio 4.0 (95% CI 2.0–8.2) for dissection or rupture. The absolute rate is about 5.5 per million`, `Moderate`],
+  [`Cocaine`, `1.8% of IRAD patients`, `Weak, but plausible`],
+  [`Fluoroquinolones`, `One large cohort found no clear increase in dissection alone (hazard ratio 0.93, 95% CI 0.38–2.29), though aneurysm or dissection combined rose (1.66, 1.12–2.46)`, `Contested. FDA labels warn of aneurysm and dissection, and say to use these drugs in patients with a known aortic aneurysm only when there is no alternative`]
+])}
+<p>Also ask about family history, a known aneurysm, previous cardiac surgery, coarctation and aortitis. Atherosclerosis is linked mainly to intramural hematoma and penetrating ulcer, not to classic dissection.</p>
+<h4>Presentation: abrupt, severe pain is the most common clue</h4>
+${tbl([`Finding`, `Type A`, `Type B`], [
+  [`Abrupt onset`, `85%`, `84%`],
+  [`Chest pain`, `83%`, `71%`],
+  [`Back pain`, `43%`, `70%`],
+  [`Syncope`, `19%`, `3%`],
+  [`Pulse deficit`, `31%`, `19%`],
+  [`Focal neurologic deficit`, `17%`, `5%`],
+  [`Murmur of aortic regurgitation`, `44%`, `12%`],
+  [`Normal chest X-ray (last period of a 17-year IRAD report, to 2013)`, `29%`, `36%`]
+])}
+<ul>
+<li>Patients call the pain "sharp" (64%) more often than "tearing" (51%).</li>
+<li>The table combines three IRAD reports, and their figures differ. A pulse deficit in type A, for example, was found in 31% in one report and 19% in another. Learn the pattern, not the exact numbers.</li>
+<li>About 6% of type A dissections arrive with a stroke. These patients are less likely to have chest pain (70% vs 82%).</li>
+<li>A regurgitant murmur loudest to the right of the sternum suggests disease of the ascending aorta, and acute regurgitation explains pulmonary edema.</li>
+</ul>`,
+      checks: [{
+        q: `Which statement about risk factors for acute aortic dissection is best supported?`,
+        options: [
+          {t:`About 20% of cases are caused by trauma.`, v:'wrong', f:`Not supported. Iatrogenic dissection is 2.5% of IRAD cases, and blunt aortic injury is classified separately.`},
+          {t:`Atherosclerosis is the main cause of classic dissection after age 40.`, v:'wrong', f:`Atherosclerosis is linked mainly to intramural hematoma and penetrating ulcer.`},
+          {t:`Fluoroquinolones are proven to double the risk of dissection.`, v:'wrong', f:`Not proven. A meta-analysis found about double the odds of dissection (odds ratio 2.38), but compared with people not taking these drugs, so the infection itself may explain some of it. Compared with amoxicillin, one large cohort found no clear increase in dissection alone (hazard ratio 0.93, 95% CI 0.38–2.29), though aneurysm or dissection combined rose (1.66). FDA labels still warn of both.`},
+          {t:`Hypertension is the most common risk factor, present in about three quarters of patients.`, v:'best', f:`Right. Hypertension was present in 77% of IRAD patients.`}
+        ]
+      }, {
+        q: `A hemodynamically stable 76-year-old man with tearing chest pain, a faint right radial pulse and a new regurgitant murmur has a chest X-ray showing pulmonary edema but no mediastinal widening. How should the film change your plan?`,
+        options: [
+          {t:`It shouldn't. Go straight to CT angiography.`, v:'best', f:`Right. The film was normal in 29% of type A cases in the last period of a 17-year IRAD report (to 2013), and his pain, pulse and murmur already make him high risk.`},
+          {t:`Type A dissection is now unlikely, so treat this as heart failure.`, v:'wrong', f:`The chest X-ray's sensitivity for aortic disease is only about 64%. Heart failure wouldn't explain the pulse deficit or the abrupt pain.`},
+          {t:`Send a D-dimer to settle the question.`, v:'wrong', f:`His ADD-RS is 2, so he goes straight to imaging. In the ADvISED study, 4.4% of patients with a score above 1 and a negative D-dimer still had an acute aortic syndrome (5 cases).`},
+          {t:`Repeat an upright film before giving contrast.`, v:'wrong', f:`A better film still can't exclude dissection, and it delays the test that can.`}
+        ]
+      }],
+      key: `<b>Hypertension</b> in older adults and <b>heritable disease</b> under 40. <b>Abrupt, severe pain</b> is the most common clue, and any of the "classic" signs (pulse deficit, regurgitant murmur, wide mediastinum) can be absent. <b>A normal chest X-ray never excludes dissection.</b>`,
+      refs: [`Pape et al., J Am Coll Cardiol 2015 (IRAD, 17 years)`, `Hagan et al., JAMA 2000 (IRAD presentation)`, `Golledge and Eagle, Lancet 2008`, `Januzzi et al., J Am Coll Cardiol 2004 (dissection under 40)`, `Calderon-Martinez et al., J Am Coll Cardiol 2025 (heritable aortic disease)`, `Michelena et al., JAMA 2011 (bicuspid valve)`, `Kamel et al., Circulation 2016 (pregnancy)`, `Pasternak et al., BMJ 2018 (fluoroquinolones)`, `Harris et al., J Thorac Cardiovasc Surg 2025 (iatrogenic dissection)`, `Bossone et al., Circulation 2013 (stroke and dissection)`, `ESC 2024 peripheral arterial and aortic diseases guideline (Mazzolai et al., Eur Heart J)`, `Thunström et al., Int J Cardiol 2023 (Turner syndrome)`, `Dean et al., Am J Med 2014 (cocaine)`, `Wee et al., Sci Rep 2021 (fluoroquinolone meta-analysis)`, `Levofloxacin and ciprofloxacin FDA labels (aortic warning)`, `ACEP 2025 clinical policy (Ann Emerg Med)`, `Isselbacher et al., N Engl J Med 2018 (Case 38-2018: murmur location in aortic regurgitation)`, `ACC/AHA 2022 aortic disease guideline (Isselbacher et al., J Am Coll Cardiol)`]
+    },
+    {
+      id: 'diagnose', title: `Diagnosis: the first test, and when D-dimer helps`, short: `Diagnosis`,
+      body: `<p><b>CT angiography is the first test in stable patients</b>, and TEE or bedside ultrasound in unstable ones. D-dimer is only for patients with an ADD-RS of 0–1.</p>
+${tbl([`Test`, `Sensitivity / specificity`, `Role`], [
+  [`CT angiography`, `98–100% / 95–98%`, `First test (ACC/AHA Class 1, C-LD). ESC prefers ECG gating and a scan from neck to pelvis. Include the head if there are neurologic signs.`],
+  [`Transesophageal echo (TEE)`, `Similar to CT in a meta-analysis (98–100% / 95–98%); ESC gives a specificity of 89%`, `Unstable patient, or in the operating room (Class 2a, C-LD)`],
+  [`MRI`, `Similar to CT`, `Stable patient who can't have contrast (Class 2a, C-LD)`],
+  [`Transthoracic echo`, `Sensitivity 78–100% for type A, 31–55% for type B`, `A fast look for effusion, regurgitation or a flap. Can't rule dissection out on its own.`],
+  [`Chest X-ray`, `64% / 86% (for aortic disease in general)`, `Finds other causes. Never rules dissection out.`]
+])}
+<h4>The ADD-RS and D-dimer</h4>
+<p>The aortic dissection detection risk score (ADD-RS) gives one point for each category that is present: a high-risk condition, a high-risk pain feature and a high-risk exam finding. In the ADvISED study (D-dimer cutoff 500 ng/mL), 924 patients had a score of 0–1 and a negative D-dimer, and 3 of them (0.3%) had an acute aortic syndrome. With a score above 1 and a negative D-dimer, 4.4% did (5 cases; 95% CI 1.9–9.9%), so a D-dimer can't clear these patients. ACEP 2025 supports using a highly sensitive D-dimer to rule out dissection only at a score of 0–1 (Level B). ACC/AHA's text says a low score with a low D-dimer may be useful, but doesn't grade it. Check your lab's units: the 500 cutoff is in fibrinogen equivalent units (FEU), not D-dimer units (DDU).</p>
+<p>Try it on Bed 7: abrupt, tearing pain; a faint right radial pulse, a new regurgitant murmur and a left-sided deficit; hypertension, but none of the listed high-risk conditions.</p>
+{{addrs}}
+<p>Catheter aortography is no longer a first-line test. Common mistakes are sending a D-dimer in a high-risk patient, and sending one in everyone with chest pain.</p>`,
+      checks: [{
+        q: `A hemodynamically stable patient has an ADD-RS of 2 and a creatinine of 1.3 mg/dL. Which test comes first?`,
+        options: [
+          {t:`A D-dimer, stopping the workup if it is below 500 ng/mL.`, v:'wrong', f:`That's reasonable only with an ADD-RS of 0–1, where 0.3% of patients with a negative result had an acute aortic syndrome. Above 1, it was 4.4%.`},
+          {t:`ECG-gated CT angiography.`, v:'best', f:`Right. Its sensitivity is 98–100%, and it is the recommended first test (ACC/AHA Class 1, C-LD).`},
+          {t:`Transthoracic echo, stopping the workup if no flap is seen.`, v:'wrong', f:`It's useful for an effusion or regurgitation, but its sensitivity is too low to rule out dissection.`},
+          {t:`MRI, to avoid contrast.`, v:'wrong', f:`Accurate, but slow, and hard to monitor a sick patient in. A creatinine of 1.3 is no reason to delay contrast here.`}
+        ]
+      }],
+      key: `<b>High risk goes straight to CT angiography</b> (TEE or bedside echo if unstable). <b>D-dimer helps only when the ADD-RS is 0–1</b>; with a score of 2 or more, a negative result can't rule dissection out.`,
+      refs: [`Shiga et al., Arch Intern Med 2006 (imaging accuracy meta-analysis)`, `ACC/AHA 2022 aortic disease guideline (Isselbacher et al., J Am Coll Cardiol)`, `ESC 2024 peripheral arterial and aortic diseases guideline (Mazzolai et al., Eur Heart J)`, `Nazerian et al., Circulation 2018 (ADvISED)`, `ACEP 2025 clinical policy (Ann Emerg Med)`, `Rogers et al., Circulation 2011 (ADD-RS)`]
+    },
+    {
+      id: 'firsthour', title: `The first hour: thrombolysis, pain, heart rate and pressure`, short: `First hour`,
+      body: `<h4>When dissection looks like a stroke</h4>
+<p>Chest or back pain before a deficit, a pulse or pressure difference between the arms, or a new regurgitant murmur should <b>stop a stroke code</b>. Give <b>no thrombolytic, aspirin, P2Y12 inhibitor or heparin</b> until dissection is excluded. The 2026 AHA/ASA stroke guideline lists aortic arch dissection as an absolute contraindication to IV thrombolysis. The 2016 AHA/ASA statement says alteplase "is not recommended and is potentially harmful" when dissection is known or suspected (Class III, Level C). Get a noncontrast head CT, then CT angiography from head to pelvis, without waiting for the creatinine.</p>
+<h4>Pain, then heart rate, then pressure</h4>
+<p>Give a titrated IV opioid, place an arterial line in the arm with the <b>higher</b> reading, then start an <b>IV beta-blocker</b> (Class 1, B-NR). Add a <b>vasodilator only after rate control</b> (Class 1, C-LD), because a vasodilator alone causes reflex tachycardia, which raises the force on the aortic wall. If beta-blockers are contraindicated, IV diltiazem or verapamil is reasonable (Class 2a, B-NR), but <b>never within a few hours of an IV beta-blocker</b>. These drugs also weaken the heart's contraction, so they are not a way around a beta-blocker that was withheld for heart failure or low output. All of this is a bridge to surgery for type A, and must not delay it.</p>
+${tbl([`Source`, `Systolic pressure`, `Heart rate`, `How fast`], [
+  [`ACC/AHA 2022 (Class 1, C-LD)`, `Below 120, or the lowest that maintains organ perfusion`, `60–80`, `Promptly`],
+  [`ESC 2024 (text)`, `Below 120; higher tolerated in malperfusion`, `60 or below`, `Not stated`],
+  [`EACTS/STS 2024 (text)`, `100–120`, `60–80`, `Not stated`],
+  [`AHA/ACC 2025 blood pressure guideline (Class 1, C-LD)`, `Below 120`, `Not stated`, `Within the first hour (its drug table says 120 or below within 20 minutes)`]
+])}
+<p>Starting doses below are from FDA labels; none of these drugs is labeled for dissection.</p>
+${tbl([`Drug`, `Start`, `Titration and maximum`, `Place`], [
+  [`Esmolol`, `An optional 500 mcg/kg over 1 minute, then 50 mcg/kg/min (at 80 kg: 40 mg, then 24 mL/h of 10 mg/mL)`, `Every 4 minutes or longer; maximum 200 mcg/kg/min for rate control, 300 for hypertension`, `Preferred first drug. Skip the loading dose if there is aortic regurgitation or doubt about heart function. Contraindicated in decompensated heart failure`],
+  [`Labetalol`, `20 mg IV over 2 minutes`, `40–80 mg every 10 minutes; 300 mg total`, `Preferred first drug. The effect lasts for hours after the last dose, so it is hard to reverse. Contraindicated in asthma and overt heart failure`],
+  [`Nicardipine`, `5 mg/h`, `Increase by 2.5 mg/h every 5–15 minutes; maximum 15 mg/h`, `Add-on after rate control. Wears off slowly: about half the effect is gone 30 minutes after stopping`],
+  [`Clevidipine`, `1–2 mg/h`, `Double every 90 seconds at first, then smaller steps; no more than an average of 21 mg/h over 24 hours`, `Add-on after rate control. Most patients respond at 4–6 mg/h, and pressure recovers 5–15 minutes after stopping. Similar results to nitroprusside in one small cohort (135 patients). Contraindicated with soy or egg allergy and in severe aortic stenosis`],
+  [`Nitroprusside`, `0.3 mcg/kg/min`, `Maximum 10 mcg/kg/min, for no more than 10 minutes; cyanide builds up above 2`, `Fallback. The 2025 blood pressure guideline says to avoid it in acute cerebrovascular disease unless nothing else is available`]
+])}
+<p><b>Practice often differs from this order.</b> In one critical care transport system (1,530 aortic emergencies, 2003–2024), 51.8% of patients got nicardipine alone, 15.4% esmolol alone, 12.7% labetalol alone, and about 20% a beta-blocker plus nicardipine. So about half got a vasodilator alone during transport, though some may have had a beta-blocker earlier. All the strategies reached the targets about equally often, and hypotension was most common with esmolol alone (9.3%). These are observational transport data that include aneurysms, so they don't show that the order is unimportant.</p>
+<p><b>Aortic regurgitation and pulmonary edema change the picture.</b> Tachycardia may be sustaining output, ACC/AHA advises caution in acute regurgitation, the 2025 blood pressure guideline lists beta-blockers as contraindicated in acute pulmonary edema, and the esmolol label contraindicates it in decompensated heart failure. On the other side, the AATS consensus recommends beta-blockers in type A dissection without severe regurgitation. Get an echo first. If the regurgitation is severe, the output is low or the oxygen need is rising, leave the beta-blocker out and go straight to surgery. If not, low-dose esmolol with no loading dose is a reasonable choice, but it is expert judgment: decide with the surgeon, cardiac anesthesia and cardiology. Bed 7 works through this.</p>
+<h4>Which arm, and what target when the brain is underperfused?</h4>
+<p>Titrate to the arm with the <b>higher</b> reading. In an arm beyond a dissected branch, the reading is real for that arm but underestimates the aortic pressure. Keep watching it: on the right, a further fall may warn of falling flow to the right carotid. When stroke and dissection coexist, the supporting text of the 2026 AHA/ASA stroke guideline advises individualized management, balancing brain and other organ perfusion, with an <b>initial 15% reduction</b>. The aortic target is below 120, or the lowest pressure that keeps the organs perfused, so the two can be used in steps. Control the heart rate. Let the systolic pressure fall by about 15%, then recheck the neurologic exam. Go lower, toward 120, only while the exam stays stable, and let the pressure rise again if it worsens. This sequence is expert judgment: no trial of a target here was found, and the 2025 blood pressure guideline's first-hour target is written for patients without stroke. Avoid systolic pressures below 90. In IRAD, a systolic pressure of 80 or below on arrival independently predicted death, though that finding is about arrival pressure, not treatment targets. Surgery treats both problems, so don't let titration delay it.</p>
+{{calc:aorta}}`,
+      checks: [{
+        q: `A 64-year-old man with a type A dissection, no aortic regurgitation and a normal neurologic exam is waiting for the operating room. His pain is controlled. On esmolol his heart rate has fallen from 104 to 68, but his systolic pressure is still 150 in both arms. What next?`,
+        options: [
+          {t:`Add nicardipine or clevidipine and titrate toward a systolic pressure below 120.`, v:'best', f:`Right. With the heart rate controlled, a vasodilator is the recommended next step (ACC/AHA Class 1, C-LD). The 2025 blood pressure guideline asks for this within the first hour. Keep going only as long as his organs stay perfused.`},
+          {t:`Increase the esmolol to 300 mcg/kg/min to bring the pressure down.`, v:'partial', f:`The label allows up to 300 mcg/kg/min for hypertension, and ESC aims for a heart rate of 60 or below, so a small increase could be defended. But 68 is already within the ACC/AHA range of 60–80, and pressure is the problem now. Pushing the beta-blocker further risks bradycardia and low output; a vasodilator lowers the pressure without slowing the heart further.`},
+          {t:`Add IV diltiazem.`, v:'wrong', f:`IV diltiazem or verapamil is an alternative when a beta-blocker can't be used, never an addition to an IV beta-blocker. The diltiazem label says not to give the two within a few hours of each other, because of the risk of heart block, bradycardia and weak contraction.`},
+          {t:`Accept 150, because surgery is coming.`, v:'wrong', f:`Surgery may still be an hour away. With a normal exam there is no reason to tolerate a pressure above the target while the aorta is torn.`}
+        ]
+      }],
+      key: `<b>No thrombolytic or antithrombotic</b> when dissection is suspected. Then <b>pain, heart rate, pressure</b>: an opioid, a beta-blocker to a heart rate of 60–80, then a vasodilator if needed, toward a systolic pressure below 120 or the lowest that keeps organs perfused. <b>Follow the arm with the higher reading.</b> When the brain is underperfused, accept the lowest pressure that preserves the exam, and hurry to surgery.`,
+      refs: [`AHA/ASA 2026 acute ischemic stroke guideline (Prabhakaran et al., Stroke)`, `Demaerschalk et al., Stroke 2016 (AHA/ASA statement on alteplase eligibility)`, `ACC/AHA 2022 aortic disease guideline (Isselbacher et al., J Am Coll Cardiol)`, `ESC 2024 peripheral arterial and aortic diseases guideline (Mazzolai et al., Eur Heart J)`, `EACTS/STS 2024 aortic guideline (Czerny et al., Eur J Cardiothorac Surg)`, `AHA/ACC 2025 high blood pressure guideline (Jones et al., J Am Coll Cardiol)`, `Esmolol, labetalol, nicardipine, clevidipine, nitroprusside and diltiazem FDA labels`, `Alviar et al., Eur Heart J Acute Cardiovasc Care 2020 (clevidipine vs nitroprusside)`, `George et al., Prehosp Emerg Care 2026 (infusions in aortic emergencies)`, `Bossone et al., J Am Coll Cardiol 2018 (presenting blood pressure in IRAD)`, `AATS 2021 type A dissection consensus (Malaisrie et al., J Thorac Cardiovasc Surg)`]
+    },
+    {
+      id: 'surgery', title: `Surgery for type A: who, when and how to decide`, short: `Surgery`,
+      body: `<p><b>Surgery is the treatment for type A dissection; medical therapy is the bridge.</b> ACC/AHA recommends immediate evaluation and repair (Class 1, B-NR).</p>
+${tbl([`Time`, `With surgery`, `With medical care`], [
+  [`First 48 hours (IRAD)`, `4.4% mortality, about 0.09% per hour (surgery planned or done)`, `23.7% mortality, about 0.5% per hour (these patients were older and sicker)`],
+  [`In hospital (IRAD)`, `18% in the last period of a report to 2013 (down from 25%); 16% in a later report covering 1996–2018`, `57% to 2013; 52% in the later report`],
+  [`Long term`, `3-year survival about 90% after discharge; 10-year survival about 60–65% after repair`, `3-year survival about 69% after discharge (only 30 patients)`]
+])}
+<p>The older figure of "1–2% per hour" comes from 1950s data on untreated patients, although ESC 2024 still quotes it and ACC/AHA quotes 1% per hour. Don't apply 0.5% per hour to patients who are waiting for surgery, as EACTS/STS does: in IRAD that rate belongs to patients treated without surgery.</p>
+<h4>What rules out immediate surgery? Very little.</h4>
+<ul>
+<li><b>Stroke:</b> surgery is reasonable over medical therapy in nonhemorrhagic stroke (ACC/AHA Class 2a, B-NR; EACTS/STS Class IIa, B). In IRAD, mortality with a stroke was 27.0% with surgery and 76.2% with medical care, and the stroke resolved in 84% of cases after surgery. Selection bias is likely, and other series report a lasting deficit in 37–50% of patients, so don't promise recovery.</li>
+<li><b>Waiting is dangerous:</b> in IRAD, patients treated without surgery died at about 0.5% per hour in the first 48 hours. No good evidence was found that waiting for a stroke to settle makes the operation safer. Some series report better neurologic results when surgery starts within about 5–10 hours of onset, but another found no link with time.</li>
+<li><b>Reasons to reconsider:</b> a hemorrhagic stroke; a completed stroke some time after onset, where EACTS/STS says immediate surgery "may be unwise"; an occluded internal carotid artery (all 11 such patients in one series died, whatever the treatment); severe frailty; shock with several ischemic organs; or a patient who doesn't want it. Coma alone is not a reason to refuse. Nor is a blocked common carotid: 79% of those patients survived in the same series.</li>
+<li><b>Age:</b> ESC says age alone should not exclude surgery. IRAD surgical mortality was 21.7% in patients in their 70s and 25.1% in their 80s; five-year survival in the 70s was 57.0% with surgery and 13.7% without. In a two-center model, predicted mortality in older patients exceeded 50% only when organ ischemia and shock came together.</li>
+<li><b>Mesenteric malperfusion:</b> aortic repair first or gut revascularization first are both reasonable (ACC/AHA Class 2a, C-LD). EACTS/STS is more cautious about gut first (Class IIb, C) and limits it to hemodynamically stable patients.</li>
+<li><b>Previous cardiac surgery</b> is linked to higher in-hospital mortality (34% vs 23%, counting patients treated with and without surgery), but it is not a reason to delay. These patients still did better with surgery than without it (30% vs 43% mortality).</li>
+</ul>
+<h4>Deciding together, in minutes</h4>
+${tbl([`Who`, `Brings`], [
+  [`Surgeon`, `Feasibility, expected mortality, and the smallest adequate operation (hemiarch if the arch has no tear or aneurysm; ACC/AHA Class 1, B-NR)`],
+  [`Patient and family`, `Baseline function, values, and outcomes the patient would not accept`],
+  [`ICU team`, `The neurologic trend, the likely recovery (ventilation, dialysis, rehabilitation), a time-limited trial with review points, and palliative care alongside surgery`]
+])}
+<p>In one cohort of 310 patients, frailty didn't predict death in hospital, but 5-year survival was lower in frail patients (57.7% vs 85.1%). A 2026 meta-analysis across all types of aortic surgery did link frailty to early death (odds ratio 2.20), so ask about function before the operation. Don't let age, or the word "stroke", replace the conversation.</p>`,
+      checks: [{
+        q: `A 76-year-old man with a type A dissection and a new right-hemisphere stroke has slurred speech, but he understands questions and names objects. His wife is with him. Who should decide about surgery, and how?`,
+        options: [
+          {t:`The surgeon alone, because this is an emergency.`, v:'wrong', f:`The surgeon judges feasibility and risk, but emergency consent rules don't apply when the patient can decide for himself.`},
+          {t:`His wife, because a stroke removes capacity.`, v:'wrong', f:`A stroke doesn't equal incapacity. He is dysarthric, not aphasic: he understands and can name objects.`},
+          {t:`The ethics committee, before the operating room is booked.`, v:'wrong', f:`Delay costs lives here. Ethics input helps when there is real conflict, and it can run alongside preparation.`},
+          {t:`The patient himself, after a quick capacity check, with his wife present and honest outcome figures.`, v:'best', f:`Right. Naming objects isn't enough to show capacity, and a right-hemisphere stroke can dull awareness of illness. Ask him to explain in his own words what is wrong, what is offered and what happens without it. A shared decision takes minutes. Cover survival, possible disability, and what he would not accept.`}
+        ]
+      }, {
+        q: `Which statement about mortality in type A dissection is most accurate?`,
+        options: [
+          {t:`In-hospital mortality is about 16–18% with surgery and 52–57% with medical care.`, v:'best', f:`Right. The range comes from two IRAD reports, one to 2013 and one to 2018. Patients treated without surgery were often too sick for it, so the gap is not all due to the operation.`},
+          {t:`All patients die at 1–2% per hour, whether operated on or not.`, v:'wrong', f:`That figure comes from older data on untreated patients. In IRAD, medically managed patients died at about 0.5% per hour, and 48-hour surgical mortality was 4.4%.`},
+          {t:`Outcomes with medical and surgical care are now similar.`, v:'wrong', f:`Surgical mortality fell from 25% to 18%, while medical mortality stayed at 57%.`},
+          {t:`Few patients survive a year, even with surgery.`, v:'wrong', f:`Among those who leave hospital after surgery, 3-year survival is about 90%.`}
+        ]
+      }],
+      key: `<b>Neither age nor a nonhemorrhagic stroke alone rules out type A repair.</b> Reconsider surgery for a hemorrhagic stroke, a large completed infarct, an occluded internal carotid artery, severe frailty, or shock with several ischemic organs, or if the patient doesn't want it. Coma alone is not a reason to refuse. Decide <b>with the patient</b>, in minutes: dysarthria is a speech problem, not a decision-making problem.`,
+      refs: [`ACC/AHA 2022 aortic disease guideline (Isselbacher et al., J Am Coll Cardiol)`, `EACTS/STS 2024 aortic guideline (Czerny et al., Eur J Cardiothorac Surg)`, `ESC 2024 peripheral arterial and aortic diseases guideline (Mazzolai et al., Eur Heart J)`, `Harris et al., JAMA Cardiol 2022 (early mortality in IRAD)`, `Pape et al., J Am Coll Cardiol 2015`, `Tsai et al., Circulation 2006 (long-term survival after type A repair)`, `Di Eusanio et al., J Thorac Cardiovasc Surg 2013`, `Fukuhara et al., Ann Thorac Surg 2021`, `Hemli et al., Eur J Cardiothorac Surg 2022`, `Kreibich et al., Ann Thorac Surg 2019 (older patients)`, `Teman et al., Circulation 2013 (previous cardiac surgery)`, `Gomibuchi et al., Ann Thorac Surg 2018 (frailty)`, `Coutinho et al., Ann Vasc Surg 2026 (frailty meta-analysis)`, `AATS 2021 type A dissection consensus (Malaisrie et al., J Thorac Cardiovasc Surg)`]
+    },
+    {
+      id: 'after', title: `Tamponade, malperfusion and lifelong follow-up`, short: `Complications`,
+      body: `<h4>Hypotension</h4>
+<p>Compare both arms first, because a dissected branch can make one arm read low. Then look for <b>tamponade</b>, severe regurgitation, rupture and coronary involvement. For tamponade, stop any beta-blocker or vasodilator, <b>give fluid in small boluses to a systolic pressure of about 90 and go to the operating room</b>. Vasopressors are an adjunct and may extend the false lumen. Pericardiocentesis is only a bridge for a patient close to arrest. In a very small 1994 report, 3 of 4 drained patients died 5–40 minutes later. In a series of 18 patients who hadn't responded to fluid, controlled drainage of a mean of 40 mL raised the systolic pressure from 64 to 95. These are small, uncontrolled reports. EACTS/STS text also accepts drainage in a hospital without cardiac surgery if the patient is critically unstable and it doesn't delay transfer. Don't use a balloon pump: it would inflate inside a dissected aorta, and it is contraindicated in acute severe aortic regurgitation.</p>
+<h4>After repair: malperfusion until proven otherwise</h4>
+<p>Central repair often restores branch flow, but not always. <b>Rising lactate, a distending abdomen, oliguria or a cool leg</b> mean persistent malperfusion until excluded: get CT angiography and call cardiac and vascular surgery. Kidney injury is not a reason to withhold contrast when gut may be dying.</p>
+${tbl([`Complication`, `How common`, `Watch for`], [
+  [`Kidney injury`, `Any kidney injury in about 41%; severe renal failure in 16.6%, most of whom needed dialysis`, `Oliguria, potassium`],
+  [`Bleeding`, `Re-exploration in 11.9%`, `High drain output, or drains that suddenly stop (tamponade)`],
+  [`Stroke`, `Nonfatal stroke in 9%`, `Sedation breaks; CT for any new deficit`],
+  [`Spinal cord ischemia`, `4.0% after total arch replacement and 6.3% with a frozen elephant trunk (no significant difference). No rate was found for hemiarch repair`, `Pause sedation when it is safe, and check that both legs move`]
+])}
+<p>If both legs become weak: raise the MAP (ACC/AHA lists above 100), drain CSF, keep the hemoglobin above 10 g/dL and give volume. In ACC/AHA these measures apply to thoracoabdominal repair (Class 1, B-NR). EACTS/STS text also supports CSF drainage for paraplegia in type A dissection. A MAP above 100 strains fresh suture lines and any remaining dissection, so agree on the MAP with the surgeon, and check clotting before a drain goes in.</p>
+<h4>Going home: lifelong aortic disease</h4>
+<ul>
+<li><b>Pressure:</b> below 130/80. The 2025 AHA/ACC guideline's supporting text gives this target, and endorses a systolic pressure below 120 in selected high-risk patients. No trial of a target after dissection was found.</li>
+<li><b>Drugs:</b> a long-term beta-blocker (Class 1, B-NR), adding an ARB or ACE inhibitor once kidney function is stable.</li>
+<li><b>Imaging:</b> CT or MRI at 1, 6 and 12 months, then yearly if stable (Class 1, B-NR, for residual aortic disease).</li>
+<li><b>Activity:</b> cardiac rehabilitation; no heavy lifting, straining or collision sports (Class 1, C-EO).</li>
+<li><b>Genetics and family:</b> a multigenerational family history for everyone, a gene panel if there are risk factors for heritable disease (Class 1, B-NR), and imaging for first-degree relatives even without a known variant (Class 1, C-LD). Start with an echocardiogram, and use CT or MRI if it doesn't show the aortic root and ascending aorta well.</li>
+</ul>`,
+      checks: [{
+        q: `A 76-year-old man is going home 16 days after hemiarch repair of a type A dissection. Dissection remains from the arch to the iliac artery. Which discharge plan is best?`,
+        options: [
+          {t:`A beta-blocker, with imaging only if symptoms return.`, v:'wrong', f:`A residual dissected aorta can enlarge silently. Scheduled imaging is Class 1.`},
+          {t:`A beta-blocker, a blood pressure below 130/80, CT or MRI at 1, 6 and 12 months and then yearly, and imaging for his children.`, v:'best', f:`Right. In ACC/AHA the beta-blocker and the scan schedule are Class 1 (B-NR), and imaging of first-degree relatives is Class 1 (C-LD). The pressure target comes from the supporting text of the 2025 AHA/ACC blood pressure guideline.`},
+          {t:`No follow-up imaging, because the aorta has been repaired.`, v:'wrong', f:`Only the ascending aorta and part of the arch were replaced. He is still dissected from the arch to the iliac artery.`},
+          {t:`Genetic testing first, imaging his children only if a variant is found.`, v:'wrong', f:`Relatives should be imaged even without a known variant. At 76 with hypertension, gene testing probably has a low yield.`}
+        ]
+      }],
+      key: `<b>Tamponade from dissection: fluid and the operating room</b>; drain small volumes only if arrest is imminent. <b>Repairing the ascending aorta doesn't guarantee branch flow</b>, so treat new lactate, distension, oliguria or a cool leg as malperfusion. <b>Every survivor needs lifelong imaging</b>, blood pressure control and family screening.`,
+      refs: [`AATS 2021 type A dissection consensus (Malaisrie et al., J Thorac Cardiovasc Surg)`, `ESC 2024 peripheral arterial and aortic diseases guideline (Mazzolai et al., Eur Heart J)`, `Isselbacher et al., Circulation 1994`, `Hayashi et al., Circulation 2012`, `ACC/AHA 2020 valvular heart disease guideline (Otto et al., J Am Coll Cardiol 2021)`, `ACC/AHA 2022 aortic disease guideline (Isselbacher et al., J Am Coll Cardiol)`, `Palaniappan et al., Ann Thorac Surg 2025`, `Benedetto et al., Eur Heart J 2021`, `Poon et al., J Thorac Cardiovasc Surg 2020`, `AHA/ACC 2025 high blood pressure guideline (Jones et al., J Am Coll Cardiol)`, `EACTS/STS 2024 aortic guideline (Czerny et al., Eur J Cardiothorac Surg)`, `Helgason et al., Ann Thorac Surg 2021 (kidney injury after type A repair)`, `Estep et al., J Am Soc Echocardiogr 2024 (imaging for mechanical support)`]
+    },
+    {
+      id: 'typeb', title: `Type B dissection`, short: `Type B`,
+      body: `<p><b>Medical therapy for everyone; prompt TEVAR (thoracic endovascular aortic repair) for rupture or malperfusion.</b> TEVAR for high-risk uncomplicated disease is debated. If it is done, observational data suggest that waiting at least two weeks is safer.</p>
+<h4>Definitions (SVS/STS)</h4>
+<ul>
+<li><b>Complicated:</b> rupture or malperfusion.</li>
+<li><b>High risk:</b> pain or hypertension that persists for more than 12 hours despite maximal treatment (for hypertension, more than 3 drug classes); a bloody pleural effusion; an aorta over 40 mm; a false lumen over 22 mm; an entry tear on the lesser (inner) curve; malperfusion on imaging only; readmission. ACC/AHA adds an entry tear over 10 mm and growth of more than 5 mm between scans, and gives the false-lumen cutoff as 20–22 mm.</li>
+<li><b>Uncomplicated:</b> none of these. "Uncomplicated" doesn't mean low risk.</li>
+</ul>
+<p>The guidelines don't agree on the word "complicated". ACC/AHA and ESC also count refractory pain, uncontrolled hypertension and rapid growth of the aorta as complications. SVS/STS and STS/AATS call refractory pain and hypertension high risk only. Whatever the label, call the aortic team for either one.</p>
+${tbl([`Situation`, `ACC/AHA 2022`, `EACTS/STS 2024`, `STS/AATS 2022`, `ESC 2024 (text only)`], [
+  [`Uncomplicated`, `Medical (Class 1, B-NR)`, `Medical (Class I, B)`, `Medical (Class I, B-NR); prophylactic TEVAR may be considered (Class IIb, B-NR)`, `Medical therapy is standard`],
+  [`Complicated`, `Intervene (Class 1, C-LD). If the anatomy suits, a stent graft rather than open repair: Class 1, C-EO for rupture; Class 2a, C-LD for other complications`, `TEVAR if the anatomy suits (Class I, B)`, `TEVAR for rupture or malperfusion if the anatomy suits (Class I, B-NR)`, `TEVAR first line if the anatomy suits`],
+  [`High risk`, `TEVAR may be considered (Class 2b, B-R)`, `TEVAR should be considered in the subacute phase (Class IIa, C)`, `Delaying TEVAR beyond 24 hours, up to 90 days, may be reasonable (Class IIb, C-LD)`, `Pre-emptive TEVAR should be considered if the anatomy suits`]
+])}
+<ul>
+<li><b>INSTEAD-XL</b> (140 stable patients, enrolled 2–52 weeks after onset): at 5 years, aortic mortality was lower with TEVAR (6.9% vs 19.3%), but all-cause mortality was not significantly different (11.1% vs 19.3%). The 5-year outcomes were chosen after the trial, and patients were not selected for high-risk features.</li>
+<li><b>Timing:</b> among 1,100 high-risk patients who had TEVAR, repair at 15 days or later was associated with lower early mortality (odds ratio 0.38), and repair within 2 days with more stroke. A 2026 network meta-analysis in uncomplicated disease also favored the subacute over the acute phase (early mortality hazard ratio 0.60, 95% CI 0.38–0.94). Most of this evidence is observational, and a smaller registry study (206 patients) found no clear difference.</li>
+<li><b>Against, or mixed:</b> IRAD found similar 4-year survival with subacute TEVAR and medical therapy (87% vs 84%), with more new dissections by 3 years after TEVAR (13.9% vs 4.8%). Only 63 of its patients had TEVAR. Medicare data showed no clear mortality benefit from initial TEVAR up to 5 years (hazard ratio 0.95, 95% CI 0.85–1.06), but an analysis that included deaths in the first 30 days slightly favored it (0.87, 0.80–0.96). A 2023 meta-analysis also favored TEVAR for survival (0.79, 0.72–0.87), with low certainty.</li>
+<li>The IMPROVE-AD, SUNDAY and EARNEST trials are under way. No results were found as of December 2026.</li>
+</ul>
+<h4>Outcomes</h4>
+<p>In-hospital mortality fell from 10.7% to 6.1% between 1996 and 2022, and 3-year survival is about 77%. Long-term survival is poorer: in one cohort of 275 patients, 57% had died from any cause by 10 years, about half of them from the aorta. Shock, malperfusion and older age predict early death. An aorta over 4 cm predicts later death from the aorta, and <b>partial false-lumen thrombosis</b> predicts death after discharge (3-year mortality 31.6% vs 13.7% with a patent false lumen).</p>`,
+      checks: [{
+        q: `Which finding, by itself, makes a type B dissection complicated and calls for urgent intervention?`,
+        options: [
+          {t:`An aortic diameter of 42 mm.`, v:'wrong', f:`A high-risk feature (over 40 mm), not a complication.`},
+          {t:`An entry tear of 12 mm.`, v:'wrong', f:`A high-risk feature in ACC/AHA (over 10 mm), not a complication.`},
+          {t:`A false lumen of 24 mm.`, v:'wrong', f:`A high-risk feature (over 22 mm), not a complication.`},
+          {t:`New loss of blood flow to the gut or a leg.`, v:'best', f:`Right. Malperfusion or rupture defines complicated disease, and TEVAR for it is Class I in both surgical guidelines if the anatomy suits.`}
+        ]
+      }, {
+        q: `On CT before discharge after a type B dissection, which finding predicts a worse outcome?`,
+        options: [
+          {t:`A completely thrombosed false lumen.`, v:'wrong', f:`Several studies link complete thrombosis to less growth of the aorta, and it is a goal of TEVAR. In the IRAD study behind this question, too few patients had it (19) to judge its effect on survival.`},
+          {t:`A maximum aortic diameter of 34 mm.`, v:'wrong', f:`Risk rises with a diameter above 4 cm.`},
+          {t:`A partially thrombosed false lumen.`, v:'best', f:`Right. Three-year mortality was 31.6% with partial thrombosis and 13.7% with a patent false lumen. "Partially thrombosed" doesn't mean healing.`},
+          {t:`A resting heart rate of 64 on a beta-blocker.`, v:'wrong', f:`This is good rate control, not a risk marker.`}
+        ]
+      }],
+      key: `Rupture or malperfusion means <b>TEVAR now</b> if the anatomy suits. Refractory pain or hypertension needs an urgent call to the aortic team, because guidelines disagree on whether it counts as complicated. <b>High-risk</b> features prompt early aortic team review and possible TEVAR at 15–90 days; a survival benefit is unproven. Early survival is good, long-term survival is not, and a partially thrombosed false lumen is a warning sign.`,
+      refs: [`SVS/STS 2020 type B reporting standards (Lombardi et al., J Vasc Surg)`, `ACC/AHA 2022 aortic disease guideline (Isselbacher et al., J Am Coll Cardiol)`, `EACTS/STS 2024 aortic guideline (Czerny et al., Eur J Cardiothorac Surg)`, `STS/AATS 2022 type B dissection guideline (MacGillivray et al., Ann Thorac Surg)`, `ESC 2024 peripheral arterial and aortic diseases guideline (Mazzolai et al., Eur Heart J)`, `Nienaber et al., Circ Cardiovasc Interv 2013 (INSTEAD-XL)`, `Potter et al., J Vasc Surg 2022 (TEVAR timing)`, `Naito and Takagi, J Endovasc Ther 2026`, `Gontarz et al., J Vasc Surg 2026 (IRAD, subacute TEVAR)`, `Weissler et al., JAMA Cardiol 2023 (Medicare)`, `Trimarchi et al., Eur J Vasc Endovasc Surg 2023`, `Hysa et al., J Vasc Surg 2021`, `Tsai et al., N Engl J Med 2007 (false-lumen thrombosis)`, `Beck et al., J Vasc Surg 2023 (TEVAR timing in uncomplicated type B)`, `Sá et al., Eur J Vasc Endovasc Surg 2023 (TEVAR vs medical therapy meta-analysis)`, `Peterss et al., J Am Coll Cardiol 2016 (false-lumen patency)`, `Further reading: ESVS 2026 descending aorta guideline (Wanhainen et al., Eur J Vasc Endovasc Surg 2026)`]
+    },
+    {
+      id: 'caseb', title: `A second patient: type B dissection`, short: `Type B patient`,
+      body: `<p><b>Arrival, 3 hours after onset.</b> A 58-year-old woman with hypertension, who stopped her medicines 3 months ago, has sudden, severe pain between her shoulder blades. Heart rate 104; blood pressure 192/98 in the right arm and 188/96 in the left. Her pulses, neurologic exam and abdomen are normal. Creatinine 0.9 mg/dL, lactate 1.2 mmol/L.</p>
+<p><b>CT angiography:</b> dissection from just beyond the left subclavian artery to the left iliac artery. The ascending aorta and arch are normal. Entry tear 12 mm, aorta 42 mm, false lumen 24 mm. All branches fill from the true lumen.</p>
+<p>She has <b>hyperacute type B dissection, uncomplicated but high risk</b> (aorta over 40 mm, false lumen over 22 mm, entry tear over 10 mm). In uncomplicated disease, TEVAR within 24 hours carried more stroke and spinal cord ischemia than repair after 90 days. For high-risk disease, STS/AATS says that waiting beyond 24 hours, up to 90 days, may be reasonable (Class IIb, C-LD). Monitor her pain, abdomen, leg pulses and strength, urine output and lactate every few hours.</p>
+<p><b>Hour 36 after arrival.</b> She is on four antihypertensives. She has new severe abdominal pain, but her abdomen is soft. Her left foot is cool and the left femoral pulse is absent. Urine output 15 mL/h. Heart rate 68, blood pressure 164/88. Lactate 4.6 mmol/L, creatinine 1.8 mg/dL.</p>
+<p>Pain out of proportion with a rising lactate means gut ischemia until excluded, and a soft abdomen doesn't exclude it. Resistant hypertension may itself reflect kidney ischemia. Hypertension that lasts more than 12 hours on more than 3 drug classes is already a high-risk feature. Call the aortic team at that point, before organs start to fail. On repeat CT, look for <b>dynamic obstruction</b> (a mobile flap, often relieved by covering the entry tear), <b>static obstruction</b> (dissection into the branch, which may need a stent), rupture, and retrograde extension into the ascending aorta. In a national cohort from New Zealand, early TEVAR was linked to much lower mortality than medical therapy in complicated disease (hazard ratio 0.06, 95% CI 0.01–0.28), but not clearly in high-risk or uncomplicated disease. The study was observational, so the size of the benefit is probably exaggerated.</p>
+<p><b>TEVAR risks:</b> stroke 4.6%, spinal cord ischemia 3.3%, and retrograde type A dissection 1.8% at 30 days across all phases. After TEVAR for acute dissection, as here, the pooled rate of retrograde type A dissection was higher (3.2%). Afterward, treat new chest pain as retrograde type A dissection until CT excludes it. Treat new leg weakness as spinal cord ischemia: call the surgeon at once, agree on a higher MAP and arrange CSF drainage. These measures are borrowed from thoracoabdominal repair.</p>`,
+      checks: [{
+        q: `On arrival, with a 42 mm aorta, a 24 mm false lumen and normal organ perfusion, what is the best plan for tonight?`,
+        options: [
+          {t:`ICU, an opioid, an arterial line, esmolol or labetalol first, a vasodilator if needed, and a call to the aortic team.`, v:'best', f:`Right. Medical therapy is Class 1 for uncomplicated disease, aiming for a heart rate of 60–80 and a systolic pressure below 120. The aortic team can plan possible subacute TEVAR.`},
+          {t:`Nicardipine first to reach a systolic below 120, then a beta-blocker.`, v:'wrong', f:`The order is reversed: reflex tachycardia raises the force on the aortic wall. Real-world practice often differs: in one transport system, about half of patients got nicardipine alone during transport, though some may have had a beta-blocker earlier.`},
+          {t:`Emergency TEVAR tonight.`, v:'wrong', f:`In uncomplicated disease, TEVAR within 24 hours carried more stroke and spinal cord ischemia than repair after 90 days. In high-risk disease, repair within 2 days was linked to more stroke. EACTS/STS text calls high-risk patients candidates for immediate TEVAR, but its graded recommendation is for the subacute phase (Class IIa, C). She has no malperfusion or rupture.`},
+          {t:`Admission to the ward on oral amlodipine.`, v:'wrong', f:`She needs IV therapy, an arterial line and ICU monitoring.`}
+        ]
+      }, {
+        q: `At hour 36 she has new severe abdominal pain with a soft abdomen, a lactate of 4.6, an absent left femoral pulse, and a blood pressure of 164/88 on four drugs. What is the best next step?`,
+        options: [
+          {t:`Add a fifth antihypertensive and more opioid.`, v:'wrong', f:`This treats the numbers. Resistant hypertension may itself be a sign of kidney ischemia.`},
+          {t:`Wait for peritonitis before calling surgery.`, v:'wrong', f:`Peritonitis is a late sign, when bowel may already be dead.`},
+          {t:`An abdominal X-ray, and review in the morning.`, v:'wrong', f:`A plain film can't show branch flow, and delay risks her gut, kidney and leg.`},
+          {t:`Repeat CT angiography now and activate the aortic team.`, v:'best', f:`Right. She now has malperfusion, so this is complicated type B dissection. A creatinine of 1.8 is no reason to withhold contrast: her kidney may be ischemic too.`}
+        ]
+      }, {
+        q: `Repeat CT confirms a collapsed true lumen with poor flow to the gut, left kidney and left leg. Her anatomy suits a stent graft. What now?`,
+        options: [
+          {t:`Continue medical therapy and book TEVAR for day 15, when it is safer.`, v:'wrong', f:`The subacute window applies to uncomplicated disease. Malperfusion is an indication at any time.`},
+          {t:`TEVAR now to cover the entry tear, then recheck branch flow.`, v:'best', f:`Right. Covering the entry tear often relieves dynamic obstruction; add branch stents if flow is still poor, and involve general surgery in case bowel needs resecting.`},
+          {t:`Open replacement of the descending aorta first.`, v:'wrong', f:`Open repair is for anatomy that doesn't suit TEVAR, and it carries higher early mortality (14.7% vs 9.1% with TEVAR in a review of 2,789 patients).`},
+          {t:`Stent the superior mesenteric artery alone and leave the entry tear.`, v:'wrong', f:`This leaves the cause untreated, along with the kidney and leg. ESC allows branch correction first only in selected cases.`}
+        ]
+      }],
+      key: `<b>Uncomplicated is not the same as low risk</b>: start IV rate-then-pressure control in the ICU and call the aortic team, but don't stent tonight. <b>New malperfusion makes it complicated</b>: repeat CT now, then TEVAR to cover the entry tear if the anatomy suits. Don't hold a malperfused patient for the "safer" window.`,
+      refs: [`ACC/AHA 2022 aortic disease guideline (Isselbacher et al., J Am Coll Cardiol)`, `EACTS/STS 2024 aortic guideline (Czerny et al., Eur J Cardiothorac Surg)`, `STS/AATS 2022 type B dissection guideline (MacGillivray et al., Ann Thorac Surg)`, `SVS/STS 2020 type B reporting standards (Lombardi et al., J Vasc Surg)`, `ESC 2024 peripheral arterial and aortic diseases guideline (Mazzolai et al., Eur Heart J)`, `Gupta et al., J Vasc Surg 2022 (early TEVAR in uncomplicated type B)`, `George et al., Prehosp Emerg Care 2026`, `Xu et al., J Vasc Surg 2025 (early TEVAR in complicated type B)`, `Hameed et al., JAMA 2023`, `Reutersberg et al., J Thorac Cardiovasc Surg 2024 (TEVAR complications)`, `Karaolanis et al., J Endovasc Ther 2026 (retrograde type A dissection)`, `Potter et al., J Vasc Surg 2022 (TEVAR timing in high-risk type B)`]
+    }
+  ],
+  keyPoints: [
+    `Chest pain plus a neurologic deficit is dissection until the aorta is imaged: no thrombolytic, aspirin or heparin before then.`,
+    `A normal chest X-ray never excludes dissection; D-dimer helps only when the ADD-RS is 0–1.`,
+    `Control pain, then heart rate, then pressure, using the arm with the higher reading; leave out the beta-blocker if regurgitation is severe or output is low.`,
+    `When the brain is underperfused, accept the lowest pressure that preserves the exam, and hurry to surgery.`,
+    `Neither age nor a nonhemorrhagic stroke alone rules out type A repair.`,
+    `In tamponade, go to the operating room; drain small volumes only if arrest is imminent.`,
+    `Type B with malperfusion or rupture needs TEVAR now if the anatomy suits; every survivor needs lifelong imaging.`
+  ],
+  uncertain: [
+    `The blood pressure target when dissection starves the brain (no trial found; the initial 15% fall is guideline supporting text, and going on toward 120 only while the exam stays stable is expert judgment)`,
+    `Which arm to follow when the readings differ (based on anatomy, not a study)`,
+    `Beta-blockers when dissection comes with aortic regurgitation and pulmonary edema (guidelines and the esmolol label conflict)`,
+    `Whether giving a beta-blocker before a vasodilator improves outcomes (Class 1 and sound physiology, but no trial found; in one transport study, all strategies reached the targets about equally often)`,
+    `The heart rate target: 60–80 (ACC/AHA, EACTS/STS) or 60 and below (ESC); the ESCORT trial has published its protocol, but no results were found`,
+    `How often bypass turns a recent ischemic stroke into a hemorrhage (no study was found that measures it in patients who had a stroke before surgery)`,
+    `Whether surgery truly beats medical care after a stroke or in old age (registry data with strong selection bias)`,
+    `Surgery after a completed stroke (ACC/AHA calls surgery reasonable in nonhemorrhagic stroke, but EACTS/STS warns that immediate surgery may be unwise once a stroke is completed; no agreed time cutoff was found)`,
+    `Internal carotid occlusion as a reason not to operate (11 patients in one series)`,
+    `How fast patients die without surgery (about 0.5% per hour in IRAD, 1–2% per hour in older estimates; the patients treated without surgery were older and sicker)`,
+    `Pericardiocentesis in tamponade from dissection (small case series, no graded recommendation)`,
+    `TEVAR for high-risk uncomplicated type B dissection and when to do it (Class 2b to IIa; the timing evidence is mostly observational, and EACTS/STS text and its graded table differ; no results from IMPROVE-AD, SUNDAY or EARNEST were found as of December 2026)`,
+    `Whether refractory pain or hypertension makes type B "complicated" (ACC/AHA lists them under both complicated and high risk; ESC calls them complicated; SVS/STS and STS/AATS call them high risk)`,
+    `Whether fluoroquinolones raise the risk of dissection (cohorts conflict; FDA labels still warn)`,
+    `How high to raise the MAP for spinal cord ischemia after dissection repair or TEVAR (borrowed from thoracoabdominal repair)`,
+    `When to start antiplatelet therapy after repair in a patient with a stroke and new stents`,
+    `The blood pressure target after discharge (below 130/80 comes from guideline supporting text; no trial in dissection survivors was found)`
+  ]
 }
 ];
 function getModule(id){ return MODULES.find(m => m.id === id); }
@@ -3192,6 +3635,7 @@ function lessonBody(m, p, s){
     .replace('{{fluidTable}}', fluidTableWidget())
     .replace('{{bicarbTable}}', bicarbTableWidget())
     .replace('{{fourTs}}', fourTsWidget(p.ft, 'm'))
+    .replace('{{addrs}}', addrsWidget(p.ft, 'm'))
     .replace(/\{\{calc:(\w+)\}\}/g, (_, k) => `<p class="calc-link"><button class="btn-quiet" data-calc="${k}">${CALC_LABELS[k]}</button></p>`);
 }
 function checkHTML(m, p, si, qi){
@@ -3504,6 +3948,34 @@ function init(){
     FOURTS.forEach(c => { toolFt[c.k] = x.ft[c.k]; });
     renderHit();
   };
+  // Aortic dissection: ADD-RS, arm difference, targets and infusion rates
+  const toolAd = {};
+  const adIds = {lsbp:'ad-lsbp', ldbp:'ad-ldbp', rsbp:'ad-rsbp', rdbp:'ad-rdbp', wt:'ad-wt', esm:'ad-esm', econc:'ad-econc', nic:'ad-nic', nconc:'ad-nconc', clev:'ad-clev'};
+  const renderAorta = () => {
+    $('#ad-rs').innerHTML = addrsWidget(toolAd, 't');
+    $('#ad-out').innerHTML = aortaHTML({lsbp: num('ad-lsbp'), ldbp: num('ad-ldbp'), rsbp: num('ad-rsbp'), rdbp: num('ad-rdbp'), wt: num('ad-wt'),
+      esm: num('ad-esm'), econc: $('#ad-econc').value, nic: num('ad-nic'), nconc: $('#ad-nconc').value, clev: num('ad-clev')});
+  };
+  $('#tool-aorta').addEventListener('input', renderAorta);
+  $('#tool-aorta').addEventListener('change', renderAorta);
+  $('#tool-aorta').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ft){
+      const [k, v] = b.dataset.ft.split(':');
+      toolAd[k] = toolAd[k] === +v ? undefined : +v; renderAorta();
+      const again = $(`#tool-aorta [data-ft="${b.dataset.ft}"]`); if (again) again.focus();
+    } else if (b.dataset.act === 'aorta-clear'){
+      Object.keys(toolAd).forEach(k => { delete toolAd[k]; });
+      Object.values(adIds).forEach(id => { const el = document.getElementById(id); if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = ''; });
+      renderAorta();
+    }
+  });
+  const fillAorta = (x) => {
+    Object.entries(adIds).forEach(([k, id]) => { document.getElementById(id).value = x[k]; });
+    Object.keys(toolAd).forEach(k => { delete toolAd[k]; });
+    Object.assign(toolAd, x.rs);
+    renderAorta();
+  };
   const showTool = (toolId, headId) => {
     if (state.view === 'tools') return;
     go('tools');
@@ -3515,6 +3987,7 @@ function init(){
   document.addEventListener('click', e => {
     const b = e.target.closest('button[data-calc]'); if (!b) return;
     if (HIT_FILLS[b.dataset.calc]){ fillHit(HIT_FILLS[b.dataset.calc]); showTool('tool-hit', 'hit-h'); return; }
+    if (AORTA_FILLS[b.dataset.calc]){ fillAorta(AORTA_FILLS[b.dataset.calc]); showTool('tool-aorta', 'aorta-h'); return; }
     const x = FLUID_FILLS[b.dataset.calc]; if (!x) return;
     const ids = {sex:'fl-sex', age:'fl-age', wt:'fl-wt', na:'fl-na', target:'fl-target', inf:'fl-inf', k:'fl-k', hco3:'fl-hco3', thco3:'fl-thco3'};
     Object.entries(ids).forEach(([k, id]) => { document.getElementById(id).value = x[k]; });
@@ -3545,7 +4018,7 @@ function init(){
   $('#checks').addEventListener('change', updateCount);
   $('#check-clear').addEventListener('click', () => { $$('#checks input').forEach(i => { i.checked = false; }); updateCount(); });
 
-  renderBoard(); renderABG(); renderVent(); renderHemo(); renderFluid(); renderHit(); updateCount();
+  renderBoard(); renderABG(); renderVent(); renderHemo(); renderFluid(); renderHit(); renderAorta(); updateCount();
 }
 
 if (typeof document !== 'undefined') init();
