@@ -561,7 +561,8 @@ const DOMAINS = {
   fluids: 'Fluid therapy',
   diagnosis: 'Diagnostic reasoning',
   anticoag: 'Anticoagulation',
-  transfusion: 'Transfusion'
+  transfusion: 'Transfusion',
+  surgery: 'Surgical decision-making'
 };
 
 const CASES = [
@@ -1559,6 +1560,184 @@ const CASES = [
       refs: [`ASH 2018 guideline on HIT (Cuker et al., Blood Adv)`, `Arachchillage et al., Br J Haematol 2024 (British Society for Haematology HIT guideline)`, `AATS 2026 expert consensus on HIT in cardiac surgery (Chatterjee et al., J Thorac Cardiovasc Surg)`, `Warkentin and Kelton, NEJM 2001 (temporal aspects of HIT)`, `Warkentin and Greinacher, NEJM 2026 (platelet-activating anti-PF4 disorders)`]
     }
   ]
+},
+{
+  id: 'aorta', bed: 7, updated: '2026-12-30',
+  title: `Tearing chest pain, then a facial droop`,
+  oneLiner: `76-year-old man, about 80 kg, with poorly controlled hypertension and diabetes. An hour ago he had abrupt, tearing chest pain that went through to his back. Soon after, his face drooped and his left arm went weak. The stroke team is on its way.`,
+  focus: `Acute type A aortic dissection presenting as a stroke: recognizing it, stopping thrombolysis, the first scan, controlling heart rate and then pressure when the aortic valve leaks, choosing a pressure target when the brain is underperfused, surgery for an older patient with a stroke, tamponade, malperfusion after repair, and lifelong follow-up`,
+  discussion: [
+    `At triage, which single finding should have stopped the stroke code? How would you build that check into your own stroke-code routine?`,
+    {q:`The keyed plan at decision 3 gave him low-dose esmolol despite pulmonary edema. Would you have? What would have made you leave the beta-blocker out?`, note:`Guidance conflicts. ACC/AHA 2022 puts an IV beta-blocker first; the AATS consensus recommends beta-blockers in type A dissection without severe regurgitation; the 2025 AHA/ACC blood pressure guideline lists beta-blockers as contraindicated in acute pulmonary edema; and the esmolol label contraindicates it in decompensated heart failure. With severe regurgitation, worsening edema or low output, leave it out, use a cautious short-acting vasodilator only if he is still hypertensive, and go to surgery. The keyed answer is expert judgment. It holds only while his regurgitation is moderate, his LVEF is normal and his oxygen need is low and stable.`},
+    {q:`He tolerated a systolic of 138 but not 118. Where would you have set his target, and what would you have done if his exam had worsened at 140?`, note:`No trial of a target here was found. The approach in this case is an initial fall of about 15%, then going lower, toward 120, only while the exam stays stable, and avoiding pressures below 90. Surgery treats both the aorta and the brain, so a worsening exam is a reason to speed the operation, not only to raise the target.`},
+    {q:`How would you explain his chances to him and his wife in under two minutes?`, note:`One version: "Without surgery, most people in your situation die. With it, roughly three in four survive, and many strokes improve, but some people are left disabled. What matters most to you?" The figures come from registries with strong selection bias, so present them as rough guides. Some series report a lasting deficit in 37–50% of patients whose brain was underperfused.`},
+    `His lactate rose after a technically good repair. What else can raise lactate 8 hours after bypass, and why couldn't you wait until morning to sort it out?`,
+    `Which decisions in this case rest on trials, and which on registries, anatomy or expert judgment?`
+  ],
+  uncertain: [
+    `The blood pressure target when dissection is starving the brain: no trial was found. The initial 15% fall comes from the supporting text of the 2026 stroke guideline, not a graded recommendation, and it sits uneasily with the aortic target of a systolic below 120; going on toward 120 only while the exam stays stable is expert judgment`,
+    `Which arm to follow: titrating to the higher arm and watching the lower one rests on anatomy, not a study`,
+    `Beta-blockers when dissection comes with aortic regurgitation and pulmonary edema: guidelines and the esmolol label conflict, and decision 3's keyed answer is expert judgment`,
+    `Whether giving a beta-blocker before a vasodilator improves outcomes: it is Class 1 and rests on sound physiology, but no trial was found`,
+    `The heart rate target: ACC/AHA and EACTS/STS say 60–80, ESC says 60 or below, and the ESCORT trial (55–65 vs 75–85 before type A surgery) has published its protocol, but no results were found`,
+    `How often bypass turns a recent ischemic stroke into a hemorrhage (no study was found that measures it in patients who had a stroke before surgery)`,
+    `Whether surgery truly beats medical care after a stroke or in old age: the data are registries with strong selection bias`,
+    `Surgery after a completed stroke: ACC/AHA calls surgery reasonable in nonhemorrhagic stroke, but EACTS/STS warns that immediate surgery may be unwise once a stroke is completed, and no agreed time cutoff was found`,
+    `Internal carotid occlusion as a reason not to operate: this rests on 11 patients in one series`,
+    `How fast patients die without surgery: IRAD gives about 0.5% per hour, older estimates are 1–2% per hour, and the patients treated without surgery were older and sicker`,
+    `Pericardiocentesis in tamponade from dissection: no graded recommendation was found, only expert consensus and small case series`,
+    `When to start antiplatelet therapy after repair in a patient with a stroke and new stents (no guideline found)`,
+    `The blood pressure target after discharge: below 130/80 comes from guideline supporting text, and no trial in dissection survivors was found`
+  ],
+  steps: [
+    {
+      time: `Arrival, 1 hour after the pain began`, domain: 'diagnosis', multi: true,
+      vitals: {hr:112, sbp:166, dbp:75, bpSite:`L arm`, bp2:`R arm 128/70`, spo2:93, o2:`2 L nasal cannula`, rr:24, temp:36.6},
+      scene: `A 76-year-old man with poorly controlled hypertension and diabetes arrives by ambulance. An hour ago he had abrupt, tearing pain behind his breastbone that went through to his back: the worst pain of his life. Soon after it began, his wife noticed his face drooping, and he has had trouble moving his left arm. No loss of consciousness, fever, leg swelling or arm pain. The monitor's BP is a cuff on his left arm; his right arm reads lower.`,
+      labs: [[`Sodium`,`138 mmol/L`,''],[`Potassium`,`3.3 mmol/L`,'low'],[`Chloride`,`106 mmol/L`,''],[`Bicarbonate`,`21 mmol/L`,'low'],[`BUN`,`22 mg/dL`,'high'],[`Creatinine`,`1.3 mg/dL`,'high'],[`Glucose`,`105 mg/dL`,''],[`WBC`,`8.2 ×10⁹/L`,''],[`Hemoglobin / hematocrit`,`10.5 g/dL / 34%`,'low'],[`Platelets`,`272 ×10⁹/L`,''],[`INR`,`1.1`,''],[`Arterial gas (2 L)`,`pH 7.47, PaCO₂ 33, PaO₂ 80, HCO₃⁻ 22`,'']],
+      findings: [[`Heart`,`Tachycardic and regular. A 2/6 early diastolic murmur, loudest at the right upper sternal border with him leaning forward.`],[`Pulses`,`Right radial faint; left radial 2+. Leg pulses equal and 2+.`],[`Lungs`,`Tachypneic, with crackles at both bases.`],[`Neuro`,`Left facial droop sparing the forehead. Slurred speech, but naming and comprehension are intact (dysarthria, not aphasia). Left arm 3+/5. No sensory loss.`],[`Chest X-ray`,`Pulmonary edema in both lungs. No mediastinal widening.`],[`ECG`,`Sinus tachycardia at 105, left axis deviation, normal intervals, no ST or T wave changes.`]],
+      voice: {who:`Emergency medicine resident`, line:`His chest film shows pulmonary edema but a normal mediastinum. I'm thinking heart failure and a cardioembolic stroke. The stroke team is two minutes out.`},
+      question: `Which of these point toward acute aortic dissection?`,
+      hint: `Look for one lesion that could explain the pain, the pulses, the murmur and the weakness together. Then ask which findings are simply neutral.`,
+      options: [
+        {t:`Abrupt, severe pain going through to his back, which began before the weakness`, ok:true, f:`Abrupt onset is the most common clue (about 85% of patients in IRAD). Patients call the pain "sharp" (64%) more often than "tearing" (51%), so don't wait for the classic word. Pain before a deficit should stop a stroke code until the aorta is imaged.`},
+        {t:`A faint right radial pulse, with the right arm 38 mmHg lower than the left`, ok:true, f:`A pulse deficit occurs in about 31% of type A dissections. A flap entering the innominate artery explains a weak right arm. It is also a warning about the right carotid, which shares that origin.`},
+        {t:`An early diastolic murmur loudest at the right upper sternal border`, ok:true, f:`Aortic regurgitation occurs in about 44% of type A dissections. A regurgitant murmur loudest to the right of the sternum suggests disease of the ascending aorta rather than the valve itself.`},
+        {t:`Left facial droop and left arm weakness with slurred speech`, ok:true, f:`A flap in the right common carotid explains a left-sided deficit. About 6% of type A dissections arrive with a stroke, often with less chest pain, which is how they end up in a stroke code.`},
+        {t:`Pulmonary edema in a patient with a new regurgitant murmur`, ok:true, f:`Acute aortic regurgitation from the dissection explains the pulmonary edema, so it supports one diagnosis rather than adding a second.`},
+        {t:`Poorly controlled hypertension`, ok:true, f:`Hypertension is the most common risk factor, present in 77% of patients in the International Registry of Acute Aortic Dissection (IRAD). In patients under 40, think of heritable disease such as Marfan syndrome.`},
+        {t:`A chest X-ray with no mediastinal widening`, ok:false, f:`This doesn't argue against dissection. The film was normal in 29% of type A cases in the last period of a 17-year IRAD report (to 2013), and its sensitivity for aortic disease is only about 64%. A normal chest X-ray never excludes dissection.`},
+        {t:`An ECG with no ST or T wave changes`, ok:false, f:`A nonischemic ECG neither points toward dissection nor away from it. It makes a primary heart attack less likely, which matters before anyone reaches for antithrombotic drugs, but it doesn't make the diagnosis.`}
+      ],
+      key: `<b>Abrupt, severe pain is the most common clue</b>; the "classic" signs are often absent. His findings fit <b>one lesion</b>: a type A flap into the innominate artery (faint right pulse), the right carotid (left-sided weakness and dysarthria) and the aortic root (a right-sided regurgitant murmur and pulmonary edema). <b>Chest pain plus a neurologic deficit is dissection until the aorta is imaged</b>, and a normal mediastinum never excludes it.`,
+      refs: [`Hagan et al., JAMA 2000 (IRAD presentation)`, `Pape et al., J Am Coll Cardiol 2015 (IRAD, 17 years)`, `Golledge and Eagle, Lancet 2008 (acute aortic dissection)`, `Bossone et al., Circulation 2013 (stroke and dissection in IRAD)`, `Choudhry et al., JAMA 1999 (the murmur of aortic regurgitation)`, `ESC 2024 peripheral arterial and aortic diseases guideline (Mazzolai et al., Eur Heart J)`]
+    },
+    {
+      time: `10 minutes after arrival (70 minutes from onset)`, domain: 'diagnosis',
+      vitals: {hr:112, sbp:166, dbp:75, bpSite:`L arm`, bp2:`R arm 128/70`, spo2:93, o2:`2 L nasal cannula`, rr:24, temp:36.6},
+      scene: `The stroke code is running. His NIH Stroke Scale score is 4. The stroke fellow has ordered aspirin, a heparin bolus and tenecteplase, and the pharmacist is mixing the tenecteplase. The CT scanner is free.`,
+      voice: {who:`Stroke fellow`, line:`He's 70 minutes from onset with a disabling deficit. He's in the window. Can we treat?`},
+      question: `What's the best response?`,
+      hint: `Which finding from his arrival makes thrombolysis dangerous, and what single scan would answer the question that decides treatment?`,
+      options: [
+        {t:`Give tenecteplase now: dissection isn't listed on the label.`, v:'wrong', f:`The 2026 AHA/ASA stroke guideline lists aortic arch dissection as an absolute contraindication to IV thrombolysis. The 2016 AHA/ASA statement says alteplase "is not recommended and is potentially harmful" even when dissection is only suspected (Class III, Level C).`, c:`The tenecteplase goes in. Twenty minutes later CT shows a type A dissection, and he goes to surgery with a thrombolytic on board.`},
+        {t:`Hold the thrombolytic, but give the aspirin and heparin.`, v:'wrong', f:`These add bleeding risk before emergency surgery. In a registry study, dual antiplatelet therapy before type A repair was linked to more major bleeding (51% vs 39% after matching; odds ratio 1.63); aspirin and heparin are avoided by extension.`},
+        {t:`No thrombolytic and no antithrombotic. Get a head CT, then CT angiography from head to pelvis.`, v:'best', f:`Right. One trip images the brain, the arch vessels and the whole aorta, and answers the question that decides treatment. His ADD-RS is 2 (a high-risk pain feature and high-risk exam findings), so a D-dimer has no role: it can help rule out dissection only at a score of 0 or 1. In the ADvISED study, 4.4% of patients with a score above 1 and a negative D-dimer still had an acute aortic syndrome (5 cases).`},
+        {t:`CT angiography of the head and neck, then treat if no large vessel is blocked.`, v:'wrong', f:`This can miss the aorta, and an open brain artery doesn't make a thrombolytic safe. When dissection is suspected, the 2016 AHA/ASA statement accepts either a chest X-ray or CT angiography that includes the arch before alteplase. His chest X-ray already looked normal and can't exclude dissection, so he needs the whole aorta imaged.`, c:`The scan shows a flap in the right common carotid but stops at the arch, and he needs a second trip to the scanner.`}
+      ],
+      key: `<b>Give no thrombolytic, aspirin or heparin</b> when dissection is known or suspected. His stop signs were <b>pain before the deficit, a 38 mmHg arm difference and a regurgitant murmur</b>. Get a noncontrast head CT, then <b>ECG-gated CT angiography from head to pelvis</b>, without waiting for the creatinine. The error happens: in one single-center series, 9 of 23 type A patients first admitted to neurology were thrombolysed before the diagnosis was made. If alteplase is running, stop it; tenecteplase is a single bolus and can't be stopped. Either way, control his blood pressure, send fibrinogen and coagulation tests, and call surgery.`,
+      refs: [`AHA/ASA 2026 acute ischemic stroke guideline (Prabhakaran et al., Stroke): Table 8, absolute contraindications`, `Demaerschalk et al., Stroke 2016 (AHA/ASA statement on alteplase eligibility)`, `Hansson et al., Eur J Cardiothorac Surg 2019 (antiplatelets before type A repair)`, `Zou et al., Front Neurol 2026 (type A dissection admitted to neurology)`, `Brinjikji et al., Stroke 2017 (contrast before creatinine in stroke)`, `Nazerian et al., Circulation 2018 (ADvISED)`, `ACEP 2025 clinical policy (Ann Emerg Med)`, `ESC 2024 peripheral arterial and aortic diseases guideline (Mazzolai et al., Eur Heart J)`, `Renthal et al., Neurology 2016 (dissection found after a thrombolytic)`]
+    },
+    {
+      time: `35 minutes after arrival`, domain: 'pressors',
+      vitals: {hr:110, sbp:168, dbp:76, bpSite:`L arm`, bp2:`R arm 130/72`, spo2:93, o2:`2 L nasal cannula`, rr:22, temp:36.6},
+      scene: `The head CT shows no hemorrhage and a subtle early change in the right insula. The CT angiogram shows a type A dissection (below). Cardiac surgery has accepted him, and the operating room will be ready in about 60 minutes. His pain is 9/10. He has had no analgesia, antithrombotic or thrombolytic yet.`,
+      findings: [[`CT angiogram`,`Type A dissection from a tear in the mid-ascending aorta to the left iliac artery. The flap enters the innominate, right subclavian and right common carotid arteries; the carotid true lumen is narrowed 80%. Right internal carotid patent, no intracranial occlusion. Left carotid and subclavian spared. Gut and right kidney fill from the true lumen, the left kidney from the false. Small pericardial effusion.`],[`Classification`,`Stanford A, DeBakey I. TEM: type A, entry E1 (ascending aorta), malperfusion M2+ (arch branches, with clinical signs).`],[`Bedside echo`,`LVEF 60%. Moderate aortic regurgitation. No tamponade.`]],
+      voice: {who:`ED nurse`, line:`Surgery's an hour away. He's still in a lot of pain and his pressure's 168. What do you want me to hang?`},
+      question: `He has pulmonary edema and moderate aortic regurgitation. Which plan is most reasonable while the operating room gets ready?`,
+      hint: `The usual order is pain, then heart rate, then pressure. What does a leaking aortic valve change about how hard you push the heart rate down?`,
+      options: [
+        {t:`IV hydralazine boluses until the systolic pressure is below 120.`, v:'wrong', f:`A vasodilator alone risks reflex tachycardia, which raises the force on the aortic wall. ACC/AHA advises against vasodilators as the first treatment. A bolus also can't be turned down if his brain or heart gets worse.`},
+        {t:`IV verapamil together with esmolol.`, v:'wrong', f:`The esmolol label contraindicates giving it close to IV verapamil; fatal cardiac arrests have been reported. Verapamil or diltiazem is the alternative when a beta-blocker can't be used, never an addition.`},
+        {t:`Esmolol with a full loading dose, pushing his heart rate below 60.`, v:'wrong', f:`With regurgitation, slowing the heart lengthens diastole and can increase the backflow. Tachycardia may be keeping his output up. ACC/AHA advises caution with beta-blockers in acute regurgitation. The ESC goal of 60 or below is a general target and doesn't fit him while he waits for surgery.`},
+        {t:`An opioid and a left radial arterial line, then low-dose esmolol with no bolus, aiming first for a heart rate of 70–80 and stopping if his edema or pressure worsens.`, v:'best', f:`The most reasonable plan, but it is expert judgment: no guideline or trial was found that covers moderate regurgitation with pulmonary edema. Start esmolol at 25–50 mcg/kg/min. It is short-acting, so you can stop it if he worsens. It is acceptable only because his LVEF is normal, his regurgitation is moderate and he is stable on 2 L. Put the arterial line in the left arm, which has the stronger pulse. If his regurgitation were severe, his output low or his oxygen need rising, you would leave out the beta-blocker and go straight to surgery.`}
+      ],
+      key: `<b>Treat pain, then heart rate, then pressure</b>, with an arterial line in the unaffected (left) arm. ACC/AHA targets a heart rate of 60–80 and a systolic pressure below 120, or the lowest that maintains organ perfusion. A beta-blocker goes first because a vasodilator alone causes reflex tachycardia. <b>Guidance conflicts for him</b>. In favor of esmolol, the AATS consensus recommends beta-blockers in type A dissection without severe regurgitation, and the 2025 blood pressure guideline prefers esmolol or labetalol in acute dissection. Against it, the same guideline lists beta-blockers as contraindicated in acute pulmonary edema, and the esmolol label contraindicates it in decompensated heart failure. Low-dose esmolol is therefore expert judgment that depends on the echo; decide with the surgeon, cardiac anesthesia and cardiology at the bedside. If they judge a beta-blocker unsafe, the fallback is a titratable vasodilator such as clevidipine, accepting some risk of reflex tachycardia. All of this is a bridge: it must not delay surgery.`,
+      refs: [`ACC/AHA 2022 aortic disease guideline (Isselbacher et al., J Am Coll Cardiol)`, `AHA/ACC 2025 high blood pressure guideline (Jones et al., J Am Coll Cardiol)`, `ACC/AHA 2020 valvular heart disease guideline (Otto et al., J Am Coll Cardiol 2021): don't delay surgery in acute severe regurgitation`, `Esmolol FDA label`, `Malaisrie et al., J Thorac Cardiovasc Surg 2021 (AATS consensus on type A dissection)`, `ESC 2024 peripheral arterial and aortic diseases guideline (Mazzolai et al., Eur Heart J)`, `Sievers et al., Interact Cardiovasc Thorac Surg 2020 (TEM classification)`]
+    },
+    {
+      time: `55 minutes after arrival`, domain: 'pressors',
+      vitals: {hr:76, sbp:138, dbp:68, bpSite:`L arm`, bp2:`R arm 104/60`, spo2:94, o2:`2 L nasal cannula`, rr:20, temp:36.6},
+      drips: [[`Esmolol`,`50 mcg/kg/min, no bolus (24 mL/h of 10 mg/mL)`],[`Clevidipine`,`Off for 10 minutes (was 4 mg/h)`]],
+      scene: `Morphine eased his pain to 4/10, and on esmolol his heart rate fell to the 70s without worsening his edema. Clevidipine was then added. At a left-arm systolic pressure of 118 he became drowsy and his left arm fell to 1/5. With the clevidipine off, he is back to his baseline. The BP on the monitor is now his left radial arterial line; the cuff on his right arm reads much lower.`,
+      voice: {who:`ED nurse`, line:`The art line on the left says 138 and the cuff on the right says 104. Which number do I follow, and what's the target?`},
+      question: `What should the nurse titrate to?`,
+      hint: `Which arm lies beyond the dissected innominate artery? And what did his exam tell you about 118?`,
+      options: [
+        {t:`The left arm, held below 120, because that's the Class 1 target.`, v:'wrong', f:`The same Class 1 recommendation says "below 120, or the lowest blood pressure that maintains adequate end-organ perfusion". His exam shows 118 is too low for his brain.`, c:`At 116 he becomes hard to rouse and his left arm stops moving.`},
+        {t:`The right arm, held at about 120.`, v:'wrong', f:`The right arm lies beyond the dissected innominate artery, so its reading is real for that arm but underestimates his aortic pressure. Raising it to 120 would push his aortic pressure well above 138.`},
+        {t:`The left arm, at the lowest pressure that keeps his exam stable (about 140), with continued rate control and a faster trip to surgery.`, v:'best', f:`Right. This fits ACC/AHA, which ties the target to organ perfusion, ESC, which tolerates higher pressure in malperfusion, and the supporting text of the 2026 stroke guideline, which suggests an initial 15% reduction when stroke and dissection coexist (166 to about 141). No trial of a target in this situation was found, so this is a judgment: about 140 is where his exam is stable, not a fixed goal. Recheck his exam with every change.`},
+        {t:`Stop all the infusions and allow up to 220/120, as in other strokes.`, v:'wrong', f:`Permissive hypertension doesn't apply when a dissection needs pressure control.`}
+      ],
+      key: `<b>Titrate to the arm with the higher reading</b> (his left) and accept <b>the lowest pressure at which his brain works</b>, here about 140, with the heart rate still controlled. The right arm reads low because it lies beyond the dissected innominate artery; since his right carotid shares that origin, a falling right-arm pressure may warn of falling brain flow. Low pressure is the stronger danger signal: in IRAD, a systolic pressure of 80 or below on arrival independently predicted death, while the link with high pressure was largely explained by other illness. That finding is about arrival pressure, not treatment targets. <b>Surgery treats both problems</b>, so hurry it.`,
+      refs: [`ACC/AHA 2022 aortic disease guideline (Isselbacher et al., J Am Coll Cardiol)`, `ESC 2024 peripheral arterial and aortic diseases guideline (Mazzolai et al., Eur Heart J)`, `AHA/ASA 2026 acute ischemic stroke guideline (Prabhakaran et al., Stroke)`, `Bossone et al., J Am Coll Cardiol 2018 (presenting blood pressure in IRAD)`, `Kulkarni et al., J Hum Hypertens 2023 (British and Irish Hypertension Society position on hypertensive crisis)`]
+    },
+    {
+      time: `A few minutes later`, domain: 'surgery',
+      vitals: {hr:78, sbp:140, dbp:70, bpSite:`L arm`, bp2:`R arm 106/62`, spo2:94, o2:`2 L nasal cannula`, rr:20, temp:36.6},
+      drips: [[`Esmolol`,`50 mcg/kg/min`],[`Clevidipine`,`Off`]],
+      scene: `The cardiac surgeon has examined him and reviewed the scans. He is alert and following the conversation; his speech is slurred, but he names objects and answers questions correctly. His wife is at the bedside.`,
+      voice: {who:`Cardiac surgery fellow`, line:`He's 76 and he's had a stroke. Is it even reasonable to take him? Some of the team would rather wait a few days for the stroke to declare itself.`},
+      question: `What's the best answer?`,
+      hint: `What happens to untreated type A dissection by the hour, and does a nonhemorrhagic stroke or age alone change that?`,
+      options: [
+        {t:`Offer him emergency repair now.`, v:'best', f:`Right. ACC/AHA rates surgery over medical therapy as reasonable in nonhemorrhagic stroke (Class 2a, B-NR). In IRAD, mortality with a stroke was 27.0% with surgery and 76.2% without, and the stroke resolved in 84% of cases after surgery. Selection bias is likely, and other series report a lasting deficit in 37–50% of patients, so don't promise recovery. He is dysarthric, not aphasic, so after a quick capacity check the decision is his, with his wife present.`},
+        {t:`Wait several days for the stroke to stabilize.`, v:'wrong', f:`In IRAD, patients treated without surgery died at about 0.5% per hour (23.7% by 48 hours, against 4.4% when surgery was planned or done). They were older and sicker, so this is a rough guide. No good evidence was found that waiting makes the operation safer. EACTS/STS warns that immediate surgery may be unwise after a completed stroke, meaning a longer time from onset. His began about 2 hours ago and shows only an early change on CT.`, c:`On the second night he becomes hypotensive and dies before he can reach the operating room.`},
+        {t:`Decline, because he is over 75.`, v:'wrong', f:`ESC says age alone should not exclude surgery. In IRAD, five-year survival in patients in their 70s was 57.0% with surgery and 13.7% without.`},
+        {t:`Decline, because bypass will turn the infarct into a hemorrhage.`, v:'wrong', f:`The risk is real, but no study was found that measures it in patients who already have a stroke. Across all type A repairs in one large registry, 1.9% had a hemorrhagic stroke. His head CT shows no hemorrhage and only an early change.`}
+      ],
+      key: `<b>Neither age 76 nor a nonhemorrhagic stroke should by itself stop surgery.</b> Waiting is dangerous: in IRAD, about 0.5% of patients treated without surgery died per hour in the first 48 hours. Reconsider surgery for <b>a hemorrhagic stroke</b>, <b>a large completed infarct</b>, <b>an occluded internal carotid artery</b> (all 11 such patients died in one small series), severe frailty, or shock with several ischemic organs, or if he doesn't want it. His internal carotid is open. Coma alone is not a reason to refuse. The decision is shared and takes minutes: <b>dysarthria is a speech problem, not a decision-making problem</b>.`,
+      refs: [`ACC/AHA 2022 aortic disease guideline (Isselbacher et al., J Am Coll Cardiol)`, `EACTS/STS 2024 aortic guideline (Czerny et al., Eur J Cardiothorac Surg)`, `Di Eusanio et al., J Thorac Cardiovasc Surg 2013 (stroke with type A dissection in IRAD)`, `Harris et al., JAMA Cardiol 2022 (early mortality in IRAD)`, `Hemli et al., Eur J Cardiothorac Surg 2022 (age and type A repair)`, `Fukuhara et al., Ann Thorac Surg 2021 (carotid occlusion)`, `AATS 2021 type A dissection consensus (Malaisrie et al., J Thorac Cardiovasc Surg)`, `Biancari et al., Am J Cardiol 2024 (stroke after type A repair)`, `ESC 2024 peripheral arterial and aortic diseases guideline (Mazzolai et al., Eur Heart J)`]
+    },
+    {
+      time: `80 minutes after arrival`, domain: 'resus',
+      vitals: {hr:124, sbp:74, dbp:58, bpSite:`L arm`, bp2:`R arm 70/56`, spo2:92, o2:`4 L nasal cannula`, rr:28, temp:36.5},
+      drips: [[`Esmolol`,`Stopped`]],
+      scene: `He has chosen surgery, with his wife beside him. On the way to the operating room he turns gray and hypotensive, and his neck veins are distended. Both arms read low. A bedside echo shows a larger pericardial effusion with right ventricular collapse in diastole. The operating room is 10 minutes away.`,
+      voice: {who:`ED resident`, line:`I've got a pericardiocentesis kit open. Should I tap him and get his pressure back to normal?`},
+      question: `What's the best next step?`,
+      hint: `What happens when you suddenly raise the pressure inside a torn aorta that is leaking into the pericardium?`,
+      options: [
+        {t:`Drain the pericardium until his blood pressure is normal.`, v:'wrong', f:`A sudden rise in pressure can restart the bleeding. In a very small 1994 report, 3 of 4 patients who were drained died 5–40 minutes later.`, c:`His pressure jumps to 150, then falls away as the pericardium refills. He arrests before the operating room is ready.`},
+        {t:`Keep the infusions off, give fluid and go to the operating room. Drain a small volume only if arrest is imminent.`, v:'best', f:`Right. Surgery is the treatment. Aim for a systolic pressure of about 90, not normal. Give the fluid in small boluses and watch his lungs, because he came in with pulmonary edema. Controlled small-volume drainage is only a bridge when arrest is imminent. In one series of 18 patients who hadn't responded to fluid, draining a mean of 40 mL raised the systolic pressure from 64 to 95. Neither it nor the same center's later series of 49 patients reported a death from the drainage, but these are small, uncontrolled reports.`},
+        {t:`Start high-dose norepinephrine and repeat the CT.`, v:'wrong', f:`Vasopressors are an adjunct and may extend the false lumen. The echo has already made the diagnosis, and a CT wastes time.`},
+        {t:`Insert an intra-aortic balloon pump.`, v:'wrong', f:`A balloon pump would inflate inside a dissected aorta and worsen his aortic regurgitation. It is contraindicated in acute severe regurgitation, dissection should be excluded before one is placed, and it does nothing for tamponade.`}
+      ],
+      key: `<b>Hypotension in type A dissection: check both arms</b> (a dissected branch can make one arm read low), then look for <b>tamponade</b>, severe regurgitation, rupture and coronary involvement. For tamponade, <b>stop the infusions, give fluid to a systolic of about 90 and go to the operating room</b>. Drain only if arrest is imminent, and only a little. If possible, delay anesthetic induction until the surgeon is ready (expert judgment).`,
+      refs: [`AATS 2021 type A dissection consensus (Malaisrie et al., J Thorac Cardiovasc Surg)`, `ESC 2024 peripheral arterial and aortic diseases guideline (Mazzolai et al., Eur Heart J)`, `Hayashi et al., Circulation 2012 (controlled pericardial drainage)`, `Isselbacher et al., Circulation 1994 (pericardiocentesis in dissection)`, `ACC/AHA 2020 valvular heart disease guideline (Otto et al., J Am Coll Cardiol 2021)`, `Nakai et al., Ann Thorac Surg 2020 (controlled pericardial drainage, later series)`, `Estep et al., J Am Soc Echocardiogr 2024 (imaging for mechanical support)`]
+    },
+    {
+      time: `ICU, 8 hours after repair`, domain: 'diagnosis',
+      vitals: {hr:104, sbp:92, dbp:50, spo2:96, o2:`Ventilator`, rr:14, temp:36.4},
+      vent: [[`Mode`,`VC-AC`],[`VT`,`480 mL`],[`Rate`,`14`],[`PEEP`,`5`],[`FiO₂`,`0.4`]],
+      drips: [[`Propofol`,`25 mcg/kg/min`],[`Fentanyl`,`50 mcg/h`]],
+      scene: `He had a hemiarch replacement with resuspension of his aortic valve. He is sedated and ventilated. His urine output has been 10 mL/h for 3 hours, and his chest tubes drain a steady 50 mL/h. His abdomen is newly distended, and his left foot is cool with a weak femoral pulse.`,
+      labs: [[`Lactate`,`5.8 mmol/L (2.1 on arrival in the ICU)`,'high'],[`Creatinine`,`2.2 mg/dL (1.3 on arrival)`,'high'],[`Potassium`,`5.4 mmol/L`,'high'],[`Hemoglobin`,`8.9 g/dL`,'low']],
+      findings: [[`CVP`,`9 mmHg`],[`Bedside echo`,`Good function, no pericardial effusion.`],[`Remaining dissection`,`The flap still runs from the arch to the left iliac artery.`]],
+      voice: {who:`Night resident`, line:`Lactate's often up after bypass. Shall we give a liter of fluid and recheck in the morning?`},
+      question: `What's the best next step?`,
+      hint: `What did the operation fix, and what did it leave behind? Follow the flap.`,
+      options: [
+        {t:`Give a liter of fluid and recheck in the morning.`, v:'wrong', f:`Fluid doesn't open a compressed artery, and his gut may be lost by morning.`, c:`By morning his lactate is 9 and his abdomen is tense.`},
+        {t:`Observe: lactate often rises after bypass.`, v:'wrong', f:`Bypass alone doesn't explain a distended abdomen and a cool leg with a weak pulse.`},
+        {t:`CT angiography now, and call cardiac and vascular surgery.`, v:'best', f:`Right. ACC/AHA's supporting text advises looking for malperfusion that persists after central repair and treating it as needed. His flap still reaches the left iliac artery. Scan the chest, abdomen, pelvis and leg arteries, and support his pressure (MAP 64) while you arrange it. The chest images matter too: a transthoracic echo can miss a localized clot after cardiac surgery. If he is too unstable to travel, ask the surgeons about going straight to the operating room.`},
+        {t:`Start dialysis first and avoid contrast.`, v:'wrong', f:`His kidney injury may itself be malperfusion. Missing dead bowel is far worse than contrast exposure.`}
+      ],
+      key: `<b>Rising lactate, a distending abdomen, oliguria and a cool leg mean persistent malperfusion until proven otherwise.</b> Repairing the ascending aorta often restores branch flow, but not always. Get <b>CT angiography now</b> and call cardiac and vascular surgery; kidney injury is not a reason to withhold contrast here. Also watch for kidney injury (renal failure in about 17%), bleeding (re-exploration in about 12%; drains that suddenly stop can mean tamponade), stroke (about 9%) and spinal cord ischemia. These rates cover all types of type A repair. No cord injury rate was found for hemiarch repair, but paraplegia has been reported as late as day 12, so pause sedation when it is safe and check that he moves both legs.`,
+      refs: [`ACC/AHA 2022 aortic disease guideline (Isselbacher et al., J Am Coll Cardiol)`, `Palaniappan et al., Ann Thorac Surg 2025 (outcomes after type A repair)`, `Benedetto et al., Eur Heart J 2021 (outcomes after type A repair)`, `Leone et al., Ann Thorac Surg 2021 (delayed paraplegia after hemiarch repair, case report)`, `Price et al., Eur J Cardiothorac Surg 2004 (echo in tamponade after cardiac surgery)`]
+    },
+    {
+      time: `Day 16`, domain: 'transitions', multi: true,
+      vitals: {hr:72, sbp:138, dbp:78, spo2:97, o2:`Room air`, rr:16, temp:36.7},
+      scene: `CT on the night after surgery showed compression of the mesenteric and left iliac arteries, which were stented. He now walks with a cane. Dissection remains from the arch to the left iliac artery. His creatinine is 1.5 mg/dL. His two children, aged 48 and 51, ask whether they are at risk.`,
+      voice: {who:`His daughter`, line:`Dad was fine until this happened. Should my brother and I be checked?`},
+      question: `What belongs in his discharge plan?`,
+      hint: `Only the ascending aorta and part of the arch were replaced. What is left, and who else might carry the same risk?`,
+      options: [
+        {t:`A long-term beta-blocker, adding an ARB or ACE inhibitor once his kidney function is stable`, ok:true, f:`Long-term beta-blockade is ACC/AHA Class 1 (B-NR). An ARB or ACE inhibitor helps reach the pressure target once the creatinine has settled.`},
+        {t:`A blood pressure target below 130/80`, ok:true, f:`This is the general target in aortic disease. The 2025 AHA/ACC guideline's supporting text also endorses a systolic pressure below 120 in selected high-risk patients. No trial of a target after dissection was found. At 138/78 he is still above target, so adjust his drugs and recheck him soon.`},
+        {t:`CT or MRI of the aorta at 1, 6 and 12 months, then yearly if stable`, ok:true, f:`ACC/AHA Class 1 (B-NR) for residual aortic disease. ESC suggests wider spacing after three uncomplicated years, but he still has a dissected aorta.`},
+        {t:`Cardiac rehabilitation, with no heavy lifting, straining or collision sports`, ok:true, f:`Both are ACC/AHA Class 1 (C-EO).`},
+        {t:`An echocardiogram for each of his children`, ok:true, f:`Imaging of first-degree relatives is Class 1 (C-LD), even without a known genetic variant. Use CT or MRI if the echo doesn't show the aortic root and ascending aorta well.`},
+        {t:`A multigenerational family history, with a gene panel only if there are risk factors for heritable disease`, ok:true, f:`Both are Class 1 (B-NR). At 76 with hypertension, a gene panel probably has a low yield.`},
+        {t:`Imaging only if his symptoms come back`, ok:false, f:`A residual dissected aorta can enlarge without symptoms. Scheduled imaging is Class 1.`},
+        {t:`No more aortic imaging, because the aorta has been repaired`, ok:false, f:`Only the ascending aorta and part of the arch were replaced. He is still dissected from the arch to the iliac artery.`},
+        {t:`Genetic testing first, and imaging for his children only if a variant is found`, ok:false, f:`Relatives should be imaged even without a known variant.`}
+      ],
+      key: `<b>Every survivor has lifelong aortic disease.</b> He needs a <b>beta-blocker</b> (then an ARB or ACE inhibitor), a <b>blood pressure below 130/80</b>, <b>CT or MRI at 1, 6 and 12 months and then yearly</b>, rehabilitation with lifting limits, and an <b>echocardiogram for his children</b>. No guideline was found on when to start antiplatelet therapy after a stroke, an aortic repair and new stents: decide it with cardiac surgery, neurology and vascular surgery.`,
+      refs: [`ACC/AHA 2022 aortic disease guideline (Isselbacher et al., J Am Coll Cardiol)`, `AHA/ACC 2025 high blood pressure guideline (Jones et al., J Am Coll Cardiol)`, `ESC 2024 peripheral arterial and aortic diseases guideline (Mazzolai et al., Eur Heart J)`]
+    }
+  ]
 }
 ];
 
@@ -1709,7 +1888,7 @@ function monitorHTML(s, prev){
     </div>
     <div class="vitals">
       ${cell('c-hr', 'HR', v.hr, af ? 'beats/min, irregular' : 'beats/min', ch('hr') && prev.hr)}
-      ${cell('c-bp', 'BP', `${v.sbp}/${v.dbp}`, s.hideMap ? 'MAP hidden' : `MAP ${mapOf(v)}`, bpChanged && `${prev.sbp}/${prev.dbp}`)}
+      ${cell('c-bp', v.bpSite ? `BP, ${v.bpSite}` : 'BP', `${v.sbp}/${v.dbp}`, (s.hideMap ? 'MAP hidden' : `MAP ${mapOf(v)}`) + (v.bp2 ? ` · ${v.bp2}` : ''), bpChanged && `${prev.sbp}/${prev.dbp}`)}
       ${cell('c-spo2', 'SpO₂', `${v.spo2}<small>%</small>`, v.o2, ch('spo2') && `${prev.spo2}%`)}
       ${cell('c-rr', 'RR', v.rr, vent ? 'measured' : 'breaths/min', ch('rr') && prev.rr)}
       ${cell('c-temp', 'Temp', `${v.temp.toFixed(1)}<small>°C</small>`, `${(v.temp * 9 / 5 + 32).toFixed(1)} °F`, ch('temp') && `${prev.temp.toFixed(1)}`)}
